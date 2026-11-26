@@ -1,0 +1,175 @@
+﻿disease_slug,category,sort_order,recommendation,record_status,basis,_disease_name
+northern_leaf_blight,treatment,1,"Remove heavily infected plant material where practical. For fungicide decisions, consult a local crop adviser and use only products registered for maize in the area, following the label.",existing,existing record (text unchanged),Northern corn leaf blight
+northern_leaf_blight,prevention,2,"Choose locally suitable resistant or tolerant varieties, rotate away from maize when practical, and manage infected crop residue.",existing,existing record (text unchanged),Northern corn leaf blight
+gray_leaf_spot,treatment,3,Scout fields and seek local crop-adviser guidance before using a fungicide; use only locally registered products and follow their labels.,existing,existing record (text unchanged),Gray leaf spot
+gray_leaf_spot,prevention,4,"Use resistant varieties where available, rotate crops, and reduce infected maize residue through locally appropriate tillage or residue management.",existing,existing record (text unchanged),Gray leaf spot
+common_rust,treatment,5,"Assess disease severity and crop stage with a local adviser. If treatment is warranted, use only a locally registered product according to its label.",existing,existing record (text unchanged),Common rust
+common_rust,prevention,6,Select resistant or tolerant varieties suited to the area and monitor crops early for rust pustules.,existing,existing record (text unchanged),Common rust
+maize_streak_virus,treatment,7,There is no curative treatment for plants already infected by the virus. Remove severely affected plants when practical and seek local advice about leafhopper management.,existing,existing record (text unchanged),Maize streak virus (MSV)
+maize_streak_virus,prevention,8,"Use locally recommended resistant varieties, plant at locally advised times, remove volunteer maize and grass hosts near fields, and use only locally approved vector-control measures.",existing,existing record (text unchanged),Maize streak virus (MSV)
+early_blight,treatment,9,"Remove badly affected leaves when practical and avoid working among wet plants. If fungicides are considered, consult a local adviser and follow a locally registered product label.",existing,existing record (text unchanged),Early blight
+early_blight,prevention,10,"Rotate away from tomato for 2–3 years where feasible, remove infected crop debris and volunteer tomatoes, maintain plant vigor, and avoid prolonged leaf wetness.",existing,existing record (text unchanged),Early blight
+late_blight,treatment,11,Act promptly: isolate and safely remove heavily infected plants and fruit. Contact a local crop adviser; use fungicides only when locally registered and exactly as labeled.,existing,existing record (text unchanged),Late blight
+late_blight,prevention,12,"Inspect plants frequently, avoid prolonged leaf wetness, improve airflow, and remove volunteer tomato and potato plants that may carry the pathogen.",existing,existing record (text unchanged),Late blight
+bacterial_wilt,treatment,13,There is no reliable curative field treatment once plants are systemically infected. Remove affected plants and avoid moving contaminated soil or water to healthy areas.,existing,existing record (text unchanged),Bacterial wilt
+bacterial_wilt,prevention,14,"Use clean planting material, clean tools, improve drainage, avoid contaminated irrigation water, and rotate with locally suitable non-host crops.",existing,existing record (text unchanged),Bacterial wilt
+tomato_yellow_leaf_curl_virus,treatment,15,There is no curative treatment for infected plants. Remove severely affected plants where practical and manage whiteflies using locally approved integrated pest-management guidance.,existing,existing record (text unchanged),Tomato yellow leaf curl virus (TYLCV)
+tomato_yellow_leaf_curl_virus,prevention,16,"Use resistant varieties where available, inspect transplants before planting, remove infected volunteer hosts, and monitor whiteflies using locally recommended methods.",existing,existing record (text unchanged),Tomato yellow leaf curl virus (TYLCV)
+late_blight,prevention,101,Use clean transplants.,new,deck management text (not covered by the existing recommendation),Late blight
+bacterial_wilt,treatment,101,Remove plants with roots.,new,deck management text (not covered by the existing recommendation),Bacterial wilt
+bacterial_wilt,prevention,103,Use resistant varieties where available.,new,deck management text (not covered by the existing recommendation),Bacterial wilt
+maize_southern_corn_leaf_blight,prevention,101,Use resistant hybrids.,new,deck management text,Southern corn leaf blight
+maize_southern_corn_leaf_blight,prevention,102,Rotate crops.,new,deck management text,Southern corn leaf blight
+maize_southern_corn_leaf_blight,prevention,103,Manage crop residue.,new,deck management text,Southern corn leaf blight
+maize_southern_rust,prevention,101,Plant adapted resistant hybrids.,new,deck management text,Southern rust
+maize_southern_rust,prevention,102,Monitor crops.,new,deck management text,Southern rust
+maize_southern_rust,treatment,103,Follow local advice.,new,deck management text,Southern rust
+maize_common_smut,prevention,101,Avoid plant injury.,new,deck management text,Common smut
+maize_common_smut,treatment,102,Remove galls before they release spores.,new,deck management text,Common smut
+maize_common_smut,prevention,103,Rotate where useful.,new,deck management text,Common smut
+maize_fusarium_ear_rot,treatment,101,Harvest promptly.,new,deck management text,Fusarium ear rot
+maize_fusarium_ear_rot,prevention,102,Reduce ear injury.,new,deck management text,Fusarium ear rot
+maize_fusarium_ear_rot,treatment,103,Dry and store grain properly.,new,deck management text,Fusarium ear rot
+maize_gibberella_ear_rot,prevention,101,Use adapted hybrids.,new,deck management text,Gibberella ear rot
+maize_gibberella_ear_rot,prevention,102,Manage residue.,new,deck management text,Gibberella ear rot
+maize_gibberella_ear_rot,treatment,103,Harvest and dry grain promptly.,new,deck management text,Gibberella ear rot
+maize_anthracnose_stalk_rot,prevention,101,Rotate crops.,new,deck management text,Anthracnose stalk rot
+maize_anthracnose_stalk_rot,prevention,102,Manage residue.,new,deck management text,Anthracnose stalk rot
+maize_anthracnose_stalk_rot,prevention,103,Maintain balanced fertility.,new,deck management text,Anthracnose stalk rot
+maize_fusarium_stalk_rot,prevention,101,Avoid plant stress.,new,deck management text,Fusarium stalk rot
+maize_fusarium_stalk_rot,prevention,102,Use balanced fertilizer.,new,deck management text,Fusarium stalk rot
+maize_fusarium_stalk_rot,treatment,103,Harvest before severe lodging.,new,deck management text,Fusarium stalk rot
+maize_charcoal_rot,treatment,101,Reduce drought stress.,new,deck management text,Charcoal rot
+maize_charcoal_rot,treatment,102,Maintain soil moisture.,new,deck management text,Charcoal rot
+maize_charcoal_rot,prevention,103,Use sound crop management.,new,deck management text,Charcoal rot
+maize_seedling_blight,prevention,101,Use quality treated seed where appropriate.,new,deck management text,Seedling blight
+maize_seedling_blight,prevention,102,Plant into suitable soil.,new,deck management text,Seedling blight
+maize_seedling_blight,prevention,103,Avoid waterlogging.,new,deck management text,Seedling blight
+maize_goss_wilt,prevention,101,Plant tolerant hybrids.,new,deck management text,Goss's wilt
+maize_goss_wilt,prevention,102,Rotate crops.,new,deck management text,Goss's wilt
+maize_goss_wilt,prevention,103,Manage infected residue.,new,deck management text,Goss's wilt
+maize_stewart_wilt,prevention,101,Use resistant hybrids.,new,deck management text,Stewart's wilt
+maize_stewart_wilt,prevention,102,Manage flea beetles.,new,deck management text,Stewart's wilt
+maize_stewart_wilt,prevention,103,Use clean seed.,new,deck management text,Stewart's wilt
+maize_bacterial_leaf_streak,prevention,101,Use clean seed.,new,deck management text,Bacterial leaf streak
+maize_bacterial_leaf_streak,prevention,102,Avoid moving contaminated plant material.,new,deck management text,Bacterial leaf streak
+maize_bacterial_leaf_streak,prevention,103,Rotate crops.,new,deck management text,Bacterial leaf streak
+maize_bacterial_stalk_rot,treatment,101,Improve drainage.,new,deck management text,Bacterial stalk rot
+maize_bacterial_stalk_rot,prevention,102,Avoid injury.,new,deck management text,Bacterial stalk rot
+maize_bacterial_stalk_rot,prevention,103,Manage crop residues and stress.,new,deck management text,Bacterial stalk rot
+maize_bacterial_leaf_stripe,prevention,101,Use healthy seed.,new,deck management text,Bacterial leaf stripe
+maize_bacterial_leaf_stripe,prevention,102,Rotate crops.,new,deck management text,Bacterial leaf stripe
+maize_bacterial_leaf_stripe,treatment,103,Seek local diagnosis and advice.,new,deck management text,Bacterial leaf stripe
+maize_dwarf_mosaic_virus,prevention,101,Control grass weeds.,new,deck management text,Maize dwarf mosaic virus
+maize_dwarf_mosaic_virus,prevention,102,Remove volunteer maize.,new,deck management text,Maize dwarf mosaic virus
+maize_dwarf_mosaic_virus,prevention,103,Use resistant hybrids.,new,deck management text,Maize dwarf mosaic virus
+maize_chlorotic_mottle_virus,prevention,101,Use resistant hybrids.,new,deck management text,Maize chlorotic mottle virus
+maize_chlorotic_mottle_virus,prevention,102,Control volunteer maize and weeds.,new,deck management text,Maize chlorotic mottle virus
+maize_chlorotic_mottle_virus,prevention,103,Manage vectors.,new,deck management text,Maize chlorotic mottle virus
+maize_sugarcane_mosaic_virus,prevention,101,Plant resistant hybrids.,new,deck management text,Sugarcane mosaic virus
+maize_sugarcane_mosaic_virus,prevention,102,Control grass hosts.,new,deck management text,Sugarcane mosaic virus
+maize_sugarcane_mosaic_virus,prevention,103,Remove volunteer plants.,new,deck management text,Sugarcane mosaic virus
+maize_lethal_necrosis,prevention,101,Use resistant hybrids.,new,deck management text,Maize lethal necrosis
+maize_lethal_necrosis,prevention,102,Control vectors and volunteer maize.,new,deck management text,Maize lethal necrosis
+maize_lethal_necrosis,treatment,103,Follow local guidance.,new,deck management text,Maize lethal necrosis
+maize_lesion_nematodes,prevention,101,Rotate with suitable non-host crops.,new,deck management text,Lesion nematodes
+maize_lesion_nematodes,prevention,102,Manage weeds.,new,deck management text,Lesion nematodes
+maize_lesion_nematodes,treatment,103,Seek soil testing.,new,deck management text,Lesion nematodes
+maize_root_knot_nematodes,prevention,101,Use suitable rotations.,new,deck management text,Root-knot nematodes
+maize_root_knot_nematodes,prevention,102,Control host weeds.,new,deck management text,Root-knot nematodes
+maize_root_knot_nematodes,treatment,103,Confirm with soil/root tests.,new,deck management text,Root-knot nematodes
+maize_sting_nematodes,prevention,101,Test soil before planting.,new,deck management text,Sting nematodes
+maize_sting_nematodes,prevention,102,Avoid infested soil movement.,new,deck management text,Sting nematodes
+maize_sting_nematodes,treatment,103,Seek local advice.,new,deck management text,Sting nematodes
+maize_nitrogen_deficiency,treatment,101,Use soil testing.,new,deck management text,Nitrogen deficiency
+maize_nitrogen_deficiency,treatment,102,Apply balanced nitrogen based on crop need.,new,deck management text,Nitrogen deficiency
+maize_phosphorus_deficiency,treatment,101,Use soil tests.,new,deck management text,Phosphorus deficiency
+maize_phosphorus_deficiency,treatment,102,Place fertilizer appropriately.,new,deck management text,Phosphorus deficiency
+maize_phosphorus_deficiency,prevention,103,"Avoid cold, wet soil stress.",new,deck management text,Phosphorus deficiency
+maize_potassium_deficiency,treatment,101,Apply potassium according to soil test and crop requirement.,new,deck management text,Potassium deficiency
+maize_zinc_deficiency,treatment,101,Confirm with soil/plant test.,new,deck management text,Zinc deficiency
+maize_zinc_deficiency,treatment,102,Apply zinc only when deficiency is identified.,new,deck management text,Zinc deficiency
+maize_drought_stress,treatment,101,Conserve soil moisture.,new,deck management text,Drought stress
+maize_drought_stress,treatment,102,Irrigate where possible.,new,deck management text,Drought stress
+maize_drought_stress,prevention,103,Control weeds.,new,deck management text,Drought stress
+maize_waterlogging,treatment,101,Improve drainage.,new,deck management text,Waterlogging
+maize_waterlogging,prevention,102,Avoid compacted soil.,new,deck management text,Waterlogging
+maize_waterlogging,prevention,103,Plant in suitable field conditions.,new,deck management text,Waterlogging
+maize_heat_stress_at_flowering,prevention,101,Choose adapted planting dates and hybrids.,new,deck management text,Heat stress at flowering
+maize_heat_stress_at_flowering,treatment,102,Reduce water stress.,new,deck management text,Heat stress at flowering
+tomato_fusarium_wilt,prevention,101,Plant resistant varieties.,new,deck management text,Fusarium wilt
+tomato_fusarium_wilt,prevention,102,Rotate.,new,deck management text,Fusarium wilt
+tomato_fusarium_wilt,treatment,103,Remove diseased plants.,new,deck management text,Fusarium wilt
+tomato_verticillium_wilt,prevention,101,Use resistant varieties.,new,deck management text,Verticillium wilt
+tomato_verticillium_wilt,prevention,102,Rotate with non-host crops.,new,deck management text,Verticillium wilt
+tomato_verticillium_wilt,prevention,103,Manage soil health.,new,deck management text,Verticillium wilt
+tomato_septoria_leaf_spot,treatment,101,Remove lower infected leaves.,new,deck management text,Septoria leaf spot
+tomato_septoria_leaf_spot,prevention,102,Mulch.,new,deck management text,Septoria leaf spot
+tomato_septoria_leaf_spot,prevention,103,Avoid overhead irrigation.,new,deck management text,Septoria leaf spot
+tomato_powdery_mildew,prevention,101,Improve airflow.,new,deck management text,Powdery mildew
+tomato_powdery_mildew,prevention,102,Monitor early.,new,deck management text,Powdery mildew
+tomato_powdery_mildew,treatment,103,Use a labelled fungicide if required.,new,deck management text,Powdery mildew
+tomato_anthracnose,treatment,101,Harvest promptly.,new,deck management text,Anthracnose
+tomato_anthracnose,treatment,102,Remove diseased fruit.,new,deck management text,Anthracnose
+tomato_anthracnose,prevention,103,Rotate crops.,new,deck management text,Anthracnose
+tomato_anthracnose,prevention,104,Avoid overhead irrigation.,new,deck management text,Anthracnose
+tomato_gray_mold,prevention,101,Reduce humidity.,new,deck management text,Gray mold
+tomato_gray_mold,prevention,102,Space plants.,new,deck management text,Gray mold
+tomato_gray_mold,treatment,103,Remove infected tissue.,new,deck management text,Gray mold
+tomato_damping_off,prevention,101,Use clean trays and media.,new,deck management text,Damping-off
+tomato_damping_off,prevention,102,Avoid overwatering.,new,deck management text,Damping-off
+tomato_damping_off,prevention,103,Ensure drainage.,new,deck management text,Damping-off
+tomato_southern_blight,treatment,101,Remove infected plants and nearby debris.,new,deck management text,Southern blight
+tomato_southern_blight,prevention,102,Improve field sanitation.,new,deck management text,Southern blight
+tomato_leaf_mold,prevention,101,Improve ventilation.,new,deck management text,Leaf mold
+tomato_leaf_mold,prevention,102,Reduce humidity.,new,deck management text,Leaf mold
+tomato_leaf_mold,prevention,103,Use tolerant varieties.,new,deck management text,Leaf mold
+tomato_white_mold,treatment,101,Remove infected plants.,new,deck management text,White mold
+tomato_white_mold,prevention,102,Increase spacing.,new,deck management text,White mold
+tomato_white_mold,prevention,103,Avoid moving contaminated soil.,new,deck management text,White mold
+tomato_bacterial_spot,prevention,101,Use clean seed/transplants.,new,deck management text,Bacterial spot
+tomato_bacterial_spot,prevention,102,Avoid handling wet plants.,new,deck management text,Bacterial spot
+tomato_bacterial_spot,prevention,103,Remove debris.,new,deck management text,Bacterial spot
+tomato_bacterial_speck,prevention,101,Use pathogen-free seed.,new,deck management text,Bacterial speck
+tomato_bacterial_speck,prevention,102,Reduce leaf wetness.,new,deck management text,Bacterial speck
+tomato_bacterial_speck,prevention,103,Sanitize tools.,new,deck management text,Bacterial speck
+tomato_bacterial_canker,prevention,101,Use clean seed.,new,deck management text,Bacterial canker
+tomato_bacterial_canker,prevention,102,Disinfect tools.,new,deck management text,Bacterial canker
+tomato_bacterial_canker,treatment,103,Remove infected plants.,new,deck management text,Bacterial canker
+tomato_bacterial_pith_necrosis,prevention,101,Avoid excessive nitrogen.,new,deck management text,Bacterial pith necrosis
+tomato_bacterial_pith_necrosis,prevention,102,Improve ventilation.,new,deck management text,Bacterial pith necrosis
+tomato_bacterial_pith_necrosis,treatment,103,Remove severely affected plants.,new,deck management text,Bacterial pith necrosis
+tomato_mosaic_virus,prevention,101,Use clean seed.,new,deck management text,Tomato mosaic virus (ToMV)
+tomato_mosaic_virus,prevention,102,Sanitize hands and tools.,new,deck management text,Tomato mosaic virus (ToMV)
+tomato_mosaic_virus,treatment,103,Remove infected plants.,new,deck management text,Tomato mosaic virus (ToMV)
+tomato_spotted_wilt_virus,prevention,101,Monitor thrips.,new,deck management text,Tomato spotted wilt virus (TSWV)
+tomato_spotted_wilt_virus,treatment,102,Remove infected plants and weeds.,new,deck management text,Tomato spotted wilt virus (TSWV)
+tomato_spotted_wilt_virus,prevention,103,Use resistant varieties.,new,deck management text,Tomato spotted wilt virus (TSWV)
+tomato_cucumber_mosaic_virus,prevention,101,Manage aphids and weeds.,new,deck management text,Cucumber mosaic virus (CMV)
+tomato_cucumber_mosaic_virus,treatment,102,Remove infected plants.,new,deck management text,Cucumber mosaic virus (CMV)
+tomato_tobacco_mosaic_virus,prevention,101,Use clean seed.,new,deck management text,Tobacco mosaic virus (TMV)
+tomato_tobacco_mosaic_virus,prevention,102,Disinfect tools.,new,deck management text,Tobacco mosaic virus (TMV)
+tomato_tobacco_mosaic_virus,prevention,103,Avoid tobacco contamination.,new,deck management text,Tobacco mosaic virus (TMV)
+tomato_root_knot_nematodes,prevention,101,Rotate with suitable non-host crops.,new,deck management text,Root-knot nematodes
+tomato_root_knot_nematodes,prevention,102,Use resistant varieties.,new,deck management text,Root-knot nematodes
+tomato_root_knot_nematodes,prevention,103,Solarize soil where practical.,new,deck management text,Root-knot nematodes
+tomato_root_lesion_nematodes,prevention,101,Use clean planting material.,new,deck management text,Root-lesion nematodes
+tomato_root_lesion_nematodes,prevention,102,Rotate crops.,new,deck management text,Root-lesion nematodes
+tomato_root_lesion_nematodes,prevention,103,Improve soil organic matter.,new,deck management text,Root-lesion nematodes
+tomato_reniform_nematodes,treatment,101,Confirm by soil/root testing.,new,deck management text,Reniform nematodes
+tomato_reniform_nematodes,prevention,102,Rotate with non-host crops.,new,deck management text,Reniform nematodes
+tomato_reniform_nematodes,treatment,103,Seek local extension advice.,new,deck management text,Reniform nematodes
+tomato_blossom_end_rot,treatment,101,Keep soil moisture even.,new,deck management text,Blossom-end rot
+tomato_blossom_end_rot,treatment,102,Ensure calcium uptake.,new,deck management text,Blossom-end rot
+tomato_blossom_end_rot,prevention,103,Avoid excess salts.,new,deck management text,Blossom-end rot
+tomato_sunscald,prevention,101,Maintain healthy leaf cover.,new,deck management text,Sunscald
+tomato_sunscald,prevention,102,Avoid severe pruning.,new,deck management text,Sunscald
+tomato_sunscald,prevention,103,Manage canopy.,new,deck management text,Sunscald
+tomato_fruit_cracking,treatment,101,Keep irrigation regular.,new,deck management text,Fruit cracking
+tomato_fruit_cracking,prevention,102,Avoid sudden heavy watering after drought.,new,deck management text,Fruit cracking
+tomato_calcium_deficiency,treatment,101,Check soil and irrigation.,new,deck management text,Calcium deficiency
+tomato_calcium_deficiency,treatment,102,Apply calcium only when needed and according to test.,new,deck management text,Calcium deficiency
+tomato_magnesium_deficiency,treatment,101,Confirm with soil/leaf test.,new,deck management text,Magnesium deficiency
+tomato_magnesium_deficiency,treatment,102,Correct magnesium if deficient.,new,deck management text,Magnesium deficiency
+tomato_nitrogen_deficiency,treatment,101,Apply balanced nitrogen based on crop need and soil test.,new,deck management text,Nitrogen deficiency
+tomato_potassium_deficiency,treatment,101,Use soil test to guide potassium application.,new,deck management text,Potassium deficiency

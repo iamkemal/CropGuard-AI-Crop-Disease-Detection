@@ -1,0 +1,166 @@
+﻿rule_code,symptom_slug,condition_type,weight,record_status,_symptom_label
+maize_northern_leaf_blight,long_cigar_shaped_lesions,required,1.0,existing,"Long, cigar-shaped leaf lesions"
+maize_northern_leaf_blight,maize_lower_leaf_lesions,supporting,0.5,existing,Lesions first appear on lower leaves
+maize_northern_leaf_blight,gray_tan_leaf_lesions,supporting,0.5,existing,Gray or tan leaf lesions
+maize_gray_leaf_spot,rectangular_vein_bounded_lesions,required,1.0,existing,Rectangular lesions bounded by leaf veins
+maize_gray_leaf_spot,gray_tan_leaf_lesions,supporting,0.5,existing,Gray or tan leaf lesions
+maize_gray_leaf_spot,maize_lower_leaf_lesions,supporting,0.5,existing,Lesions first appear on lower leaves
+maize_common_rust,brick_red_leaf_pustules,required,1.0,existing,Raised brick-red leaf pustules
+maize_common_rust,yellow_flecks_near_pustules,supporting,0.5,existing,Yellow flecks near leaf pustules
+maize_common_rust,black_aging_pustules,supporting,0.5,existing,Older pustules turn dark or black
+maize_streak_virus_pattern,yellow_streaks_along_veins,required,1.0,existing,Pale yellow streaks run along leaf veins
+maize_streak_virus_pattern,maize_stunting,supporting,0.5,existing,Plants are smaller or stunted
+maize_streak_virus_pattern,maize_leaf_curl,supporting,0.5,existing,Leaves are curled or distorted
+tomato_early_blight,concentric_rings_in_spots,required,1.0,existing,Spots have concentric rings
+tomato_early_blight,dark_lower_leaf_spots,supporting,0.5,existing,Dark spots start on lower leaves
+tomato_early_blight,yellowing_around_leaf_spots,supporting,0.5,existing,Leaves yellow around spots
+tomato_late_blight_water_soaked,water_soaked_irregular_lesions,required,1.0,existing,Irregular water-soaked leaf lesions
+tomato_late_blight_water_soaked,white_growth_leaf_underside,supporting,0.75,existing,White growth appears under leaves
+tomato_late_blight_water_soaked,firm_brown_fruit_lesions,supporting,0.5,existing,Firm brown lesions on fruit
+tomato_late_blight_white_growth,white_growth_leaf_underside,required,1.0,existing,White growth appears under leaves
+tomato_late_blight_white_growth,water_soaked_irregular_lesions,supporting,0.75,existing,Irregular water-soaked leaf lesions
+tomato_late_blight_white_growth,firm_brown_fruit_lesions,supporting,0.5,existing,Firm brown lesions on fruit
+tomato_bacterial_wilt,sudden_tomato_wilting,required,1.0,existing,Plants wilt suddenly
+tomato_bacterial_wilt,brown_stem_vascular_tissue,supporting,0.75,existing,Stem vascular tissue is brown
+tomato_bacterial_wilt,wilt_without_yellowing,supporting,0.5,existing,Wilted leaves initially remain green
+tomato_yellow_leaf_curl_yellowing,yellowing_young_tomato_leaves,required,1.0,existing,Young leaves turn yellow
+tomato_yellow_leaf_curl_yellowing,upward_tomato_leaf_curl,supporting,1.0,existing,Young leaves curl upward
+tomato_yellow_leaf_curl_yellowing,tomato_stunting_bushy_growth,supporting,0.5,existing,Plants are stunted or bushy
+tomato_yellow_leaf_curl_yellowing,tomato_flower_drop,supporting,0.5,existing,Flowers drop before fruit set
+tomato_yellow_leaf_curl_curling,upward_tomato_leaf_curl,required,1.0,existing,Young leaves curl upward
+tomato_yellow_leaf_curl_curling,yellowing_young_tomato_leaves,supporting,1.0,existing,Young leaves turn yellow
+tomato_yellow_leaf_curl_curling,tomato_stunting_bushy_growth,supporting,0.5,existing,Plants are stunted or bushy
+tomato_yellow_leaf_curl_curling,tomato_flower_drop,supporting,0.5,existing,Flowers drop before fruit set
+maize_southern_corn_leaf_blight_signs,maize_small_tan_lesions_red_brown_margins,required,1.0,new,Small tan leaf lesions with reddish-brown margins
+maize_southern_rust_signs,maize_orange_golden_pustules,required,1.0,new,Raised orange to golden-orange leaf pustules
+maize_southern_rust_signs,maize_pustules_mainly_upper_surface,supporting,0.5,new,Pustules are mostly on the upper leaf surface
+maize_common_smut_signs,maize_swollen_galls,required,1.0,new,"Large swollen galls on ears, leaves or tassels"
+maize_common_smut_signs,maize_dark_spores_in_galls,supporting,0.5,new,Dark spores inside the galls
+maize_fusarium_ear_rot_signs,maize_white_pink_kernel_mold,required,1.0,new,White to pink mold on kernels
+maize_fusarium_ear_rot_signs,maize_damaged_discolored_grain,supporting,0.5,new,Damaged or discolored grain
+maize_gibberella_ear_rot_signs,maize_pink_red_ear_mold,required,1.0,new,Pink or reddish mold on the ear
+maize_gibberella_ear_rot_signs,maize_mold_starts_at_ear_tip,supporting,0.5,new,Mold starts at the ear tip
+maize_anthracnose_stalk_rot_signs,maize_dark_stalk_lesions,required,1.0,new,Dark lesions on the stalk
+maize_anthracnose_stalk_rot_signs,maize_premature_drying,supporting,0.5,new,Plants dry out early
+maize_anthracnose_stalk_rot_signs,maize_lodging,supporting,0.5,new,Plants lodge or fall over
+maize_fusarium_stalk_rot_signs,maize_discolored_internal_stalk,required,1.0,new,Tissue inside the stalk is discolored
+maize_fusarium_stalk_rot_signs,maize_weak_stalks,supporting,0.5,new,Stalks are weak
+maize_fusarium_stalk_rot_signs,maize_lodging,supporting,0.5,new,Plants lodge or fall over
+maize_charcoal_rot_signs,maize_gray_black_specks_lower_stalk,required,1.0,new,Gray-black specks in the lower stalk
+maize_charcoal_rot_signs,maize_premature_drying,supporting,0.5,new,Plants dry out early
+maize_charcoal_rot_signs,maize_dry_conditions,supporting,0.5,new,The crop has been short of water
+maize_seedling_blight_seed,maize_rotted_seed,required,1.0,new,Seed is rotted
+maize_seedling_blight_seed,maize_poor_emergence,supporting,0.5,new,Poor seedling emergence
+maize_seedling_blight_seed,maize_discolored_weak_seedlings,supporting,0.5,new,Seedlings are discolored and weak
+maize_seedling_blight_seedlings,maize_discolored_weak_seedlings,required,1.0,new,Seedlings are discolored and weak
+maize_seedling_blight_seedlings,maize_poor_emergence,supporting,0.5,new,Poor seedling emergence
+maize_seedling_blight_seedlings,maize_rotted_seed,supporting,0.5,new,Seed is rotted
+maize_goss_wilt_signs,maize_water_soaked_leaf_lesions,required,1.0,new,Water-soaked leaf lesions
+maize_goss_wilt_signs,gray_tan_leaf_lesions,supporting,0.5,new,Gray or tan leaf lesions
+maize_goss_wilt_signs,maize_freckles_in_lesions,supporting,0.75,new,Freckles appear with the leaf lesions
+maize_stewart_wilt_signs,maize_long_pale_green_yellow_streaks,required,1.0,new,Long pale-green to yellow leaf streaks
+maize_stewart_wilt_signs,maize_wilting,supporting,0.5,new,Plants wilt
+maize_bacterial_leaf_streak_signs,maize_narrow_water_soaked_streaks,required,1.0,new,Narrow water-soaked streaks between leaf veins
+maize_bacterial_stalk_rot_signs,maize_soft_water_soaked_stalk,required,1.0,new,"Soft, water-soaked stalk tissue"
+maize_bacterial_stalk_rot_signs,maize_lodging,supporting,0.5,new,Plants lodge or fall over
+maize_bacterial_leaf_stripe_signs,maize_long_narrow_leaf_stripes,required,1.0,new,Long narrow leaf stripes
+maize_bacterial_leaf_stripe_signs,maize_stripes_turn_brown,supporting,0.5,new,Leaf stripes turn brown or dead
+maize_dwarf_mosaic_virus_signs,maize_mosaic_leaf_pattern,required,1.0,new,Mosaic or mottled pattern on leaves
+maize_dwarf_mosaic_virus_signs,maize_leaf_yellowing,supporting,0.5,new,Leaves turn yellow
+maize_dwarf_mosaic_virus_signs,maize_stunting,supporting,0.5,new,Plants are smaller or stunted
+maize_chlorotic_mottle_virus_signs,maize_mosaic_leaf_pattern,required,1.0,new,Mosaic or mottled pattern on leaves
+maize_chlorotic_mottle_virus_signs,maize_leaf_streaking,supporting,0.5,new,Streaks on leaves
+maize_chlorotic_mottle_virus_signs,maize_stunting,supporting,0.5,new,Plants are smaller or stunted
+maize_sugarcane_mosaic_virus_signs,maize_mosaic_leaf_pattern,required,1.0,new,Mosaic or mottled pattern on leaves
+maize_sugarcane_mosaic_virus_signs,maize_stunting,supporting,0.5,new,Plants are smaller or stunted
+maize_lethal_necrosis_signs,maize_severe_leaf_chlorosis_necrosis,required,1.0,new,Severe leaf yellowing with dead tissue
+maize_lethal_necrosis_signs,maize_plants_die,supporting,0.5,new,Plants die
+maize_lethal_necrosis_signs,maize_poor_ear_development,supporting,0.5,new,Poor ear or kernel development
+maize_lesion_nematodes_signs,maize_brown_root_lesions,required,1.0,new,Brown lesions on roots
+maize_lesion_nematodes_signs,maize_damaged_roots,supporting,0.5,new,Roots are damaged
+maize_lesion_nematodes_signs,maize_stunting,supporting,0.5,new,Plants are smaller or stunted
+maize_root_knot_nematodes_signs,maize_root_galls,required,1.0,new,Galls on roots
+maize_root_knot_nematodes_signs,maize_uneven_plants,supporting,0.5,new,Plants are uneven in size
+maize_root_knot_nematodes_signs,maize_stunting,supporting,0.5,new,Plants are smaller or stunted
+maize_sting_nematodes_signs,maize_stubby_roots,required,1.0,new,Roots are short and stubby
+maize_sting_nematodes_signs,maize_poor_emergence,supporting,0.5,new,Poor seedling emergence
+maize_sting_nematodes_signs,maize_stunting,supporting,0.5,new,Plants are smaller or stunted
+maize_nitrogen_deficiency_signs,maize_older_leaves_pale_yellow,required,1.0,new,Older leaves turn pale green or yellow
+maize_nitrogen_deficiency_signs,maize_stunting,supporting,0.5,new,Plants are smaller or stunted
+maize_phosphorus_deficiency_signs,maize_purplish_leaves,required,1.0,new,Leaves look purplish
+maize_phosphorus_deficiency_signs,maize_stunting,supporting,0.5,new,Plants are smaller or stunted
+maize_potassium_deficiency_signs,maize_leaf_edges_yellow_brown,required,1.0,new,Leaf edges turn yellow or brown
+maize_potassium_deficiency_signs,maize_weak_stalks,supporting,0.5,new,Stalks are weak
+maize_zinc_deficiency_signs,maize_broad_pale_bands,required,1.0,new,Broad pale bands or whitish areas on leaves
+maize_zinc_deficiency_signs,maize_short_internodes,supporting,0.5,new,Short internodes
+maize_drought_stress_signs,maize_leaf_curl,required,1.0,new,Leaves are curled or distorted
+maize_drought_stress_signs,maize_dry_conditions,required,1.0,new,The crop has been short of water
+maize_drought_stress_signs,maize_wilting,supporting,0.5,new,Plants wilt
+maize_drought_stress_signs,maize_poor_ear_development,supporting,0.5,new,Poor ear or kernel development
+maize_waterlogging_signs,maize_waterlogged_soil,required,1.0,new,Soil is waterlogged
+maize_waterlogging_signs,maize_leaf_yellowing,supporting,0.5,new,Leaves turn yellow
+maize_waterlogging_signs,maize_stunting,supporting,0.5,new,Plants are smaller or stunted
+maize_waterlogging_signs,maize_damaged_roots,supporting,0.5,new,Roots are damaged
+maize_heat_stress_at_flowering_signs,maize_incomplete_kernel_set,required,1.0,new,Incomplete kernel set
+maize_heat_stress_at_flowering_signs,maize_hot_weather_at_flowering,required,1.0,new,Very hot weather during flowering
+maize_heat_stress_at_flowering_signs,maize_exposed_ear_tips,supporting,0.5,new,Ear tips are exposed
+tomato_fusarium_wilt_signs,tomato_one_sided_wilt,required,1.0,new,Wilting on one side of the plant
+tomato_fusarium_wilt_signs,tomato_leaf_yellowing,supporting,0.5,new,Leaves turn yellow
+tomato_fusarium_wilt_signs,brown_stem_vascular_tissue,supporting,0.75,new,Stem vascular tissue is brown
+tomato_verticillium_wilt_signs,tomato_gradual_wilting,required,1.0,new,Plants wilt gradually
+tomato_verticillium_wilt_signs,general_yellowing_older_leaves,supporting,0.5,new,Older leaves yellow uniformly
+tomato_septoria_leaf_spot_signs,tomato_small_round_spots_pale_centres,required,1.0,new,Many small round spots with pale centres and dark margins
+tomato_powdery_mildew_signs,tomato_white_powdery_patches,required,1.0,new,White powdery patches on leaves
+tomato_anthracnose_signs,tomato_sunken_dark_fruit_lesions,required,1.0,new,Sunken dark lesions on ripe fruit
+tomato_gray_mold_signs,tomato_gray_fuzzy_growth,required,1.0,new,"Gray fuzzy growth on leaves, stems or fruit"
+tomato_damping_off_signs,tomato_seedling_rot_at_soil_line,required,1.0,new,Seedlings rot at the soil line
+tomato_damping_off_signs,tomato_seedlings_collapse,supporting,0.5,new,Seedlings collapse
+tomato_southern_blight_signs,tomato_white_growth_stem_base,required,1.0,new,White fungal growth near the stem base
+tomato_southern_blight_signs,sudden_tomato_wilting,supporting,0.5,new,Plants wilt suddenly
+tomato_leaf_mold_signs,tomato_olive_green_mold_underside,required,1.0,new,Olive-green mold under leaves
+tomato_leaf_mold_signs,tomato_yellow_patches_upper_leaf,supporting,0.5,new,Yellow patches on the upper leaf surface
+tomato_white_mold_signs,tomato_white_cottony_growth,required,1.0,new,White cottony growth on the plant
+tomato_white_mold_signs,tomato_stem_lesions,supporting,0.5,new,Lesions on the stem
+tomato_bacterial_spot_signs,tomato_small_dark_leaf_spots,required,1.0,new,Small dark spots on leaves
+tomato_bacterial_spot_signs,tomato_raised_scabby_fruit_spots,supporting,1.0,new,Raised or scabby spots on fruit
+tomato_bacterial_speck_signs,tomato_tiny_spots_yellow_halos,required,1.0,new,"Tiny dark spots, often with yellow halos"
+tomato_bacterial_canker_signs,tomato_stem_cankers,required,1.0,new,Cankers on the stem
+tomato_bacterial_canker_signs,tomato_birds_eye_fruit_spots,supporting,1.0,new,Bird's-eye spots on fruit
+tomato_bacterial_canker_signs,tomato_wilting,supporting,0.5,new,Plants wilt
+tomato_bacterial_pith_necrosis_signs,tomato_dark_hollow_stem_pith,required,1.0,new,Stem pith is dark or hollow
+tomato_bacterial_pith_necrosis_signs,tomato_wilting,supporting,0.5,new,Plants wilt
+tomato_mosaic_virus_signs,tomato_mosaic_leaf_pattern,required,1.0,new,Light and dark green mosaic on leaves
+tomato_mosaic_virus_signs,tomato_leaf_distortion,supporting,0.5,new,Leaves are distorted
+tomato_mosaic_virus_signs,tomato_uneven_fruit,supporting,0.5,new,Fruit is uneven
+tomato_spotted_wilt_virus_signs,tomato_bronzing,required,1.0,new,Bronzing
+tomato_spotted_wilt_virus_signs,tomato_rings_on_fruit,supporting,1.0,new,Rings on fruit
+tomato_spotted_wilt_virus_signs,tomato_necrotic_spots,supporting,0.5,new,Necrotic (dead) spots
+tomato_spotted_wilt_virus_signs,tomato_stunting_bushy_growth,supporting,0.5,new,Plants are stunted or bushy
+tomato_cucumber_mosaic_virus_signs,tomato_narrow_leaves,required,1.0,new,Leaves are narrow
+tomato_cucumber_mosaic_virus_signs,tomato_leaf_distortion,supporting,0.5,new,Leaves are distorted
+tomato_cucumber_mosaic_virus_signs,tomato_weak_growth,supporting,0.5,new,Plants grow weakly
+tomato_tobacco_mosaic_virus_signs,tomato_mosaic_leaf_pattern,required,1.0,new,Light and dark green mosaic on leaves
+tomato_tobacco_mosaic_virus_signs,tomato_leaf_distortion,supporting,0.5,new,Leaves are distorted
+tomato_tobacco_mosaic_virus_signs,tomato_uneven_fruit,supporting,0.5,new,Fruit is uneven
+tomato_root_knot_nematodes_signs,tomato_root_galls,required,1.0,new,Galls or knots on roots
+tomato_root_knot_nematodes_signs,tomato_leaf_yellowing,supporting,0.5,new,Leaves turn yellow
+tomato_root_knot_nematodes_signs,tomato_wilting,supporting,0.5,new,Plants wilt
+tomato_root_knot_nematodes_signs,tomato_stunting_bushy_growth,supporting,0.5,new,Plants are stunted or bushy
+tomato_root_lesion_nematodes_signs,tomato_brown_root_lesions,required,1.0,new,Brown lesions on roots
+tomato_root_lesion_nematodes_signs,tomato_damaged_feeder_roots,supporting,0.5,new,Feeder roots are damaged
+tomato_root_lesion_nematodes_signs,tomato_weak_growth,supporting,0.5,new,Plants grow weakly
+tomato_reniform_nematodes_signs,tomato_poor_root_development,required,1.0,new,Poor root development
+tomato_reniform_nematodes_signs,tomato_uneven_plants,supporting,0.5,new,Plants are uneven in size
+tomato_reniform_nematodes_signs,tomato_stunting_bushy_growth,supporting,0.5,new,Plants are stunted or bushy
+tomato_blossom_end_rot_signs,tomato_dark_sunken_blossom_end,required,1.0,new,"Dark, sunken patch at the blossom end of fruit"
+tomato_blossom_end_rot_signs,tomato_irregular_watering,supporting,0.5,new,Watering has been irregular
+tomato_sunscald_signs,tomato_pale_papery_fruit_patch,required,1.0,new,"White, pale or papery patch on exposed fruit"
+tomato_fruit_cracking_signs,tomato_fruit_cracks,required,1.0,new,Radial or concentric cracks on fruit
+tomato_fruit_cracking_signs,tomato_irregular_watering,supporting,0.5,new,Watering has been irregular
+tomato_calcium_deficiency_signs,tomato_distorted_new_growth,required,1.0,new,New growth is distorted
+tomato_calcium_deficiency_signs,tomato_dark_sunken_blossom_end,supporting,0.5,new,"Dark, sunken patch at the blossom end of fruit"
+tomato_magnesium_deficiency_signs,tomato_interveinal_yellowing_older_leaves,required,1.0,new,Yellowing between veins on older leaves
+tomato_nitrogen_deficiency_signs,general_yellowing_older_leaves,required,1.0,new,Older leaves yellow uniformly
+tomato_nitrogen_deficiency_signs,tomato_weak_growth,supporting,0.5,new,Plants grow weakly
+tomato_potassium_deficiency_signs,tomato_leaf_edge_yellowing_scorch,required,1.0,new,Leaf edges yellow or scorched
+tomato_potassium_deficiency_signs,tomato_poor_fruit_quality,supporting,0.5,new,Poor fruit quality

@@ -1,4 +1,4 @@
-# CropGuard frontend update
+<!-- # CropGuard frontend update
 
 This update applies the approved CropGuard brand to the existing Flask application. It was built against repository commit `ff0304a068c3f90439f00bcafdd15dcdbd1b79d5`, which already contains camera capture.
 
@@ -63,4 +63,4 @@ From the repository directory with development dependencies installed:
 .\.venv\Scripts\python.exe -m pylint app tests config.py run.py
 .\.venv\Scripts\python.exe -m flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
 node --test tests/test_camera_upload.cjs
-```
+``` -->

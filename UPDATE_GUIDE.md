@@ -1,4 +1,4 @@
-# How to update the repository using this ZIP
+<!-- # How to update the repository using this ZIP
 
 ## 1. Pull the latest changes from GitHub
 
@@ -72,4 +72,4 @@ python -m pytest -q
 ```
 
 GitHub-hosted runs will start after you push the new commit.
-
+ -->

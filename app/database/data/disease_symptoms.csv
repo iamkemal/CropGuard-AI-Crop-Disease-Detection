@@ -1,0 +1,158 @@
+﻿disease_slug,symptom_slug,weight,is_key,record_status,_disease_name,_symptom_label
+northern_leaf_blight,long_cigar_shaped_lesions,1.0,1,existing,Northern corn leaf blight,"Long, cigar-shaped leaf lesions"
+northern_leaf_blight,maize_lower_leaf_lesions,0.5,0,existing,Northern corn leaf blight,Lesions first appear on lower leaves
+northern_leaf_blight,gray_tan_leaf_lesions,0.5,0,existing,Northern corn leaf blight,Gray or tan leaf lesions
+gray_leaf_spot,maize_lower_leaf_lesions,0.5,0,existing,Gray leaf spot,Lesions first appear on lower leaves
+gray_leaf_spot,rectangular_vein_bounded_lesions,1.0,1,existing,Gray leaf spot,Rectangular lesions bounded by leaf veins
+gray_leaf_spot,gray_tan_leaf_lesions,0.5,0,existing,Gray leaf spot,Gray or tan leaf lesions
+common_rust,brick_red_leaf_pustules,1.0,1,existing,Common rust,Raised brick-red leaf pustules
+common_rust,yellow_flecks_near_pustules,0.5,0,existing,Common rust,Yellow flecks near leaf pustules
+common_rust,black_aging_pustules,0.5,0,existing,Common rust,Older pustules turn dark or black
+maize_streak_virus,yellow_streaks_along_veins,1.0,1,existing,Maize streak virus (MSV),Pale yellow streaks run along leaf veins
+maize_streak_virus,maize_stunting,0.5,0,existing,Maize streak virus (MSV),Plants are smaller or stunted
+maize_streak_virus,maize_leaf_curl,0.5,0,existing,Maize streak virus (MSV),Leaves are curled or distorted
+early_blight,dark_lower_leaf_spots,0.5,0,existing,Early blight,Dark spots start on lower leaves
+early_blight,concentric_rings_in_spots,1.0,1,existing,Early blight,Spots have concentric rings
+early_blight,yellowing_around_leaf_spots,0.5,0,existing,Early blight,Leaves yellow around spots
+late_blight,water_soaked_irregular_lesions,1.0,1,existing,Late blight,Irregular water-soaked leaf lesions
+late_blight,white_growth_leaf_underside,0.75,1,existing,Late blight,White growth appears under leaves
+late_blight,firm_brown_fruit_lesions,0.5,0,existing,Late blight,Firm brown lesions on fruit
+bacterial_wilt,sudden_tomato_wilting,1.0,1,existing,Bacterial wilt,Plants wilt suddenly
+bacterial_wilt,brown_stem_vascular_tissue,0.75,1,existing,Bacterial wilt,Stem vascular tissue is brown
+bacterial_wilt,wilt_without_yellowing,0.5,0,existing,Bacterial wilt,Wilted leaves initially remain green
+tomato_yellow_leaf_curl_virus,yellowing_young_tomato_leaves,1.0,1,existing,Tomato yellow leaf curl virus (TYLCV),Young leaves turn yellow
+tomato_yellow_leaf_curl_virus,upward_tomato_leaf_curl,1.0,1,existing,Tomato yellow leaf curl virus (TYLCV),Young leaves curl upward
+tomato_yellow_leaf_curl_virus,tomato_stunting_bushy_growth,0.5,0,existing,Tomato yellow leaf curl virus (TYLCV),Plants are stunted or bushy
+tomato_yellow_leaf_curl_virus,tomato_flower_drop,0.5,0,existing,Tomato yellow leaf curl virus (TYLCV),Flowers drop before fruit set
+common_rust,maize_pustules_both_leaf_surfaces,0.5,0,new,Common rust,Pustules appear on both leaf surfaces
+tomato_yellow_leaf_curl_virus,tomato_short_internodes,0.5,0,new,Tomato yellow leaf curl virus (TYLCV),Short internodes
+maize_southern_corn_leaf_blight,maize_small_tan_lesions_red_brown_margins,1.0,1,new,Southern corn leaf blight,Small tan leaf lesions with reddish-brown margins
+maize_southern_rust,maize_orange_golden_pustules,1.0,1,new,Southern rust,Raised orange to golden-orange leaf pustules
+maize_southern_rust,maize_pustules_mainly_upper_surface,0.5,0,new,Southern rust,Pustules are mostly on the upper leaf surface
+maize_common_smut,maize_swollen_galls,1.0,1,new,Common smut,"Large swollen galls on ears, leaves or tassels"
+maize_common_smut,maize_dark_spores_in_galls,0.5,0,new,Common smut,Dark spores inside the galls
+maize_fusarium_ear_rot,maize_white_pink_kernel_mold,1.0,1,new,Fusarium ear rot,White to pink mold on kernels
+maize_fusarium_ear_rot,maize_damaged_discolored_grain,0.5,0,new,Fusarium ear rot,Damaged or discolored grain
+maize_gibberella_ear_rot,maize_pink_red_ear_mold,1.0,1,new,Gibberella ear rot,Pink or reddish mold on the ear
+maize_gibberella_ear_rot,maize_mold_starts_at_ear_tip,0.5,0,new,Gibberella ear rot,Mold starts at the ear tip
+maize_anthracnose_stalk_rot,maize_dark_stalk_lesions,1.0,1,new,Anthracnose stalk rot,Dark lesions on the stalk
+maize_anthracnose_stalk_rot,maize_premature_drying,0.5,0,new,Anthracnose stalk rot,Plants dry out early
+maize_anthracnose_stalk_rot,maize_lodging,0.5,0,new,Anthracnose stalk rot,Plants lodge or fall over
+maize_fusarium_stalk_rot,maize_discolored_internal_stalk,1.0,1,new,Fusarium stalk rot,Tissue inside the stalk is discolored
+maize_fusarium_stalk_rot,maize_weak_stalks,0.5,0,new,Fusarium stalk rot,Stalks are weak
+maize_fusarium_stalk_rot,maize_lodging,0.5,0,new,Fusarium stalk rot,Plants lodge or fall over
+maize_charcoal_rot,maize_gray_black_specks_lower_stalk,1.0,1,new,Charcoal rot,Gray-black specks in the lower stalk
+maize_charcoal_rot,maize_premature_drying,0.5,0,new,Charcoal rot,Plants dry out early
+maize_charcoal_rot,maize_dry_conditions,0.5,0,new,Charcoal rot,The crop has been short of water
+maize_seedling_blight,maize_rotted_seed,1.0,1,new,Seedling blight,Seed is rotted
+maize_seedling_blight,maize_discolored_weak_seedlings,1.0,1,new,Seedling blight,Seedlings are discolored and weak
+maize_seedling_blight,maize_poor_emergence,0.5,0,new,Seedling blight,Poor seedling emergence
+maize_goss_wilt,maize_water_soaked_leaf_lesions,1.0,1,new,Goss's wilt,Water-soaked leaf lesions
+maize_goss_wilt,gray_tan_leaf_lesions,0.5,0,new,Goss's wilt,Gray or tan leaf lesions
+maize_goss_wilt,maize_freckles_in_lesions,0.75,0,new,Goss's wilt,Freckles appear with the leaf lesions
+maize_stewart_wilt,maize_long_pale_green_yellow_streaks,1.0,1,new,Stewart's wilt,Long pale-green to yellow leaf streaks
+maize_stewart_wilt,maize_wilting,0.5,0,new,Stewart's wilt,Plants wilt
+maize_bacterial_leaf_streak,maize_narrow_water_soaked_streaks,1.0,1,new,Bacterial leaf streak,Narrow water-soaked streaks between leaf veins
+maize_bacterial_stalk_rot,maize_soft_water_soaked_stalk,1.0,1,new,Bacterial stalk rot,"Soft, water-soaked stalk tissue"
+maize_bacterial_stalk_rot,maize_lodging,0.5,0,new,Bacterial stalk rot,Plants lodge or fall over
+maize_bacterial_leaf_stripe,maize_long_narrow_leaf_stripes,1.0,1,new,Bacterial leaf stripe,Long narrow leaf stripes
+maize_bacterial_leaf_stripe,maize_stripes_turn_brown,0.5,0,new,Bacterial leaf stripe,Leaf stripes turn brown or dead
+maize_dwarf_mosaic_virus,maize_mosaic_leaf_pattern,1.0,1,new,Maize dwarf mosaic virus,Mosaic or mottled pattern on leaves
+maize_dwarf_mosaic_virus,maize_leaf_yellowing,0.5,0,new,Maize dwarf mosaic virus,Leaves turn yellow
+maize_dwarf_mosaic_virus,maize_stunting,0.5,0,new,Maize dwarf mosaic virus,Plants are smaller or stunted
+maize_chlorotic_mottle_virus,maize_mosaic_leaf_pattern,1.0,1,new,Maize chlorotic mottle virus,Mosaic or mottled pattern on leaves
+maize_chlorotic_mottle_virus,maize_leaf_streaking,0.5,0,new,Maize chlorotic mottle virus,Streaks on leaves
+maize_chlorotic_mottle_virus,maize_stunting,0.5,0,new,Maize chlorotic mottle virus,Plants are smaller or stunted
+maize_sugarcane_mosaic_virus,maize_mosaic_leaf_pattern,1.0,1,new,Sugarcane mosaic virus,Mosaic or mottled pattern on leaves
+maize_sugarcane_mosaic_virus,maize_stunting,0.5,0,new,Sugarcane mosaic virus,Plants are smaller or stunted
+maize_lethal_necrosis,maize_severe_leaf_chlorosis_necrosis,1.0,1,new,Maize lethal necrosis,Severe leaf yellowing with dead tissue
+maize_lethal_necrosis,maize_plants_die,0.5,0,new,Maize lethal necrosis,Plants die
+maize_lethal_necrosis,maize_poor_ear_development,0.5,0,new,Maize lethal necrosis,Poor ear or kernel development
+maize_lesion_nematodes,maize_brown_root_lesions,1.0,1,new,Lesion nematodes,Brown lesions on roots
+maize_lesion_nematodes,maize_damaged_roots,0.5,0,new,Lesion nematodes,Roots are damaged
+maize_lesion_nematodes,maize_stunting,0.5,0,new,Lesion nematodes,Plants are smaller or stunted
+maize_root_knot_nematodes,maize_root_galls,1.0,1,new,Root-knot nematodes,Galls on roots
+maize_root_knot_nematodes,maize_uneven_plants,0.5,0,new,Root-knot nematodes,Plants are uneven in size
+maize_root_knot_nematodes,maize_stunting,0.5,0,new,Root-knot nematodes,Plants are smaller or stunted
+maize_sting_nematodes,maize_stubby_roots,1.0,1,new,Sting nematodes,Roots are short and stubby
+maize_sting_nematodes,maize_poor_emergence,0.5,0,new,Sting nematodes,Poor seedling emergence
+maize_sting_nematodes,maize_stunting,0.5,0,new,Sting nematodes,Plants are smaller or stunted
+maize_nitrogen_deficiency,maize_older_leaves_pale_yellow,1.0,1,new,Nitrogen deficiency,Older leaves turn pale green or yellow
+maize_nitrogen_deficiency,maize_stunting,0.5,0,new,Nitrogen deficiency,Plants are smaller or stunted
+maize_phosphorus_deficiency,maize_purplish_leaves,1.0,1,new,Phosphorus deficiency,Leaves look purplish
+maize_phosphorus_deficiency,maize_stunting,0.5,0,new,Phosphorus deficiency,Plants are smaller or stunted
+maize_potassium_deficiency,maize_leaf_edges_yellow_brown,1.0,1,new,Potassium deficiency,Leaf edges turn yellow or brown
+maize_potassium_deficiency,maize_weak_stalks,0.5,0,new,Potassium deficiency,Stalks are weak
+maize_zinc_deficiency,maize_broad_pale_bands,1.0,1,new,Zinc deficiency,Broad pale bands or whitish areas on leaves
+maize_zinc_deficiency,maize_short_internodes,0.5,0,new,Zinc deficiency,Short internodes
+maize_drought_stress,maize_leaf_curl,1.0,1,new,Drought stress,Leaves are curled or distorted
+maize_drought_stress,maize_dry_conditions,1.0,1,new,Drought stress,The crop has been short of water
+maize_drought_stress,maize_wilting,0.5,0,new,Drought stress,Plants wilt
+maize_drought_stress,maize_poor_ear_development,0.5,0,new,Drought stress,Poor ear or kernel development
+maize_waterlogging,maize_waterlogged_soil,1.0,1,new,Waterlogging,Soil is waterlogged
+maize_waterlogging,maize_leaf_yellowing,0.5,0,new,Waterlogging,Leaves turn yellow
+maize_waterlogging,maize_stunting,0.5,0,new,Waterlogging,Plants are smaller or stunted
+maize_waterlogging,maize_damaged_roots,0.5,0,new,Waterlogging,Roots are damaged
+maize_heat_stress_at_flowering,maize_incomplete_kernel_set,1.0,1,new,Heat stress at flowering,Incomplete kernel set
+maize_heat_stress_at_flowering,maize_hot_weather_at_flowering,1.0,1,new,Heat stress at flowering,Very hot weather during flowering
+maize_heat_stress_at_flowering,maize_exposed_ear_tips,0.5,0,new,Heat stress at flowering,Ear tips are exposed
+tomato_fusarium_wilt,tomato_one_sided_wilt,1.0,1,new,Fusarium wilt,Wilting on one side of the plant
+tomato_fusarium_wilt,tomato_leaf_yellowing,0.5,0,new,Fusarium wilt,Leaves turn yellow
+tomato_fusarium_wilt,brown_stem_vascular_tissue,0.75,0,new,Fusarium wilt,Stem vascular tissue is brown
+tomato_verticillium_wilt,tomato_gradual_wilting,1.0,1,new,Verticillium wilt,Plants wilt gradually
+tomato_verticillium_wilt,general_yellowing_older_leaves,0.5,0,new,Verticillium wilt,Older leaves yellow uniformly
+tomato_septoria_leaf_spot,tomato_small_round_spots_pale_centres,1.0,1,new,Septoria leaf spot,Many small round spots with pale centres and dark margins
+tomato_powdery_mildew,tomato_white_powdery_patches,1.0,1,new,Powdery mildew,White powdery patches on leaves
+tomato_anthracnose,tomato_sunken_dark_fruit_lesions,1.0,1,new,Anthracnose,Sunken dark lesions on ripe fruit
+tomato_gray_mold,tomato_gray_fuzzy_growth,1.0,1,new,Gray mold,"Gray fuzzy growth on leaves, stems or fruit"
+tomato_damping_off,tomato_seedling_rot_at_soil_line,1.0,1,new,Damping-off,Seedlings rot at the soil line
+tomato_damping_off,tomato_seedlings_collapse,0.5,0,new,Damping-off,Seedlings collapse
+tomato_southern_blight,tomato_white_growth_stem_base,1.0,1,new,Southern blight,White fungal growth near the stem base
+tomato_southern_blight,sudden_tomato_wilting,0.5,0,new,Southern blight,Plants wilt suddenly
+tomato_leaf_mold,tomato_olive_green_mold_underside,1.0,1,new,Leaf mold,Olive-green mold under leaves
+tomato_leaf_mold,tomato_yellow_patches_upper_leaf,0.5,0,new,Leaf mold,Yellow patches on the upper leaf surface
+tomato_white_mold,tomato_white_cottony_growth,1.0,1,new,White mold,White cottony growth on the plant
+tomato_white_mold,tomato_stem_lesions,0.5,0,new,White mold,Lesions on the stem
+tomato_bacterial_spot,tomato_small_dark_leaf_spots,1.0,1,new,Bacterial spot,Small dark spots on leaves
+tomato_bacterial_spot,tomato_raised_scabby_fruit_spots,1.0,1,new,Bacterial spot,Raised or scabby spots on fruit
+tomato_bacterial_speck,tomato_tiny_spots_yellow_halos,1.0,1,new,Bacterial speck,"Tiny dark spots, often with yellow halos"
+tomato_bacterial_canker,tomato_stem_cankers,1.0,1,new,Bacterial canker,Cankers on the stem
+tomato_bacterial_canker,tomato_birds_eye_fruit_spots,1.0,1,new,Bacterial canker,Bird's-eye spots on fruit
+tomato_bacterial_canker,tomato_wilting,0.5,0,new,Bacterial canker,Plants wilt
+tomato_bacterial_pith_necrosis,tomato_dark_hollow_stem_pith,1.0,1,new,Bacterial pith necrosis,Stem pith is dark or hollow
+tomato_bacterial_pith_necrosis,tomato_wilting,0.5,0,new,Bacterial pith necrosis,Plants wilt
+tomato_mosaic_virus,tomato_mosaic_leaf_pattern,1.0,1,new,Tomato mosaic virus (ToMV),Light and dark green mosaic on leaves
+tomato_mosaic_virus,tomato_leaf_distortion,0.5,0,new,Tomato mosaic virus (ToMV),Leaves are distorted
+tomato_mosaic_virus,tomato_uneven_fruit,0.5,0,new,Tomato mosaic virus (ToMV),Fruit is uneven
+tomato_spotted_wilt_virus,tomato_bronzing,1.0,1,new,Tomato spotted wilt virus (TSWV),Bronzing
+tomato_spotted_wilt_virus,tomato_rings_on_fruit,1.0,1,new,Tomato spotted wilt virus (TSWV),Rings on fruit
+tomato_spotted_wilt_virus,tomato_necrotic_spots,0.5,0,new,Tomato spotted wilt virus (TSWV),Necrotic (dead) spots
+tomato_spotted_wilt_virus,tomato_stunting_bushy_growth,0.5,0,new,Tomato spotted wilt virus (TSWV),Plants are stunted or bushy
+tomato_cucumber_mosaic_virus,tomato_narrow_leaves,1.0,1,new,Cucumber mosaic virus (CMV),Leaves are narrow
+tomato_cucumber_mosaic_virus,tomato_leaf_distortion,0.5,0,new,Cucumber mosaic virus (CMV),Leaves are distorted
+tomato_cucumber_mosaic_virus,tomato_weak_growth,0.5,0,new,Cucumber mosaic virus (CMV),Plants grow weakly
+tomato_tobacco_mosaic_virus,tomato_mosaic_leaf_pattern,1.0,1,new,Tobacco mosaic virus (TMV),Light and dark green mosaic on leaves
+tomato_tobacco_mosaic_virus,tomato_leaf_distortion,0.5,0,new,Tobacco mosaic virus (TMV),Leaves are distorted
+tomato_tobacco_mosaic_virus,tomato_uneven_fruit,0.5,0,new,Tobacco mosaic virus (TMV),Fruit is uneven
+tomato_root_knot_nematodes,tomato_root_galls,1.0,1,new,Root-knot nematodes,Galls or knots on roots
+tomato_root_knot_nematodes,tomato_leaf_yellowing,0.5,0,new,Root-knot nematodes,Leaves turn yellow
+tomato_root_knot_nematodes,tomato_wilting,0.5,0,new,Root-knot nematodes,Plants wilt
+tomato_root_knot_nematodes,tomato_stunting_bushy_growth,0.5,0,new,Root-knot nematodes,Plants are stunted or bushy
+tomato_root_lesion_nematodes,tomato_brown_root_lesions,1.0,1,new,Root-lesion nematodes,Brown lesions on roots
+tomato_root_lesion_nematodes,tomato_damaged_feeder_roots,0.5,0,new,Root-lesion nematodes,Feeder roots are damaged
+tomato_root_lesion_nematodes,tomato_weak_growth,0.5,0,new,Root-lesion nematodes,Plants grow weakly
+tomato_reniform_nematodes,tomato_poor_root_development,1.0,1,new,Reniform nematodes,Poor root development
+tomato_reniform_nematodes,tomato_uneven_plants,0.5,0,new,Reniform nematodes,Plants are uneven in size
+tomato_reniform_nematodes,tomato_stunting_bushy_growth,0.5,0,new,Reniform nematodes,Plants are stunted or bushy
+tomato_blossom_end_rot,tomato_dark_sunken_blossom_end,1.0,1,new,Blossom-end rot,"Dark, sunken patch at the blossom end of fruit"
+tomato_blossom_end_rot,tomato_irregular_watering,0.5,0,new,Blossom-end rot,Watering has been irregular
+tomato_sunscald,tomato_pale_papery_fruit_patch,1.0,1,new,Sunscald,"White, pale or papery patch on exposed fruit"
+tomato_fruit_cracking,tomato_fruit_cracks,1.0,1,new,Fruit cracking,Radial or concentric cracks on fruit
+tomato_fruit_cracking,tomato_irregular_watering,0.5,0,new,Fruit cracking,Watering has been irregular
+tomato_calcium_deficiency,tomato_distorted_new_growth,1.0,1,new,Calcium deficiency,New growth is distorted
+tomato_calcium_deficiency,tomato_dark_sunken_blossom_end,0.5,0,new,Calcium deficiency,"Dark, sunken patch at the blossom end of fruit"
+tomato_magnesium_deficiency,tomato_interveinal_yellowing_older_leaves,1.0,1,new,Magnesium deficiency,Yellowing between veins on older leaves
+tomato_nitrogen_deficiency,general_yellowing_older_leaves,1.0,1,new,Nitrogen deficiency,Older leaves yellow uniformly
+tomato_nitrogen_deficiency,tomato_weak_growth,0.5,0,new,Nitrogen deficiency,Plants grow weakly
+tomato_potassium_deficiency,tomato_leaf_edge_yellowing_scorch,1.0,1,new,Potassium deficiency,Leaf edges yellow or scorched
+tomato_potassium_deficiency,tomato_poor_fruit_quality,0.5,0,new,Potassium deficiency,Poor fruit quality

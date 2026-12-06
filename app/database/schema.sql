@@ -128,6 +128,43 @@ CREATE TABLE IF NOT EXISTS diagnosis_candidates (
     UNIQUE (diagnosis_id, rank)
 );
 
+CREATE TABLE IF NOT EXISTS diagnosis_image_predictions (
+    diagnosis_id INTEGER PRIMARY KEY
+        REFERENCES diagnoses(id) ON DELETE CASCADE,
+
+    model_name TEXT NOT NULL,
+    model_version TEXT NOT NULL,
+    predicted_class TEXT NOT NULL,
+    display_name TEXT NOT NULL,
+
+    predicted_crop TEXT CHECK (
+        predicted_crop IN ('maize', 'tomato')
+        OR predicted_crop IS NULL
+    ),
+
+    disease_slug TEXT,
+
+    score_percent REAL NOT NULL CHECK (
+        score_percent BETWEEN 0 AND 100
+    ),
+
+    status TEXT NOT NULL CHECK (
+        status IN (
+            'disease_predicted',
+            'healthy',
+            'low_score',
+            'unsupported_crop',
+            'crop_mismatch',
+            'unmapped_disease'
+        )
+    ),
+
+    accepted INTEGER NOT NULL CHECK (accepted IN (0, 1)),
+
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+
 CREATE INDEX IF NOT EXISTS idx_diseases_crop_id ON diseases(crop_id);
 CREATE INDEX IF NOT EXISTS idx_symptoms_crop_id ON symptoms(crop_id);
 CREATE INDEX IF NOT EXISTS idx_rules_disease_id ON rules(disease_id);

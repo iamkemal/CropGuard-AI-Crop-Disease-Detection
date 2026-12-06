@@ -111,6 +111,16 @@ class FarmerWorkflowTests(FlaskTestCase):
                 (diagnosis_id,),
             ).fetchone()[0]
 
+            image_prediction = connection.execute(
+                """
+                SELECT model_name, model_version, predicted_class,
+                       score_percent, status, accepted
+                FROM diagnosis_image_predictions
+                WHERE diagnosis_id = ?
+                """,
+                (diagnosis_id,),
+            ).fetchone()
+
         self.assertEqual(diagnosis[0], "matched")
         self.assertTrue(diagnosis[1])
         self.assertTrue((self.upload_path / diagnosis[1]).is_file())
@@ -118,6 +128,26 @@ class FarmerWorkflowTests(FlaskTestCase):
         self.assertGreater(candidate[1], 0)
         self.assertEqual(candidate[2], "tomato_early_blight")
         self.assertEqual(selected_count, 2)
+        self.assertIsNotNone(image_prediction)
+        self.assertEqual(image_prediction[0], "MobileNetV2")
+        self.assertEqual(
+            image_prediction[1],
+            "model_4_mobilenet_finetuned.keras",
+        )
+        self.assertGreaterEqual(image_prediction[3], 0)
+        self.assertLessEqual(image_prediction[3], 100)
+        self.assertIn(
+            image_prediction[4],
+            {
+                "disease_predicted",
+                "healthy",
+                "low_score",
+                "unsupported_crop",
+                "crop_mismatch",
+                "unmapped_disease",
+            },
+        )
+        self.assertIn(image_prediction[5], (0, 1))
 
         result_response = self.client.get(diagnosis_url)
         self.assertEqual(result_response.status_code, 200)
@@ -134,7 +164,7 @@ class FarmerWorkflowTests(FlaskTestCase):
 
     def test_uploaded_image_is_not_used_to_classify_unmatched_symptoms(self) -> None:
         """Verify uploaded photos do not influence symptom-only disease inference."""
-        response = self.client.post(
+        response = self.client.post
             "/farmer/crops/tomato",
             data={
                 "symptoms": ["general_yellowing_older_leaves"],

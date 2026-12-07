@@ -6,9 +6,12 @@ from contextlib import closing
 from io import BytesIO
 from urllib.parse import urlparse
 
+from unittest.mock import patch
+
 from PIL import Image
 from werkzeug.security import generate_password_hash
 
+from app.services.image_classifier import ImagePrediction
 from tests.support import FlaskTestCase
 
 
@@ -73,15 +76,32 @@ class FarmerWorkflowTests(FlaskTestCase):
 
     def test_diagnosis_saves_symptoms_candidate_and_private_image(self) -> None:
         """Verify a submitted diagnosis stores its evidence and private photo."""
-        response = self.client.post(
-            "/farmer/crops/tomato",
-            data={
-                "symptoms": [
-                    "concentric_rings_in_spots",
-                    "dark_lower_leaf_spots",
-                ],
-                "crop_image": (self.create_image(), "field.png", "image/png"),
-            },
+        mock_prediction = ImagePrediction(
+            class_label="Tomato___Early_blight",
+            display_name="Early Blight",
+            predicted_crop="tomato",
+            disease_slug="early_blight",
+            score_percent=88.0,
+            status="disease_predicted",
+            accepted=True,
+        )
+        with patch(
+            "app.blueprints.farmer.routes.predict_crop_image",
+            return_value=mock_prediction,
+        ):
+            response = self.client.post(
+                "/farmer/crops/tomato",
+                data={
+                    "symptoms": [
+                        "concentric_rings_in_spots",
+                        "dark_lower_leaf_spots",
+                    ],
+                    "crop_image": (
+                        self.create_image(),
+                        "field.png",
+                        "image/png",
+                    ),
+                },
             content_type="multipart/form-data",
         )
 

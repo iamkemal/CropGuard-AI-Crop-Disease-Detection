@@ -15,6 +15,8 @@ INPUT_SIZE = (224, 224)
 EXPECTED_CLASSES = 38
 CONFIDENCE_THRESHOLD = 70.0
 
+SUPPORTED_CROPS = {"maize", "tomato"}
+
 MODEL_PATH = (
     Path(__file__).resolve().parents[2]
     / "models"
@@ -139,16 +141,18 @@ def _load_model_cached(model_path: str):
         )
 
     try:
-        import tensorflow as tf
+        import tensorflow as tf  # pylint: disable=import-outside-toplevel
 
-        model = tf.keras.models.load_model(
+        model = tf.keras.models.load_model(  # pylint: disable=no-member
             str(path),
             compile=False,
         )
+
     except ImportError as error:
         raise ImageClassifierError(
             "TensorFlow is not installed in the active Python environment."
         ) from error
+
     except Exception as error:
         raise ImageClassifierError(
             f"Could not load the CropGuard image model: {error}"
@@ -167,24 +171,13 @@ def _load_model_cached(model_path: str):
     return model
 
 
-def predict_crop_image(
-    image_path: str | Path,
-    selected_crop: str,
-    model_path: str | Path | None = None,
-) -> ImagePrediction:
-    """Classify a stored crop image without modifying the original file."""
-
-    if selected_crop not in {"maize", "tomato"}:
-        raise ValueError("Selected crop must be 'maize' or 'tomato'.")
-
-    selected_model_path = Path(model_path or MODEL_PATH).resolve()
-    model = _load_model_cached(str(selected_model_path))
+def _process_image(image_path: str | Path) -> np.ndarray:
+    """Open, normalize, resize and convert an image into a model array."""
 
     try:
         with Image.open(image_path) as source:
             image = ImageOps.exif_transpose(source)
 
-            # Flatten transparent images onto a white background.
             if "A" in image.getbands():
                 rgba_image = image.convert("RGBA")
                 background = Image.new(
@@ -199,13 +192,9 @@ def predict_crop_image(
             else:
                 image = image.convert("RGB")
 
-            # Match the original deployment resizing operation.
             image = image.resize(INPUT_SIZE)
 
-            image_array = np.asarray(
-                image,
-                dtype=np.float32,
-            )
+            return np.asarray(image, dtype=np.float32)
 
     except (
         UnidentifiedImageError,
@@ -216,48 +205,111 @@ def predict_crop_image(
             "The selected image could not be opened or processed."
         ) from error
 
-    batch = np.expand_dims(image_array, axis=0)
+
+def _prediction_status(
+    class_label: str,
+    predicted_crop: str | None,
+    disease_slug: str | None,
+    selected_crop: str,
+    score_percent: float,
+) -> str:
+    """Determine whether a model prediction is supported."""
+
+    if score_percent < CONFIDENCE_THRESHOLD:
+        return "low_score"
+
+    if predicted_crop is None:
+        return "unsupported_crop"
+
+    if predicted_crop != selected_crop:
+        return "crop_mismatch"
+
+    if class_label in HEALTHY_CLASSES:
+        return "healthy"
+
+    if disease_slug is None:
+        return "unmapped_disease"
+
+    return "disease_predicted"
+
+def _predict_class(
+    model,
+    batch: np.ndarray,
+) -> tuple[str, float]:
+    """Run model inference and return the predicted class and score."""
 
     try:
-        # Preprocessing is already inside the saved model.
         predictions = model([batch], training=False).numpy()
+
     except Exception as error:
         raise ImageClassifierError(
-            f"Image prediction failed: {error}"
+            "The model could not generate a prediction."
         ) from error
 
-    if predictions.shape != (1, EXPECTED_CLASSES):
+    if predictions.ndim != 2 or predictions.shape[0] != 1:
         raise ImageClassifierError(
-            f"Unexpected prediction output: {predictions.shape}"
+            "The model returned an invalid prediction shape."
         )
 
-    scores = predictions[0]
-
-    if not np.isfinite(scores).all():
+    if predictions.shape[1] != len(CLASS_NAMES):
         raise ImageClassifierError(
-            "The model returned invalid numerical predictions."
+            "The model output does not match the expected disease classes."
         )
 
-    class_index = int(np.argmax(scores))
-    class_label = CLASS_NAMES[class_index]
+    if not np.isfinite(predictions).all():
+        raise ImageClassifierError(
+            "The model returned invalid prediction values."
+        )
 
-    score_percent = float(scores[class_index]) * 100.0
+    predicted_index = int(np.argmax(predictions[0]))
+    class_label = CLASS_NAMES[predicted_index]
+    score_percent = round(
+        float(predictions[0][predicted_index]) * 100,
+        2,
+    )
+
+    return class_label, score_percent
+
+def predict_crop_image(
+    image_path: str | Path,
+    selected_crop: str,
+    model_path: str | Path | None = None,
+) -> ImagePrediction:
+    """Predict a crop disease from an uploaded image."""
+
+    selected_crop = selected_crop.strip().lower()
+
+    if selected_crop not in SUPPORTED_CROPS:
+        raise ImageClassifierError(
+            "The selected crop is not supported."
+        )
+
+    selected_model_path = Path(model_path or MODEL_PATH)
+
+    if not selected_model_path.is_file():
+        raise ImageClassifierError(
+            "The image classification model was not found."
+        )
+
+    model = _load_model_cached(
+        str(selected_model_path.resolve())
+    )
+
+    image_array = _process_image(image_path)
+    batch = np.expand_dims(image_array, axis=0)
+
+    class_label, score_percent = _predict_class(model, batch)
+
     predicted_crop = _class_crop(class_label)
     disease_slug = CLASS_TO_DISEASE_SLUG.get(class_label)
 
-    # Do not present weak or out-of-scope predictions as a diagnosis.
-    if score_percent < CONFIDENCE_THRESHOLD:
-        status = "low_score"
-    elif predicted_crop is None:
-        status = "unsupported_crop"
-    elif predicted_crop != selected_crop:
-        status = "crop_mismatch"
-    elif class_label in HEALTHY_CLASSES:
-        status = "healthy"
-    elif disease_slug is None:
-        status = "unmapped_disease"
-    else:
-        status = "disease_predicted"
+    status = _prediction_status(
+        class_label,
+        predicted_crop,
+        disease_slug,
+        selected_crop,
+        score_percent,
+    )
 
     accepted = status in {"healthy", "disease_predicted"}
 
@@ -266,7 +318,7 @@ def predict_crop_image(
         display_name=_display_name(class_label),
         predicted_crop=predicted_crop,
         disease_slug=disease_slug,
-        score_percent=round(score_percent, 2),
+        score_percent=score_percent,
         status=status,
         accepted=accepted,
     )

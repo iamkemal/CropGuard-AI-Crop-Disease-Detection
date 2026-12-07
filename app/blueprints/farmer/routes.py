@@ -21,6 +21,11 @@ from app.blueprints.farmer.blueprint import farmer_bp
 from app.database import get_db
 from app.services.diagnosis_service import get_diagnosis_symptoms
 from app.services.inference_engine import InferenceResult, infer_disease
+from app.services.image_classifier import (
+    ImageClassifierError,
+    ImagePrediction,
+    predict_crop_image,
+)
 from app.services.upload_service import UploadValidationError, save_crop_image
 
 
@@ -124,6 +129,8 @@ def crop_diagnosis(crop_slug: str):
 
     uploaded_file = request.files.get("crop_image")
     image_path = None
+    image_prediction = None
+
     if uploaded_file is not None and uploaded_file.filename:
         try:
             image_path = save_crop_image(
@@ -142,6 +149,23 @@ def crop_diagnosis(crop_slug: str):
                 400,
             )
 
+        # Analyze the saved photo using the TensorFlow model.
+        try:
+            image_prediction = predict_crop_image(
+                Path(current_app.config["UPLOAD_FOLDER"]) / image_path,
+                crop_slug,
+            )
+        except ImageClassifierError:
+            current_app.logger.exception(
+                "AI image classification failed."
+            )
+            flash(
+                "The photo was saved, but AI image analysis "
+                "could not be completed. Symptom-based results "
+                "are still available.",
+                "warning",
+            )
+
     diagnosis_id = _save_diagnosis(
         connection,
         result,
@@ -149,6 +173,23 @@ def crop_diagnosis(crop_slug: str):
         int(crop["id"]),
         image_path,
     )
+
+    if image_prediction is not None:
+        try:
+            _save_image_prediction(
+                connection,
+                diagnosis_id,
+                image_prediction,
+            )
+        except sqlite3.Error:
+            current_app.logger.exception(
+                "Could not save the AI image prediction."
+            )
+            flash(
+                "The symptom-based diagnosis was saved, "
+                "but the AI prediction could not be stored.",
+                "warning",
+            )
     return redirect(url_for("farmer.diagnosis_result", diagnosis_id=diagnosis_id))
 
 
@@ -232,6 +273,48 @@ def _save_diagnosis(
             stored_image.unlink(missing_ok=True)
         raise
 
+def _save_image_prediction(
+    connection: sqlite3.Connection,
+    diagnosis_id: int,
+    prediction: ImagePrediction,
+) -> None:
+    """Store AI image prediction separately from symptom-based results."""
+
+    try:
+        connection.execute(
+            """
+            INSERT INTO diagnosis_image_predictions (
+                diagnosis_id,
+                model_name,
+                model_version,
+                predicted_class,
+                display_name,
+                predicted_crop,
+                disease_slug,
+                score_percent,
+                status,
+                accepted
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                diagnosis_id,
+                "MobileNetV2",
+                "cropguard_mobilenetv2.keras",
+                prediction.class_label,
+                prediction.display_name,
+                prediction.predicted_crop,
+                prediction.disease_slug,
+                prediction.score_percent,
+                prediction.status,
+                int(prediction.accepted),
+            ),
+        )
+        connection.commit()
+
+    except sqlite3.Error:
+        connection.rollback()
+        raise
 
 @farmer_bp.get("/diagnoses/<int:diagnosis_id>")
 @roles_required("farmer")
@@ -252,6 +335,16 @@ def diagnosis_result(diagnosis_id: int):
         abort(404)
 
     selected_symptoms = get_diagnosis_symptoms(connection, diagnosis_id)
+    image_prediction = connection.execute(
+        """
+        SELECT model_name, model_version, predicted_class,
+               display_name, predicted_crop, disease_slug,
+               score_percent, status, accepted, created_at
+        FROM diagnosis_image_predictions
+        WHERE diagnosis_id = ?
+        """,
+        (diagnosis_id,),
+    ).fetchone()
     candidate_rows = connection.execute(
         """
         SELECT dc.disease_id, dc.rank, dc.match_score, dc.confidence_level,
@@ -304,8 +397,8 @@ def diagnosis_result(diagnosis_id: int):
         diagnosis=diagnosis,
         selected_symptoms=selected_symptoms,
         candidates=candidates,
+        image_prediction=image_prediction,
     )
-
 
 @farmer_bp.get("/history")
 @roles_required("farmer")

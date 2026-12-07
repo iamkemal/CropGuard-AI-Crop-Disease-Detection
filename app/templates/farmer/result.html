@@ -2,6 +2,103 @@
 {% block title %}Diagnosis result | CropGuard{% endblock %}
 {% block content %}
 <div class="workspace-heading result-intro"><div><p class="eyebrow">{{ diagnosis['crop_name'] }} / Assessment CG-{{ diagnosis['id'] }}</p><h1>{% if diagnosis['outcome'] == 'matched' %}Possible disease matches{% elif diagnosis['outcome'] == 'no_match' %}No stored rule matched{% else %}More evidence is needed{% endif %}</h1><p>{{ diagnosis['explanation'] }}</p></div><a class="btn btn-outline-secondary" href="{{ url_for('farmer.crops') }}">{{ icon('plus',17) }} New diagnosis</a></div>
-<div class="row g-4"><div class="col-lg-8">{% for candidate in candidates %}<article class="content-panel candidate-card"><div class="candidate-heading"><div><span class="status-badge {{ 'status-neutral' if not loop.first else '' }}">Candidate {{ candidate['rank'] }}</span><h2><a href="{{ url_for('farmer.disease_detail', disease_slug=candidate['slug']) }}">{{ candidate['name'] }}</a></h2>{% if candidate['scientific_name'] %}<p class="scientific-name"><em>{{ candidate['scientific_name'] }}</em></p>{% endif %}</div><div class="rule-score">{{ "%.0f"|format(candidate['match_score'] * 100) }}%<small>weighted rule match<br>{{ candidate['confidence_level']|title }} evidence</small></div></div><p>{{ candidate['description'] }}</p><div class="candidate-evidence"><div><h3>Why this appeared</h3><p class="small text-secondary mb-0">{{ candidate['explanation'] }}</p></div><div><h3>Next steps</h3><p class="small text-secondary mb-0">Review the disease guide and care recommendations. Consult a local adviser if symptoms are severe or spreading.</p></div></div><div class="d-flex flex-wrap gap-3 align-items-center mt-4"><a class="btn btn-light-green btn-sm" href="{{ url_for('farmer.disease_detail', disease_slug=candidate['slug']) }}">View disease guide {{ icon('arrow',16) }}</a></div><details class="evidence-details"><summary>{{ icon('rules',17) }} View rule evidence</summary><div><p><strong>Cause:</strong> {{ candidate['cause'] }}</p><h3 class="h6">Rules that contributed</h3><ul>{% for rule in candidate['rules'] %}<li><strong>{{ rule['name'] }}:</strong> {{ rule['description'] }}</li>{% endfor %}</ul></div></details>{% for category in ['treatment', 'prevention'] %}{% set recommendations = candidate['treatments']|selectattr('category', 'equalto', category)|list %}{% if recommendations %}<section class="recommendation-block"><h3>{{ category|title }}{% if category == 'treatment' %} and care{% endif %}</h3><ul>{% for recommendation in recommendations %}<li>{{ recommendation['recommendation'] }}</li>{% endfor %}</ul></section>{% endif %}{% endfor %}{% if candidate['sources'] %}<details class="evidence-details"><summary>{{ icon('external',17) }} Agricultural references</summary><ul class="source-list">{% for source in candidate['sources'] %}<li><a href="{{ source['url'] }}" target="_blank" rel="noopener noreferrer">{{ source['title'] }}</a> / {{ source['organization'] }}</li>{% endfor %}</ul></details>{% endif %}</article>{% else %}<section class="content-panel"><span class="empty-state-icon">{{ icon('search',30) }}</span><h2>What you can do next</h2><p>Recheck the plant and select any additional symptoms you observe. If symptoms are severe, spreading, or unclear, consult a local agricultural adviser.</p>{% if diagnosis['outcome'] == 'no_match' %}<p class="small text-secondary">A missing rule match does not mean that the plant is healthy.</p>{% endif %}<a class="btn btn-success" href="{{ url_for('farmer.crops') }}">Review another crop {{ icon('arrow',17) }}</a></section>{% endfor %}</div><aside class="col-lg-4"><div class="result-side">{{ notice('The weighted rule-match score measures symptom coverage; it is not a probability or confirmed diagnosis.', 'warning') }}<section class="content-panel"><h2>Symptoms selected</h2>{% if selected_symptoms %}<ul>{% for symptom in selected_symptoms %}<li>{{ symptom['label'] }}</li>{% endfor %}</ul>{% else %}<p class="small text-secondary mb-0">No symptoms were selected.</p>{% endif %}</section>{% if diagnosis['image_path'] %}<section class="content-panel"><h2>Your uploaded photo</h2><a class="record-photo-link" data-image-preview href="{{ url_for('farmer.diagnosis_image', diagnosis_id=diagnosis['id']) }}"><img class="history-image" src="{{ url_for('farmer.diagnosis_image', diagnosis_id=diagnosis['id']) }}" alt="Uploaded crop documentation"></a><p class="image-caption">Stored as documentation only; not used by the inference engine.</p></section>{% endif %}</div></aside></div>
+<div class="row g-4"><div class="col-lg-8">{% for candidate in candidates %}<article class="content-panel candidate-card"><div class="candidate-heading"><div><span class="status-badge {{ 'status-neutral' if not loop.first else '' }}">Candidate {{ candidate['rank'] }}</span><h2><a href="{{ url_for('farmer.disease_detail', disease_slug=candidate['slug']) }}">{{ candidate['name'] }}</a></h2>{% if candidate['scientific_name'] %}<p class="scientific-name"><em>{{ candidate['scientific_name'] }}</em></p>{% endif %}</div><div class="rule-score">{{ "%.0f"|format(candidate['match_score'] * 100) }}%<small>weighted rule match<br>{{ candidate['confidence_level']|title }} evidence</small></div></div><p>{{ candidate['description'] }}</p><div class="candidate-evidence"><div><h3>Why this appeared</h3><p class="small text-secondary mb-0">{{ candidate['explanation'] }}</p></div><div><h3>Next steps</h3><p class="small text-secondary mb-0">Review the disease guide and care recommendations. Consult a local adviser if symptoms are severe or spreading.</p></div></div><div class="d-flex flex-wrap gap-3 align-items-center mt-4"><a class="btn btn-light-green btn-sm" href="{{ url_for('farmer.disease_detail', disease_slug=candidate['slug']) }}">View disease guide {{ icon('arrow',16) }}</a></div><details class="evidence-details"><summary>{{ icon('rules',17) }} View rule evidence</summary><div><p><strong>Cause:</strong> {{ candidate['cause'] }}</p><h3 class="h6">Rules that contributed</h3><ul>{% for rule in candidate['rules'] %}<li><strong>{{ rule['name'] }}:</strong> {{ rule['description'] }}</li>{% endfor %}</ul></div></details>{% for category in ['treatment', 'prevention'] %}{% set recommendations = candidate['treatments']|selectattr('category', 'equalto', category)|list %}{% if recommendations %}<section class="recommendation-block"><h3>{{ category|title }}{% if category == 'treatment' %} and care{% endif %}</h3><ul>{% for recommendation in recommendations %}<li>{{ recommendation['recommendation'] }}</li>{% endfor %}</ul></section>{% endif %}{% endfor %}{% if candidate['sources'] %}<details class="evidence-details"><summary>{{ icon('external',17) }} Agricultural references</summary><ul class="source-list">{% for source in candidate['sources'] %}<li><a href="{{ source['url'] }}" target="_blank" rel="noopener noreferrer">{{ source['title'] }}</a> / {{ source['organization'] }}</li>{% endfor %}</ul></details>{% endif %}</article>{% else %}<section class="content-panel"><span class="empty-state-icon">{{ icon('search',30) }}</span><h2>What you can do next</h2><p>Recheck the plant and select any additional symptoms you observe. If symptoms are severe, spreading, or unclear, consult a local agricultural adviser.</p>{% if diagnosis['outcome'] == 'no_match' %}<p class="small text-secondary">A missing rule match does not mean that the plant is healthy.</p>{% endif %}<a class="btn btn-success" href="{{ url_for('farmer.crops') }}">Review another crop {{ icon('arrow',17) }}</a></section>{% endfor %}</div>
+<aside class="col-lg-4">
+    <div class="result-side">
+
+        {{ notice('The weighted rule-match score measures symptom coverage; it is not a probability or confirmed diagnosis.', 'warning') }}
+
+        {% if image_prediction %}
+        <section class="content-panel">
+            <h2>AI Image Prediction</h2>
+
+            <span class="status-badge">
+                {{ image_prediction['status']|replace('_', ' ')|title }}
+            </span>
+
+            <h3 class="mt-3">
+                {{ image_prediction['display_name'] }}
+            </h3>
+
+            <p class="small text-secondary">
+                Predicted crop: {{ image_prediction['predicted_crop'] or 'Unknown' }}
+            </p>
+
+            <div class="rule-score">
+                {{ "%.1f"|format(image_prediction['score_percent']) }}%
+                <small>Model score</small>
+            </div>
+
+            {% if image_prediction['status'] == 'disease_predicted' %}
+                <p class="small text-success">
+                    The model identified a possible disease class.
+                </p>
+            {% elif image_prediction['status'] == 'healthy' %}
+                <p class="small text-success">
+                    The model classified the image as healthy.
+                </p>
+            {% elif image_prediction['status'] == 'low_score' %}
+                <p class="small text-warning">
+                    The model score is below the configured threshold. The result is inconclusive.
+                </p>
+            {% elif image_prediction['status'] == 'crop_mismatch' %}
+                <p class="small text-warning">
+                    The predicted crop does not match the selected crop.
+                </p>
+            {% elif image_prediction['status'] == 'unsupported_crop' %}
+                <p class="small text-warning">
+                    This crop is not supported by the current model.
+                </p>
+            {% elif image_prediction['status'] == 'unmapped_disease' %}
+                <p class="small text-warning">
+                    The predicted class is not currently mapped to the CropGuard disease database.
+                </p>
+            {% endif %}
+
+            <p class="image-caption">
+                AI image prediction is a preliminary result based on the uploaded photo.
+                It is separate from the symptom-based rule diagnosis and is not a confirmed diagnosis.
+                The model score is not verified diagnostic accuracy.
+            </p>
+
+            <p class="small text-secondary mb-0">
+                Model: {{ image_prediction['model_name'] }}
+            </p>
+        </section>
+        {% endif %}
+
+        <section class="content-panel">
+            <h2>Symptoms selected</h2>
+            {% if selected_symptoms %}
+                <ul>
+                    {% for symptom in selected_symptoms %}
+                        <li>{{ symptom['label'] }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="small text-secondary mb-0">
+                    No symptoms were selected.
+                </p>
+            {% endif %}
+        </section>
+
+        {% if diagnosis['image_path'] %}
+        <section class="content-panel">
+            <h2>Your uploaded photo</h2>
+            <a class="record-photo-link" data-image-preview
+               href="{{ url_for('farmer.diagnosis_image', diagnosis_id=diagnosis['id']) }}">
+                <img class="history-image"
+                     src="{{ url_for('farmer.diagnosis_image', diagnosis_id=diagnosis['id']) }}"
+                     alt="Uploaded crop documentation">
+            </a>
+            <p class="image-caption">
+                This photo was uploaded for AI image prediction. See the prediction result above when available.
+            </p>
+        </section>
+        {% endif %}
+
+    </div>
+</aside>
+</div>
 <div class="result-actions"><a class="btn btn-success" href="{{ url_for('farmer.crops') }}">Start another diagnosis {{ icon('plus',17) }}</a><a class="btn btn-outline-secondary" href="{{ url_for('farmer.history') }}">View diagnosis history</a></div>
 {% endblock %}

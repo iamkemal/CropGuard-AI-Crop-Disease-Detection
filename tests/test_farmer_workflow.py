@@ -132,7 +132,7 @@ class FarmerWorkflowTests(FlaskTestCase):
         self.assertEqual(image_prediction[0], "MobileNetV2")
         self.assertEqual(
             image_prediction[1],
-            "model_4_mobilenet_finetuned.keras",
+            "cropguard_mobilenetv2.keras",
         )
         self.assertGreaterEqual(image_prediction[3], 0)
         self.assertLessEqual(image_prediction[3], 100)
@@ -164,7 +164,7 @@ class FarmerWorkflowTests(FlaskTestCase):
 
     def test_uploaded_image_is_not_used_to_classify_unmatched_symptoms(self) -> None:
         """Verify uploaded photos do not influence symptom-only disease inference."""
-        response = self.client.post
+        response = self.client.post(
             "/farmer/crops/tomato",
             data={
                 "symptoms": ["general_yellowing_older_leaves"],

@@ -300,7 +300,7 @@ def _save_image_prediction(
             (
                 diagnosis_id,
                 "MobileNetV2",
-                "model_4_mobilenet_finetuned.keras",
+                "cropguard_mobilenetv2.keras",
                 prediction.class_label,
                 prediction.display_name,
                 prediction.predicted_crop,
@@ -392,7 +392,7 @@ def diagnosis_result(diagnosis_id: int):
         ).fetchall()
         candidates.append(candidate)
 
-        return render_template(
+    return render_template(
         "farmer/result.html",
         diagnosis=diagnosis,
         selected_symptoms=selected_symptoms,

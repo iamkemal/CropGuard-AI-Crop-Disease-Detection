@@ -130,7 +130,7 @@ The application records the image prediction separately from the symptom-based d
        Evaluate Rules                   v
               |                  Image Prediction
               v                         |
-       Ranked Diseases                   |
+       Ranked Diseases                  |
               |                         |
               v                         v
        Symptom Diagnosis       Separate AI Prediction

@@ -6,6 +6,56 @@
   const preview = byId("cropImagePreview");
   const previewWrap = byId("imagePreviewWrap");
   if (!imageInput || !preview || !previewWrap) return;
+    const dropZone = document.querySelector("[data-drop-zone]");
+
+  if (dropZone) {
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    const allowedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
+    const maxFileSize = 5 * 1024 * 1024;
+
+    const handleDrop = (event) => {
+      event.preventDefault();
+      dropZone.classList.remove("is-drag-over");
+
+      const file = event.dataTransfer.files[0];
+      if (!file) return;
+
+      const extension = file.name
+        .toLowerCase()
+        .slice(file.name.lastIndexOf("."));
+
+      if (
+        !allowedTypes.includes(file.type) &&
+        !allowedExtensions.includes(extension)
+      ) {
+        message(photoError, "Please select a JPG, JPEG, PNG, or WEBP image.");
+        return;
+      }
+
+      if (file.size > maxFileSize) {
+        message(photoError, "The image must not exceed 5 MB.");
+        return;
+      }
+
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      imageInput.files = transfer.files;
+      imageInput.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+
+    dropZone.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      dropZone.classList.add("is-drag-over");
+    });
+
+    dropZone.addEventListener("dragleave", (event) => {
+      if (!dropZone.contains(event.relatedTarget)) {
+        dropZone.classList.remove("is-drag-over");
+      }
+    });
+
+    dropZone.addEventListener("drop", handleDrop);
+  }
 
   const dialog = byId("cameraDialog");
   const video = byId("cameraVideo");

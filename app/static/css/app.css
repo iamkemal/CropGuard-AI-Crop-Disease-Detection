@@ -1499,6 +1499,18 @@ svg.ui-icon {
   padding:28px 22px;
   text-align:center
 }
+.drop-hint {
+  color: var(--cg-muted);
+  font-size: 0.85rem;
+  margin: 8px 0 16px;
+}
+
+.upload-zone.is-drag-over {
+  border-color: var(--cg-primary);
+  background: #edf8f0;
+  outline: 2px dashed var(--cg-primary);
+  outline-offset: 4px;
+}
 .upload-zone>.ui-icon {
   color:var(--cg-primary);
   margin-bottom:15px

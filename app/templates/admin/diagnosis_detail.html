@@ -14,15 +14,32 @@
       <ul class="mb-0">{% for symptom in selected_symptoms %}<li>{{ symptom['label'] }}</li>{% else %}<li>No symptoms selected.</li>{% endfor %}</ul>
     </section>
     <section class="content-panel p-4">
-      <h2 class="h5">Matching disease candidates</h2>
-      <ul class="mb-0">
-        {% for candidate in candidates %}
-          <li class="mb-2"><strong>{{ candidate['rank'] }}. {{ candidate['name'] }}</strong> · {{ "%.0f"|format(candidate['match_score'] * 100) }}% weighted rule match ({{ candidate['confidence_level'] }} evidence)<br><span class="small text-secondary">{{ candidate['explanation'] }}</span></li>
-        {% else %}
-          <li>No disease rule matched.</li>
-        {% endfor %}
-      </ul>
-    </section>
+  <h2 class="h5">Matching disease candidates</h2>
+
+  {% if candidates %}
+  <ul class="mb-0">
+    {% for candidate in candidates %}
+    <li class="mb-2">
+      <strong>{{ candidate['rank'] }}. {{ candidate['name'] }}</strong>
+      · {{ "%.0f"|format(candidate['match_score'] * 100) }}%
+      best matching rule coverage
+      <br>
+      <span class="small text-secondary">
+        {{ candidate['explanation'] }}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <p class="small text-secondary mt-3 mb-0">
+    This percentage measures weighted symptom coverage in the strongest
+    qualifying rule. It is not a disease probability or confirmed diagnosis.
+  </p>
+
+  {% else %}
+  <p class="mb-0">No disease rule matched.</p>
+  {% endif %}
+</section>
   </div>
   <div class="col-lg-5">
     {% if diagnosis['image_path'] %}

@@ -172,7 +172,7 @@ class FarmerWorkflowTests(FlaskTestCase):
         result_response = self.client.get(diagnosis_url)
         self.assertEqual(result_response.status_code, 200)
         self.assertIn(b"possible disease matches", result_response.data.lower())
-        self.assertIn(b"not a probability", result_response.data)
+        self.assertIn(b"not a disease probability", result_response.data)
 
         image_response = self.client.get(
             f"/farmer/diagnoses/{diagnosis_id}/image"

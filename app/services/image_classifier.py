@@ -299,6 +299,11 @@ def predict_crop_image(
     batch = np.expand_dims(image_array, axis=0)
 
     class_label, score_percent = _predict_class(model, batch)
+    print(
+    f"DEBUG AI: class={class_label}, "
+    f"crop={_class_crop(class_label)}, "
+    f"score={score_percent}%"
+)
 
     predicted_crop = _class_crop(class_label)
     disease_slug = CLASS_TO_DISEASE_SLUG.get(class_label)

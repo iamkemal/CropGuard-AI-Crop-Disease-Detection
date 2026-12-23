@@ -157,14 +157,26 @@
     const back = assessment.querySelector("[data-review-back]");
     const submit = assessment.querySelector("[data-assessment-submit]");
     const boxes = [...assessment.querySelectorAll('input[name="symptoms"]')];
+    const selectAll = assessment.querySelector("[data-select-all-symptoms]");
+
     const refresh = () => {
       const selected = boxes.filter((box) => box.checked);
-      assessment.querySelectorAll("[data-selected-count]").forEach((node) => { node.textContent = `${selected.length} selected`; });
+
+      assessment.querySelectorAll("[data-selected-count]").forEach((node) => {
+        node.textContent = `${selected.length} selected`;
+      });
+
       assessment.querySelectorAll("[data-selected-symptoms]").forEach((list) => {
         list.replaceChildren();
         selected.forEach((box) => list.append(make("li", "", box.dataset.symptomLabel || box.value)));
         if (!selected.length) list.append(make("li", "", "No symptoms selected yet."));
       });
+
+      if (selectAll) {
+        const allSelected = boxes.length > 0 && selected.length === boxes.length;
+        selectAll.textContent = allSelected ? "Clear all" : "Select all";
+        selectAll.disabled = boxes.length === 0;
+      }
     };
     const show = (step, focus = true) => {
       assessment.dataset.currentStep = step;
@@ -194,10 +206,55 @@
       button.hidden = false;
       listen(button, "click", () => show("symptoms"));
     });
-    boxes.forEach((box) => listen(box, "change", refresh));
-    listen(assessment, "submit", (event) => {
-      if (assessment.dataset.currentStep !== "review") { event.preventDefault(); show("review"); }
+        boxes.forEach((box) => listen(box, "change", refresh));
+
+    listen(selectAll, "click", () => {
+      const shouldSelectAll = !boxes.every((box) => box.checked);
+
+      boxes.forEach((box) => {
+        box.checked = shouldSelectAll;
+      });
+
+      refresh();
     });
+
+    listen(assessment, "submit", (event) => {
+      if (assessment.dataset.currentStep !== "review") {
+        event.preventDefault();
+        show("review");
+        return;
+      }
+
+      if (assessment.dataset.submitting === "true") {
+        event.preventDefault();
+        return;
+      }
+
+      assessment.dataset.submitting = "true";
+      assessment.setAttribute("aria-busy", "true");
+
+      assessment.querySelectorAll('button:not([data-assessment-submit])').forEach((button) => {
+        button.disabled = true;
+      });
+
+      assessment.querySelectorAll("a").forEach((link) => {
+        link.setAttribute("aria-disabled", "true");
+        link.setAttribute("tabindex", "-1");
+      });
+
+      if (submit) {
+        submit.disabled = true;
+
+        const label = submit.querySelector("[data-submit-label]");
+        const arrow = submit.querySelector("[data-submit-arrow]");
+        const spinner = submit.querySelector("[data-submit-spinner]");
+
+        if (label) label.textContent = "Analyzing...";
+        if (arrow) arrow.hidden = true;
+        if (spinner) spinner.hidden = false;
+      }
+    });
+
     show(assessment.dataset.initialStep === "review" ? "review" : "symptoms", false);
   }
 

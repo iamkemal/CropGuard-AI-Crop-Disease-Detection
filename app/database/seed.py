@@ -7,6 +7,12 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
+from app.database.knowledge_updates import (
+    BASELINE_VERSION,
+    KnowledgeUpdate,
+    apply_knowledge_updates,
+)
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
@@ -727,6 +733,18 @@ DISEASE_SOURCES = (
 )
 
 
+# The original records, listed so that later updates never offer them again.
+BASELINE = KnowledgeUpdate(
+    version=BASELINE_VERSION,
+    name="Original knowledge base",
+    diseases=DISEASES,
+    symptoms=SYMPTOMS,
+    disease_symptoms=DISEASE_SYMPTOMS,
+    rules=RULES,
+    treatments=TREATMENTS,
+)
+
+
 def _lookup_id(
     connection: sqlite3.Connection,
     table: str,
@@ -894,7 +912,7 @@ def _seed_knowledge_base(connection: sqlite3.Connection) -> None:
 
 
 def initialize_database(database_path: Path | str = DEFAULT_DATABASE_PATH) -> None:
-    """Create the schema and add the initial records without overwriting user data."""
+    """Create the schema, then add knowledge records that were never offered before."""
     path = Path(database_path)
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -903,7 +921,23 @@ def initialize_database(database_path: Path | str = DEFAULT_DATABASE_PATH) -> No
         connection.execute("PRAGMA foreign_keys = ON")
         with connection:
             connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
-            _seed_knowledge_base(connection)
+            # Add language preference to existing user databases safely.
+            user_columns = {
+                row["name"]
+                for row in connection.execute("PRAGMA table_info(users)")
+            }
+
+            if "preferred_language" not in user_columns:
+                connection.execute(
+                    """
+                    ALTER TABLE users
+                    ADD COLUMN preferred_language TEXT NOT NULL DEFAULT 'en'
+                    CHECK (preferred_language IN ('en', 'so'))
+                    """
+                )
+
+        with connection:
+            apply_knowledge_updates(connection, BASELINE, _seed_knowledge_base)
 
 
 def main() -> None:

@@ -6,6 +6,8 @@ CREATE TABLE IF NOT EXISTS users (
     email TEXT NOT NULL UNIQUE COLLATE NOCASE,
     password_hash TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'farmer' CHECK (role IN ('farmer', 'admin')),
+    preferred_language TEXT NOT NULL DEFAULT 'en'
+        CHECK (preferred_language IN ('en', 'so')),
     is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -68,6 +70,14 @@ CREATE TABLE IF NOT EXISTS rule_conditions (
     condition_type TEXT NOT NULL CHECK (condition_type IN ('required', 'supporting')),
     weight REAL NOT NULL DEFAULT 1.0 CHECK (weight > 0),
     UNIQUE (rule_id, symptom_id)
+);
+
+CREATE TABLE IF NOT EXISTS knowledge_updates (
+    version INTEGER PRIMARY KEY CHECK (version > 0),
+    name TEXT NOT NULL,
+    kept TEXT NOT NULL DEFAULT '[]',
+    unmet TEXT NOT NULL DEFAULT '[]',
+    applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS treatments (
@@ -162,6 +172,66 @@ CREATE TABLE IF NOT EXISTS diagnosis_image_predictions (
     accepted INTEGER NOT NULL CHECK (accepted IN (0, 1)),
 
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS diagnosis_decisions (
+    diagnosis_id INTEGER PRIMARY KEY
+        REFERENCES diagnoses(id) ON DELETE CASCADE,
+    outcome TEXT NOT NULL,
+    photo_state TEXT NOT NULL,
+    symptom_state TEXT NOT NULL,
+    reasons TEXT NOT NULL,
+    disease_slug TEXT,
+    details TEXT NOT NULL,
+    policy_version TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS diagnosis_image_scores (
+    diagnosis_id INTEGER NOT NULL REFERENCES diagnoses(id) ON DELETE CASCADE,
+    rank INTEGER NOT NULL CHECK (rank > 0),
+    class_label TEXT NOT NULL,
+    score_percent REAL NOT NULL CHECK (score_percent BETWEEN 0 AND 100),
+    PRIMARY KEY (diagnosis_id, rank)
+);
+
+CREATE TABLE IF NOT EXISTS diagnosis_image_quality (
+    diagnosis_id INTEGER PRIMARY KEY
+        REFERENCES diagnoses(id) ON DELETE CASCADE,
+    width INTEGER NOT NULL,
+    height INTEGER NOT NULL,
+    brightness REAL NOT NULL,
+    contrast REAL NOT NULL,
+    sharpness REAL NOT NULL,
+    warnings TEXT NOT NULL DEFAULT '[]',
+    view_agreement INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS diagnosis_reviews (
+    id INTEGER PRIMARY KEY,
+    diagnosis_id INTEGER NOT NULL REFERENCES diagnoses(id) ON DELETE CASCADE,
+    reviewer_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    label TEXT NOT NULL,
+    method TEXT NOT NULL CHECK (method IN ('photo', 'field_visit', 'lab_test')),
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (diagnosis_id, reviewer_id)
+);
+
+CREATE TABLE IF NOT EXISTS diagnosis_consents (
+    diagnosis_id INTEGER PRIMARY KEY
+        REFERENCES diagnoses(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    farmer_code TEXT NOT NULL,
+    language TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS diagnosis_field_details (
+    diagnosis_id INTEGER PRIMARY KEY
+        REFERENCES diagnoses(id) ON DELETE CASCADE,
+    farm_code TEXT NOT NULL DEFAULT '',
+    device TEXT NOT NULL DEFAULT ''
 );
 
 

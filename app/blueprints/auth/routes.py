@@ -19,6 +19,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.blueprints.auth.blueprint import auth_bp
 from app.database import get_db
+from app.i18n import select_locale
 
 
 ViewFunction = TypeVar("ViewFunction", bound=Callable)
@@ -35,7 +36,7 @@ def load_logged_in_user() -> None:
 
     user = get_db().execute(
         """
-        SELECT id, username, email, role, is_active
+        SELECT id, username, email, role, preferred_language, is_active
         FROM users
         WHERE id = ?
         """,
@@ -140,7 +141,7 @@ def login():
     password = request.form.get("password", "")
     user = get_db().execute(
         """
-        SELECT id, password_hash, role, is_active
+        SELECT id, password_hash, role, is_active, preferred_language
         FROM users
         WHERE email = ? COLLATE NOCASE
         """,
@@ -157,6 +158,7 @@ def login():
 
     session.clear()
     session["user_id"] = int(user["id"])
+    session["preferred_language"] = user["preferred_language"]
     session.permanent = True
     destination = (
         "admin.dashboard" if user["role"] == "admin" else "farmer.dashboard"
@@ -167,7 +169,46 @@ def login():
 @auth_bp.post("/logout")
 @login_required
 def logout():
-    """Clear the current session and return the visitor to the login page."""
+    """End the session and return to the home page in the same language."""
+    language = select_locale()
     session.clear()
+    session["preferred_language"] = language
     flash("You have been logged out.", "success")
     return redirect(url_for("home"))
+
+
+@auth_bp.post("/language")
+def set_language():
+    """Save the selected language for the current user or visitor."""
+    supported_languages = {"en", "so"}
+    language = request.form.get("language", "").strip()
+
+    if language not in supported_languages:
+        abort(400)
+
+    user = g.get("user")
+
+    if user is not None:
+        connection = get_db()
+        connection.execute(
+            """
+            UPDATE users
+            SET preferred_language = ?
+            WHERE id = ?
+            """,
+            (language, user["id"]),
+        )
+        connection.commit()
+
+    session["preferred_language"] = language
+
+    next_url = request.form.get("next", "")
+
+    if (
+        not next_url.startswith("/")
+        or next_url.startswith("//")
+        or "\\" in next_url
+    ):
+        next_url = url_for("home")
+
+    return redirect(next_url)

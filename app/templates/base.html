@@ -1,106 +1,705 @@
-{% from "components/ui.html" import icon, brand, workspace_link, notice, outcome_badge, outcome_label, active_badge, empty_state with context %}
+{% from "components/ui.html" import icon, brand, workspace_link, notice, outcome_badge, outcome_label, active_badge, empty_state, language_field with context %}
+
 {% set workspace = g.get('user') and request.blueprint in ('farmer', 'admin') %}
 {% set admin_workspace = workspace and g.user['role'] == 'admin' %}
 {% set endpoint = request.endpoint or '' %}
-{% set section_names = {'dashboard': 'Overview', 'crops': 'New diagnosis' if not admin_workspace else 'Crops', 'crop_diagnosis': 'New diagnosis', 'diagnosis_result': 'Diagnosis result', 'history': 'History', 'disease_detail': 'Disease guide', 'users': 'Farmers', 'diseases': 'Diseases', 'symptoms': 'Symptoms', 'rules': 'Rules', 'treatments': 'Recommendations', 'diagnoses': 'Diagnoses', 'diagnosis_detail': 'Diagnosis record', 'reports': 'Reports'} %}
+
+{% set section_names = {
+    'dashboard': _('Overview'),
+    'crops': _('New diagnosis') if not admin_workspace else _('Crops'),
+    'crop_diagnosis': _('New diagnosis'),
+    'diagnosis_result': _('Diagnosis result'),
+    'history': _('History'),
+    'disease_detail': _('Disease guide'),
+    'users': _('Farmers'),
+    'diseases': _('Diseases'),
+    'symptoms': _('Symptoms'),
+    'rules': _('Rules'),
+    'treatments': _('Recommendations'),
+    'diagnoses': _('Diagnoses'),
+    'diagnosis_detail': _('Diagnosis record'),
+    'reports': _('Reports'),
+    'reviews': _('Reviews'),
+    'review_case': _('Review Case')
+} %}
+
 {% set section_name = section_names.get(endpoint.split('.')[-1], endpoint.split('.')[-1].replace('_', ' ')|title) %}
+
 <!doctype html>
-<html lang="en">
+<html lang="{{ current_language }}">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#166534">
-  <meta name="description" content="CropGuard helps maize and tomato growers compare observed symptoms with explainable disease rules and keep private crop records.">
+
+  <meta
+    name="description"
+    content="{{ _('CropGuard helps maize and tomato growers compare observed symptoms with explainable disease rules and keep private crop records.') }}"
+  >
+
   <title>{% block title %}CropGuard{% endblock %}</title>
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/brand/cropguard-mark.svg') }}">
-  <link rel="preload" href="{{ url_for('static', filename='fonts/open-sans-variable.ttf') }}" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v='cropguard-2') }}">
-  <noscript><style>@media(max-width:991px){.public-menu{display:flex;position:static;flex-wrap:wrap;gap:14px}.public-navigation{flex-wrap:wrap;padding:18px 0}.public-menu-toggle,.mobile-menu-toggle{display:none}.workspace-sidebar{position:static;transform:none;width:100%;height:auto;visibility:visible!important}.workspace-navigation{display:flex;flex-wrap:wrap;gap:4px}.workspace-navigation a{min-height:44px}.sidebar-about,.sidebar-eyebrow,.sidebar-close{display:none}.workspace-shell{display:block}}</style></noscript>
-  <script src="{{ url_for('static', filename='js/ui.js', v='cropguard-2') }}" defer></script>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="{{ url_for('static', filename='images/brand/cropguard-mark.svg') }}"
+  >
+
+  <link
+    rel="preload"
+    href="{{ url_for('static', filename='fonts/open-sans-variable.ttf') }}"
+    as="font"
+    type="font/ttf"
+    crossorigin
+  >
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}"
+  >
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/app.css', v='cropguard-6') }}"
+  >
+
+  <noscript>
+    <style>
+      @media (max-width: 991px) {
+        .public-menu {
+          display: flex;
+          position: static;
+          flex-wrap: wrap;
+          gap: 14px;
+        }
+
+        .public-navigation {
+          flex-wrap: wrap;
+          padding: 18px 0;
+        }
+
+        .public-menu-toggle,
+        .mobile-menu-toggle {
+          display: none;
+        }
+
+        .workspace-sidebar {
+          position: static;
+          transform: none;
+          width: 100%;
+          height: auto;
+          visibility: visible !important;
+        }
+
+        .workspace-navigation {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+
+        .workspace-navigation a {
+          min-height: 44px;
+        }
+
+        .sidebar-about,
+        .sidebar-eyebrow,
+        .sidebar-close {
+          display: none;
+        }
+
+        .workspace-shell {
+          display: block;
+        }
+      }
+    </style>
+  </noscript>
+
+  <script
+    src="{{ url_for('static', filename='js/ui.js', v='cropguard-5') }}"
+    defer
+  ></script>
 </head>
+
 <body class="{{ 'workspace-page' if workspace else 'public-page' }} {{ 'admin-workspace' if admin_workspace else 'farmer-workspace' if workspace else '' }}">
-  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <a class="skip-link" href="#mainContent">
+    {{ _('Skip to content') }}
+  </a>
+
   {% if workspace %}
+
+  <!-- =====================================
+       WORKSPACE LAYOUT
+  ====================================== -->
+
   <div class="workspace-shell">
-    <aside class="workspace-sidebar" id="workspaceSidebar" aria-label="Workspace navigation">
-      <div class="sidebar-brand"><a href="{{ url_for('home') }}" aria-label="CropGuard home">{{ brand() }}</a><button type="button" class="icon-button sidebar-close" data-menu-close aria-label="Close navigation">{{ icon('close') }}</button></div>
-      <p class="sidebar-eyebrow">{{ 'Workspace' if admin_workspace else 'Your workspace' }}</p>
-      <nav class="workspace-navigation" aria-label="{{ 'Administrator' if admin_workspace else 'Farmer' }} navigation">
-      {% if admin_workspace %}
-        {{ workspace_link('Overview', 'admin.dashboard', 'grid') }}
-        {{ workspace_link('Farmers', 'admin.users', 'users') }}
-        {{ workspace_link('Crops', 'admin.crops', 'leaf', ['admin.edit_crop']) }}
-        {{ workspace_link('Diseases', 'admin.diseases', 'book', ['admin.new_disease', 'admin.edit_disease']) }}
-        {{ workspace_link('Symptoms', 'admin.symptoms', 'eye', ['admin.new_symptom', 'admin.edit_symptom']) }}
-        {{ workspace_link('Rules', 'admin.rules', 'rules', ['admin.new_rule', 'admin.edit_rule']) }}
-        {{ workspace_link('Recommendations', 'admin.treatments', 'book', ['admin.new_treatment', 'admin.edit_treatment']) }}
-        {{ workspace_link('Diagnoses', 'admin.diagnoses', 'history', ['admin.diagnosis_detail']) }}
-        {{ workspace_link('Reports', 'admin.reports', 'chart') }}
-      {% else %}
-        {{ workspace_link('Overview', 'farmer.dashboard', 'grid') }}
-        {{ workspace_link('New diagnosis', 'farmer.crops', 'plus', ['farmer.crop_diagnosis', 'farmer.diagnosis_result', 'farmer.disease_detail']) }}
-        {{ workspace_link('History', 'farmer.history', 'history') }}
-      {% endif %}
-      </nav>
-      <a class="sidebar-about" href="{{ url_for('about') }}">{{ icon('info', 18) }} About CropGuard</a>
-    </aside>
-    <button class="navigation-backdrop" type="button" data-menu-close aria-label="Close navigation" hidden></button>
-    <div class="workspace-main">
-      <header class="workspace-topbar">
-        <button type="button" class="icon-button mobile-menu-toggle" data-menu-toggle aria-controls="workspaceSidebar" aria-expanded="false" aria-label="Open navigation">{{ icon('menu', 23) }}</button>
-        <p class="workspace-breadcrumb"><span>{{ 'Admin workspace' if admin_workspace else 'Farmer workspace' }}</span><span aria-hidden="true">/</span><strong>{{ section_name }}</strong></p>
-        <div class="account-summary"><span class="account-avatar" aria-hidden="true">{{ g.user['username'][:1]|upper }}{{ g.user['username'].split(' ')[-1][:1]|upper }}</span><span class="account-name">{{ g.user['username'] }}</span><form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon-button" type="submit" aria-label="Log out" title="Log out">{{ icon('exit', 20) }}</button></form></div>
-      </header>
-  {% else %}
-    <header class="public-header">
-      <div class="public-navigation">
-        <a class="public-brand" href="{{ url_for('home') }}" aria-label="CropGuard home">{{ brand() }}</a>
-        <button class="icon-button public-menu-toggle" type="button" data-public-menu-toggle aria-controls="publicMenu" aria-expanded="false" aria-label="Open menu">{{ icon('menu', 23) }}</button>
-        <nav class="public-menu" id="publicMenu" aria-label="Main navigation">
-          <a href="{{ url_for('home') }}" {% if endpoint == 'home' %}aria-current="page"{% endif %}>Home</a>
-          <a href="{{ url_for('about') }}" {% if endpoint == 'about' %}aria-current="page"{% endif %}>About</a>
-          {% if g.get('user') %}
-            <a class="btn btn-success" href="{{ url_for('admin.dashboard' if g.user['role'] == 'admin' else 'farmer.dashboard') }}">Open workspace {{ icon('arrow', 17) }}</a>
-            <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-secondary" type="submit">Log out</button></form>
-          {% else %}
-            <a href="{{ url_for('auth.login') }}" {% if endpoint == 'auth.login' %}aria-current="page"{% endif %}>Log in</a>
-            <a class="btn btn-success" href="{{ url_for('auth.register') }}">Create account</a>
-          {% endif %}
-        </nav>
+
+    <aside
+      class="workspace-sidebar"
+      id="workspaceSidebar"
+      aria-label="{{ _('Workspace navigation') }}"
+    >
+
+      <div class="sidebar-brand">
+
+        <a href="{{ url_for('home') }}" aria-label="{{ _('CropGuard home') }}">
+          {{ brand() }}
+        </a>
+
+        <button
+          type="button"
+          class="icon-button sidebar-close"
+          data-menu-close
+          aria-label="{{ _('Close navigation') }}"
+        >
+          {{ icon('close') }}
+        </button>
+
       </div>
+
+      <p class="sidebar-eyebrow">
+        {{ _('Workspace') if admin_workspace else _('Your workspace') }}
+      </p>
+
+      <nav
+        class="workspace-navigation"
+        aria-label="{{ _('Administrator') if admin_workspace else _('Farmer') }} {{ _('navigation') }}"
+      >
+
+        {% if admin_workspace %}
+
+          {{ workspace_link(_('Overview'), 'admin.dashboard', 'grid') }}
+
+          {{ workspace_link(_('Farmers'), 'admin.users', 'users') }}
+
+          {{ workspace_link(_('Crops'), 'admin.crops', 'leaf', ['admin.edit_crop']) }}
+
+          {{ workspace_link(_('Diseases'), 'admin.diseases', 'book', ['admin.new_disease', 'admin.edit_disease']) }}
+
+          {{ workspace_link(_('Symptoms'), 'admin.symptoms', 'eye', ['admin.new_symptom', 'admin.edit_symptom']) }}
+
+          {{ workspace_link(_('Rules'), 'admin.rules', 'rules', ['admin.new_rule', 'admin.edit_rule']) }}
+
+          {{ workspace_link(_('Recommendations'), 'admin.treatments', 'book', ['admin.new_treatment', 'admin.edit_treatment']) }}
+
+          {{ workspace_link(_('Diagnoses'), 'admin.diagnoses', 'history', ['admin.diagnosis_detail']) }}
+
+          {{ workspace_link(_('Expert reviews'), 'admin.reviews', 'eye', ['admin.review_case']) }}
+
+          {{ workspace_link(_('Reports'), 'admin.reports', 'chart') }}
+
+        {% else %}
+
+          {{ workspace_link(_('Overview'), 'farmer.dashboard', 'grid') }}
+
+          {{ workspace_link(_('New diagnosis'), 'farmer.crops', 'plus', ['farmer.crop_diagnosis', 'farmer.diagnosis_result', 'farmer.disease_detail']) }}
+
+          {{ workspace_link(_('History'), 'farmer.history', 'history') }}
+
+        {% endif %}
+
+      </nav>
+
+      <a class="sidebar-about" href="{{ url_for('about') }}">
+        {{ icon('info', 18) }}
+        {{ _('About CropGuard') }}
+      </a>
+
+    </aside>
+
+    <button
+      class="navigation-backdrop"
+      type="button"
+      data-menu-close
+      aria-label="{{ _('Close navigation') }}"
+      hidden
+    ></button>
+
+    <div class="workspace-main">
+
+      <!-- WORKSPACE HEADER -->
+
+      <header class="workspace-topbar">
+
+        <button
+          type="button"
+          class="icon-button mobile-menu-toggle"
+          data-menu-toggle
+          aria-controls="workspaceSidebar"
+          aria-expanded="false"
+          aria-label="{{ _('Open navigation') }}"
+        >
+          {{ icon('menu', 23) }}
+        </button>
+
+        <p class="workspace-breadcrumb">
+
+          <span>
+            {{ _('Admin workspace') if admin_workspace else _('Farmer workspace') }}
+          </span>
+
+          <span aria-hidden="true">/</span>
+
+          <strong>{{ section_name }}</strong>
+
+        </p>
+
+        <!-- ACCOUNT SUMMARY -->
+
+        <div class="account-summary">
+
+          <!-- LANGUAGE SELECTOR -->
+
+          <form
+            method="post"
+            action="{{ url_for('auth.set_language') }}"
+            class="language-switcher"
+          >
+
+            <input
+              type="hidden"
+              name="csrf_token"
+              value="{{ csrf_token() }}"
+            >
+
+            <input
+              type="hidden"
+              name="next"
+              value="{{ request.full_path }}"
+            >
+
+            {{ language_field('workspaceLanguage') }}
+
+          </form>
+
+          <!-- ACCOUNT AVATAR -->
+
+          <span class="account-avatar" aria-hidden="true">
+            {{ g.user['username'][:1]|upper }}{{ g.user['username'].split(' ')[-1][:1]|upper }}
+          </span>
+
+          <!-- ACCOUNT NAME -->
+
+          <span class="account-name">
+            {{ g.user['username'] }}
+          </span>
+
+          <!-- LOGOUT -->
+
+          <form
+            method="post"
+            action="{{ url_for('auth.logout') }}"
+          >
+
+            <input
+              type="hidden"
+              name="csrf_token"
+              value="{{ csrf_token() }}"
+            >
+
+            <button
+              class="icon-button"
+              type="submit"
+              aria-label="{{ _('Log out') }}"
+              title="{{ _('Log out') }}"
+            >
+              {{ icon('exit', 20) }}
+            </button>
+
+          </form>
+
+        </div>
+
+      </header>
+
+  {% else %}
+
+  <!-- =====================================
+       PUBLIC HEADER
+  ====================================== -->
+
+    <header class="public-header">
+
+      <div class="public-navigation">
+
+        <!-- BRAND -->
+
+        <a
+          class="public-brand"
+          href="{{ url_for('home') }}"
+          aria-label="{{ _('CropGuard home') }}"
+        >
+          {{ brand() }}
+        </a>
+
+        <!-- MOBILE MENU -->
+
+        <button
+          class="icon-button public-menu-toggle"
+          type="button"
+          data-public-menu-toggle
+          aria-controls="publicMenu"
+          aria-expanded="false"
+          aria-label="{{ _('Open menu') }}"
+        >
+          {{ icon('menu', 23) }}
+        </button>
+
+        <!-- PUBLIC NAVIGATION -->
+
+        <nav
+          class="public-menu"
+          id="publicMenu"
+          aria-label="{{ _('Main navigation') }}"
+        >
+
+          <!-- LANGUAGE SELECTOR -->
+
+          <form
+            method="post"
+            action="{{ url_for('auth.set_language') }}"
+            class="language-switcher"
+          >
+
+            <input
+              type="hidden"
+              name="csrf_token"
+              value="{{ csrf_token() }}"
+            >
+
+            <input
+              type="hidden"
+              name="next"
+              value="{{ request.full_path }}"
+            >
+
+            {{ language_field('publicLanguage') }}
+
+          </form>
+
+          <!-- HOME -->
+
+          <a
+            href="{{ url_for('home') }}"
+            {% if endpoint == 'home' %}aria-current="page"{% endif %}
+          >
+            {{ _('Home') }}
+          </a>
+
+          <!-- ABOUT -->
+
+          <a
+            href="{{ url_for('about') }}"
+            {% if endpoint == 'about' %}aria-current="page"{% endif %}
+          >
+            {{ _('About') }}
+          </a>
+
+          {% if g.get('user') %}
+
+            <a
+              class="btn btn-success"
+              href="{{ url_for('admin.dashboard' if g.user['role'] == 'admin' else 'farmer.dashboard') }}"
+            >
+              {{ _('Open workspace') }}
+              {{ icon('arrow', 17) }}
+            </a>
+
+            <form
+              method="post"
+              action="{{ url_for('auth.logout') }}"
+            >
+
+              <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+              >
+
+              <button
+                class="btn btn-outline-secondary"
+                type="submit"
+              >
+                {{ _('Log out') }}
+              </button>
+
+            </form>
+
+          {% else %}
+
+            <a
+              href="{{ url_for('auth.login') }}"
+              {% if endpoint == 'auth.login' %}aria-current="page"{% endif %}
+            >
+              {{ _('Log in') }}
+            </a>
+
+            <a
+              class="btn btn-success"
+              href="{{ url_for('auth.register') }}"
+            >
+              {{ _('Create account') }}
+            </a>
+
+          {% endif %}
+
+        </nav>
+
+      </div>
+
     </header>
+
   {% endif %}
 
-  <main id="mainContent" class="{{ 'workspace-content' if workspace else 'public-content' }}" tabindex="-1">
+  <!-- =====================================
+       MAIN CONTENT
+  ====================================== -->
+
+  <main
+    id="mainContent"
+    class="{{ 'workspace-content' if workspace else 'public-content' }}"
+    tabindex="-1"
+  >
+
+    {# Shared labels for the search and page controls that ui.js adds to tables. #}
+    <div
+      id="tableLabels"
+      hidden
+      data-actions-label="{{ _('Actions') }}"
+      data-search-label="{{ _('Search records') }}"
+      data-all-crops-label="{{ _('All crops') }}"
+      data-all-outcomes-label="{{ _('All outcomes') }}"
+      data-all-statuses-label="{{ _('All statuses') }}"
+      data-rows-label="{{ _('Rows') }}"
+      data-rows-per-page-label="{{ _('Rows per page') }}"
+      data-filter-by-label="{{ _('Filter by') }}"
+      data-previous-label="{{ _('Previous') }}"
+      data-next-label="{{ _('Next') }}"
+      data-showing-template="{{ _('Showing %(start)s–%(end)s of %(total)s records', start='__START__', end='__END__', total='__TOTAL__') }}"
+      data-zero-matching-label="{{ _('0 matching records') }}"
+      data-no-records-match-label="{{ _('No records match your search. Try another term or clear a filter.') }}"
+    ></div>
+
     {% with messages = get_flashed_messages(with_categories=true) %}
+
       {% if messages %}
-        <div class="flash-stack" aria-live="polite" id="formMessages" tabindex="-1">
-          {% for category, message in messages %}<div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">{{ icon('check' if category == 'success' else 'info', 20) }}<span>{{ message }}</span><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss message"></button></div>{% endfor %}
+
+        <div
+          class="flash-stack"
+          aria-live="polite"
+          id="formMessages"
+          tabindex="-1"
+        >
+
+          {% for category, message in messages %}
+
+            <div
+              class="alert alert-{{ category }} alert-dismissible fade show"
+              role="alert"
+            >
+
+              {{ icon('check' if category == 'success' else 'info', 20) }}
+
+              <span>{{ translate_message(message) }}</span>
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="{{ _('Dismiss message') }}"
+              ></button>
+
+            </div>
+
+          {% endfor %}
+
         </div>
+
       {% endif %}
+
     {% endwith %}
+
     {% block content %}{% endblock %}
+
   </main>
 
-  {% if workspace %}
-    </div>
-  </div>
-  <nav class="mobile-bottom-navigation" aria-label="Quick navigation">
-    {% if admin_workspace %}{{ workspace_link('Overview', 'admin.dashboard', 'grid') }}{{ workspace_link('Farmers', 'admin.users', 'users') }}{{ workspace_link('Reports', 'admin.reports', 'chart') }}
-    {% else %}{{ workspace_link('Overview', 'farmer.dashboard', 'grid') }}{{ workspace_link('New diagnosis', 'farmer.crops', 'plus', ['farmer.crop_diagnosis', 'farmer.diagnosis_result']) }}{{ workspace_link('History', 'farmer.history', 'history') }}{% endif %}
-  </nav>
-  {% else %}
-    <footer class="public-footer"><div><a href="{{ url_for('home') }}">CropGuard</a><span>Symptom-based guidance for maize and tomato growers.</span><span>Bosaso, Puntland</span></div></footer>
-  {% endif %}
+  <!-- =====================================
+       FOOTER AND MOBILE NAVIGATION
+  ====================================== -->
 
   {% if workspace %}
-  <dialog class="image-dialog ui-dialog" id="recordImageDialog" aria-labelledby="recordImageTitle"><div class="dialog-heading"><h2 id="recordImageTitle">Attached crop photo</h2><button type="button" class="icon-button" data-close-image aria-label="Close photo">{{ icon('close') }}</button></div><img id="recordImage" alt="Crop documentation attached to this private diagnosis"><p class="small text-secondary mt-3 mb-0">Private documentation. This photo does not affect rule matching.</p></dialog>
+
+    </div>
+  </div>
+
+  <nav
+    class="mobile-bottom-navigation"
+    aria-label="{{ _('Quick navigation') }}"
+  >
+
+    {% if admin_workspace %}
+
+      {{ workspace_link(_('Overview'), 'admin.dashboard', 'grid') }}
+
+      {{ workspace_link(_('Farmers'), 'admin.users', 'users') }}
+
+      {{ workspace_link(_('Reports'), 'admin.reports', 'chart') }}
+
+    {% else %}
+
+      {{ workspace_link(_('Overview'), 'farmer.dashboard', 'grid') }}
+
+      {{ workspace_link(_('New diagnosis'), 'farmer.crops', 'plus', ['farmer.crop_diagnosis', 'farmer.diagnosis_result']) }}
+
+      {{ workspace_link(_('History'), 'farmer.history', 'history') }}
+
+    {% endif %}
+
+  </nav>
+
+  {% else %}
+
+    <footer class="public-footer">
+
+      <div>
+
+        <a href="{{ url_for('home') }}">CropGuard</a>
+
+        <span>
+          {{ _('Symptom-based guidance for maize and tomato growers.') }}
+        </span>
+
+        <span>{{ _('Bosaso, Puntland') }}</span>
+
+      </div>
+
+    </footer>
+
   {% endif %}
+
+  <!-- =====================================
+       WORKSPACE IMAGE DIALOG
+  ====================================== -->
+
+  {% if workspace %}
+
+    <dialog
+      class="image-dialog ui-dialog"
+      id="recordImageDialog"
+      aria-labelledby="recordImageTitle"
+    >
+
+      <div class="dialog-heading">
+
+        <h2 id="recordImageTitle">
+          {{ _('Attached crop photo') }}
+        </h2>
+
+        <button
+          type="button"
+          class="icon-button"
+          data-close-image
+          aria-label="{{ _('Close photo') }}"
+        >
+          {{ icon('close') }}
+        </button>
+
+      </div>
+
+      <img
+        id="recordImage"
+        alt="{{ _('Crop documentation attached to this private diagnosis') }}"
+      >
+
+      <p class="small text-secondary mt-3 mb-0">
+        {{ _('Private documentation. This photo does not affect rule matching.') }}
+      </p>
+
+    </dialog>
+
+  {% endif %}
+
+  <!-- =====================================
+       ADMIN DIALOGS
+  ====================================== -->
+
   {% if admin_workspace %}
-  <dialog class="editor-dialog ui-dialog" id="editorDialog" aria-label="Record editor"><div class="editor-dialog-top"><span>Knowledge base</span><button type="button" class="icon-button" data-close-editor aria-label="Close editor">{{ icon('close') }}</button></div><div id="editorContent"></div></dialog>
-  <dialog class="confirm-dialog ui-dialog" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmDescription"><span class="confirm-symbol">{{ icon('alert', 27) }}</span><h2 id="confirmTitle">Delete this item?</h2><p id="confirmDescription">This action cannot be undone.</p><div class="dialog-actions"><button class="btn btn-outline-secondary" type="button" data-confirm-cancel>Cancel</button><button class="btn btn-danger" type="button" data-confirm-accept>Delete</button></div></dialog>
+
+    <dialog
+      class="editor-dialog ui-dialog"
+      id="editorDialog"
+      aria-label="{{ _('Record editor') }}"
+    >
+
+      <div class="editor-dialog-top">
+
+        <span>{{ _('Knowledge base') }}</span>
+
+        <button
+          type="button"
+          class="icon-button"
+          data-close-editor
+          aria-label="{{ _('Close editor') }}"
+        >
+          {{ icon('close') }}
+        </button>
+
+      </div>
+
+      <div id="editorContent"></div>
+
+    </dialog>
+
+    <dialog
+      class="confirm-dialog ui-dialog"
+      id="confirmDialog"
+      aria-labelledby="confirmTitle"
+      aria-describedby="confirmDescription"
+    >
+
+      <span class="confirm-symbol">
+        {{ icon('alert', 27) }}
+      </span>
+
+      <h2 id="confirmTitle">
+        {{ _('Delete this item?') }}
+      </h2>
+
+      <p id="confirmDescription">
+        {{ _('This action cannot be undone.') }}
+      </p>
+
+      <div class="dialog-actions">
+
+        <button
+          class="btn btn-outline-secondary"
+          type="button"
+          data-confirm-cancel
+        >
+          {{ _('Cancel') }}
+        </button>
+
+        <button
+          class="btn btn-danger"
+          type="button"
+          data-confirm-accept
+        >
+          {{ _('Delete') }}
+        </button>
+
+      </div>
+
+    </dialog>
+
   {% endif %}
-  <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}" defer></script>
+
+  <!-- JAVASCRIPT -->
+
+  <script
+    src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"
+    defer
+  ></script>
+
 </body>
 </html>

@@ -1,29 +1,29 @@
 {% extends "base.html" %}
-{% block title %}Treatment management | CropGuard{% endblock %}
+{% block title %}{{ _('Treatment management') }} | CropGuard{% endblock %}
 {% block content %}
 <section class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-  <div><p class="eyebrow mb-2">Knowledge base</p><h1 class="h2">Care recommendations</h1></div>
-  <a class="btn btn-success" href="{{ url_for('admin.new_treatment') }}" data-editor-link>Add recommendation</a>
+  <div><p class="eyebrow mb-2">{{ _('Knowledge base') }}</p><h1 class="h2">{{ _('Care recommendations') }}</h1></div>
+  <a class="btn btn-success" href="{{ url_for('admin.new_treatment') }}" data-editor-link>{{ _('Add recommendation') }}</a>
 </section>
 <div class="table-responsive content-panel p-3">
   <table class="table align-middle mb-0" data-table>
-    <thead><tr><th>Crop and disease</th><th>Category</th><th>Recommendation</th><th>Order</th><th>Actions</th></tr></thead>
+    <thead><tr><th>{{ _('Crop and disease') }}</th><th>{{ _('Category') }}</th><th>{{ _('Recommendation') }}</th><th>{{ _('Order') }}</th><th>{{ _('Actions') }}</th></tr></thead>
     <tbody>
       {% for item in treatments %}
         <tr data-crop="{{ item['crop_name'] }}">
-          <td>{{ item['crop_name'] }}<div class="small text-secondary">{{ item['disease_name'] }}</div></td>
-          <td>{{ item['category']|title }}</td>
-          <td>{{ item['recommendation'] }}</td><td>{{ item['sort_order'] }}</td>
+          <td>{{ translate_database_text(item['crop_name']) }}<div class="small text-secondary">{{ translate_database_text(item['disease_name']) }}</div></td>
+          <td>{{ _('Treatment') if item['category'] == 'treatment' else _('Prevention') if item['category'] == 'prevention' else item['category']|title }}</td>
+          <td>{{ translate_database_text(item['recommendation']) }}</td><td>{{ item['sort_order'] }}</td>
           <td class="d-flex flex-wrap gap-2">
-            <a class="btn btn-sm btn-outline-success" href="{{ url_for('admin.edit_treatment', treatment_id=item['id']) }}" data-editor-link>Edit</a>
-            <form method="post" action="{{ url_for('admin.delete_treatment', treatment_id=item['id']) }}" data-confirm-title="Delete this recommendation?" data-confirm-description="This action cannot be undone. Records that are in use stay protected.">
+            <a class="btn btn-sm btn-outline-success" href="{{ url_for('admin.edit_treatment', treatment_id=item['id']) }}" data-editor-link>{{ _('Edit') }}</a>
+            <form method="post" action="{{ url_for('admin.delete_treatment', treatment_id=item['id']) }}" data-confirm-title="{{ _('Delete this recommendation?') }}" data-confirm-description="{{ _('This action cannot be undone. Records that are in use stay protected.') }}">
               <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-              <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+              <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Delete') }}</button>
             </form>
           </td>
         </tr>
       {% else %}
-        <tr><td colspan="5" class="text-center text-secondary py-4">No recommendations found.</td></tr>
+        <tr><td colspan="5" class="text-center text-secondary py-4">{{ _('No recommendations found.') }}</td></tr>
       {% endfor %}
     </tbody>
   </table>

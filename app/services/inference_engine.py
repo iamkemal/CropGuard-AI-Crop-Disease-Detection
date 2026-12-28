@@ -11,6 +11,14 @@ Outcome = Literal["matched", "no_match", "insufficient_evidence"]
 ConfidenceLevel = Literal["none", "low", "moderate", "high"]
 
 
+# Temporary safeguard: a disease is offered, with its treatment and prevention
+# advice, only when it explains at least this share of the selected symptoms.
+# It is a conservative starting value, not a scientifically validated limit, a
+# disease probability or an accuracy figure.
+# Review it with an agronomist and expert-confirmed field cases.
+MINIMUM_EXPLAINED_SHARE = 0.5
+
+
 @dataclass(frozen=True)
 class SymptomEvidence:
     """Identify one selected or required symptom and its display label."""
@@ -36,13 +44,16 @@ class RuleEvidence:  # pylint: disable=too-many-instance-attributes
     qualified: bool
 
 
+# Flat records keep rule evidence explicit rather than hiding related fields.
 @dataclass(frozen=True)
-class DiseaseCandidate:
+class DiseaseCandidate:  # pylint: disable=too-many-instance-attributes
     """Collect the qualified rule evidence supporting a ranked disease candidate."""
     disease_id: int
     slug: str
     name: str
     match_score: float
+    explained_count: int
+    selected_count: int
     confidence_level: Literal["low", "moderate", "high"]
     matched_symptoms: tuple[SymptomEvidence, ...]
     matched_rules: tuple[RuleEvidence, ...]
@@ -98,6 +109,12 @@ class _Rule:  # pylint: disable=too-many-instance-attributes
     disease_slug: str
     disease_name: str
     conditions: tuple[_Condition, ...]
+
+
+UNEXPLAINED_SYMPTOMS_EXPLANATION = (
+    "No matching disease explains at least half of the selected symptoms. Keep "
+    "only the symptoms you can clearly see on this plant, then try again."
+)
 
 
 def _confidence_for(score: float, matched_symptom_count: int) -> Literal[
@@ -213,7 +230,16 @@ def _evaluate_rule(rule: _Rule, selected_slugs: set[str]) -> RuleEvidence:
 def _build_candidates(
     qualified_evidence: tuple[RuleEvidence, ...],
     rule_priority: dict[str, int],
+    selected_count: int,
 ) -> tuple[DiseaseCandidate, ...]:
+    """Rank diseases by rule coverage and by how many selections they explain.
+
+    One matching symptom is weak evidence even when it completes a short rule, so
+    a disease that matches two or more symptoms always comes first.
+
+    selected_count is every symptom the farmer selected, including symptoms that
+    no rule uses, so an unexplained symptom always lowers the score.
+    """
     evidence_by_disease: dict[int, list[RuleEvidence]] = {}
     for evidence in qualified_evidence:
         evidence_by_disease.setdefault(evidence.disease_id, []).append(evidence)
@@ -226,13 +252,17 @@ def _build_candidates(
             for symptom in evidence.matched_symptoms:
                 matched_by_slug[symptom.slug] = symptom
         matched_symptoms = tuple(matched_by_slug.values())
-        score = max(evidence.match_score for evidence in disease_evidence)
+        coverage = max(evidence.match_score for evidence in disease_evidence)
+        explained_count = len(matched_symptoms)
+        score = round(coverage * explained_count / selected_count, 4)
         candidates.append(
             DiseaseCandidate(
                 disease_id=first.disease_id,
                 slug=first.disease_slug,
                 name=first.disease_name,
                 match_score=score,
+                explained_count=explained_count,
+                selected_count=selected_count,
                 confidence_level=_confidence_for(score, len(matched_symptoms)),
                 matched_symptoms=matched_symptoms,
                 matched_rules=tuple(disease_evidence),
@@ -243,12 +273,29 @@ def _build_candidates(
         sorted(
             candidates,
             key=lambda candidate: (
+                candidate.explained_count < 2,
                 -candidate.match_score,
                 -len(candidate.matched_symptoms),
                 min(rule_priority[rule.code] for rule in candidate.matched_rules),
                 candidate.name.casefold(),
             ),
         )
+    )
+
+
+def _eligible_candidates(
+    candidates: tuple[DiseaseCandidate, ...],
+) -> tuple[DiseaseCandidate, ...]:
+    """Keep each disease only if it explains enough of the selected symptoms.
+
+    Every candidate is judged on its own, so a weak one cannot gain treatment
+    advice because a stronger disease passed.
+    """
+    return tuple(
+        candidate
+        for candidate in candidates
+        if candidate.explained_count
+        >= MINIMUM_EXPLAINED_SHARE * candidate.selected_count
     )
 
 
@@ -312,9 +359,12 @@ def _matched_explanation(candidates: tuple[DiseaseCandidate, ...]) -> str:
 def _unmatched_explanation(
     selected_slugs: tuple[str, ...],
     activated_evidence: tuple[RuleEvidence, ...],
+    mostly_unexplained: bool,
 ) -> str:
     """Explain missing evidence or the absence of any matching stored rule."""
-    if not selected_slugs:
+    if mostly_unexplained:
+        explanation = UNEXPLAINED_SYMPTOMS_EXPLANATION
+    elif not selected_slugs:
         explanation = (
             "No symptoms were selected, so there is not enough evidence to evaluate "
             "the disease rules."
@@ -394,7 +444,10 @@ def infer_disease(
     qualified_evidence = tuple(
         evidence for evidence in activated_evidence if evidence.qualified
     )
-    candidates = _build_candidates(qualified_evidence, rule_priority)
+    candidates = _eligible_candidates(
+        _build_candidates(qualified_evidence, rule_priority, len(selected_slugs))
+    )
+    mostly_unexplained = bool(qualified_evidence) and not candidates
     crop_name = str(crop[2])
 
     if candidates:
@@ -417,5 +470,7 @@ def infer_disease(
         candidates=(),
         rule_evidence=activated_evidence,
         confidence_level="none",
-        explanation=_unmatched_explanation(selected_slugs, activated_evidence),
+        explanation=_unmatched_explanation(
+            selected_slugs, activated_evidence, mostly_unexplained
+        ),
     )

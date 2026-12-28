@@ -29,6 +29,7 @@ function environment(options = {}) {
     constructor(id, attributes = "") {
       super();
       this.id = id;
+      this.dataset = {};
       this.hidden = /\bhidden\b/.test(attributes);
       this.disabled = /\bdisabled\b/.test(attributes);
       this.textContent = "";
@@ -61,6 +62,9 @@ function environment(options = {}) {
   get("cameraVideo").play = async () => {};
   const document = new EventTarget();
   document.getElementById = get;
+  const dropZone = new Element("dropZone");
+  dropZone.classList = { add() {}, remove() {} };
+  document.querySelector = (selector) => (selector === "[data-drop-zone]" ? dropZone : null);
   document.hidden = false;
   document.createElement = (tag) => {
     assert.equal(tag, "canvas");
@@ -105,7 +109,12 @@ function environment(options = {}) {
     return file;
   };
   const open = async () => { get("takePicture").click(); await settle(); };
-  return { state, get, document, window, open, upload };
+  const drop = (file) => {
+    const event = new Event("drop", { cancelable: true });
+    event.dataTransfer = { files: [file] };
+    dropZone.dispatchEvent(event);
+  };
+  return { state, get, document, window, open, upload, drop };
 }
 
 test("choose-photo opens the picker and uses the existing preview", () => {
@@ -148,7 +157,7 @@ test("capture is reviewed before attaching a JPEG to the existing upload field",
   const [file] = e.get("cropImage").files;
   assert.equal(file.type, "image/jpeg");
   assert.match(file.name, /^crop-camera-\d+\.jpg$/);
-  assert.match(markup, /id="cropImage" name="crop_image"/);
+  assert.match(markup, /id="cropImage"\s+name="crop_image"/);
   assert.equal(e.get("imagePreviewWrap").hidden, false);
   assert.equal(e.get("cameraDialog").open, false);
   e.get("removePhoto").click();
@@ -272,4 +281,23 @@ test("unsupported FileList transfer preserves the selected upload", async () => 
   e.get("usePhoto").click();
   assert.equal(e.get("cropImage").files[0], file);
   assert.match(e.get("cameraError").textContent, /could not attach/);
+});
+
+test("dropping a supported photo attaches it and shows the preview", () => {
+  const e = environment();
+  const file = new File(["leaf"], "leaf.jpg", { type: "image/jpeg" });
+  e.drop(file);
+  assert.equal(e.get("cropImage").files[0], file);
+  assert.equal(e.get("imagePreviewWrap").hidden, false);
+});
+
+test("dropping an unsupported or oversized file keeps the current photo", () => {
+  const e = environment();
+  const current = e.upload();
+  e.drop(new File(["text"], "notes.txt", { type: "text/plain" }));
+  assert.equal(e.get("photoError").hidden, false);
+  assert.equal(e.get("cropImage").files[0], current);
+  e.drop(new File([new Uint8Array(5 * 1024 * 1024 + 1)], "big.jpg", { type: "image/jpeg" }));
+  assert.match(e.get("photoError").textContent, /5 MB/);
+  assert.equal(e.get("cropImage").files[0], current);
 });

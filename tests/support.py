@@ -5,6 +5,28 @@ import unittest
 from pathlib import Path
 
 from app import create_app
+from app.services.image_classifier import ImagePrediction
+
+
+# Three early blight signs (3 of 5 explained) and two late blight signs (2 of 5).
+# Both rules qualify, but only early blight explains at least half.
+MIXED_SYMPTOMS = (
+    "concentric_rings_in_spots",
+    "dark_lower_leaf_spots",
+    "yellowing_around_leaf_spots",
+    "water_soaked_irregular_lesions",
+    "white_growth_leaf_underside",
+)
+
+LATE_BLIGHT_PREDICTION = ImagePrediction(
+    class_label="Tomato___Late_blight",
+    display_name="Late Blight",
+    predicted_crop="tomato",
+    disease_slug="late_blight",
+    score_percent=91.0,
+    status="disease_predicted",
+    accepted=True,
+)
 
 
 class FlaskTestCase(unittest.TestCase):
@@ -22,6 +44,10 @@ class FlaskTestCase(unittest.TestCase):
         self.app = create_app(
             {
                 "TESTING": True,
+                # The owner's own approvals must not change test results.
+                "BABEL_TRANSLATION_DIRECTORIES": str(
+                    Path(__file__).resolve().parents[1] / "translations"
+                ),
                 "SECRET_KEY": "test-key-not-for-production",
                 "DATABASE": str(self.database_path),
                 "UPLOAD_FOLDER": str(self.upload_path),

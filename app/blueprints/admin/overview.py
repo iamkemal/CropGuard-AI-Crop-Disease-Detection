@@ -15,7 +15,9 @@ from flask import (
 from app.blueprints.admin.blueprint import admin_bp
 from app.blueprints.auth.routes import roles_required
 from app.database import get_db
+from app.services.decision_service import load_decision
 from app.services.diagnosis_service import get_diagnosis_symptoms
+from app.services.review_service import load_reviews
 
 
 @admin_bp.get("/dashboard")
@@ -147,11 +149,26 @@ def diagnosis_detail(diagnosis_id: int):
         """,
         (diagnosis_id,),
     ).fetchall()
+    image_prediction = connection.execute(
+        """
+        SELECT model_name, display_name, predicted_crop, score_percent, status
+        FROM diagnosis_image_predictions
+        WHERE diagnosis_id = ?
+        """,
+        (diagnosis_id,),
+    ).fetchone()
     return render_template(
         "admin/diagnosis_detail.html",
         diagnosis=diagnosis,
         selected_symptoms=selected_symptoms,
         candidates=candidates,
+        image_prediction=image_prediction,
+        decision=(
+            load_decision(connection, diagnosis_id)
+            if current_app.config["HYBRID_DECISION_ENABLED"]
+            else None
+        ),
+        reviews=load_reviews(connection, diagnosis_id),
     )
 
 
@@ -212,6 +229,14 @@ def reports():
         ORDER BY outcome
         """
     ).fetchall()
+    by_decision = connection.execute(
+        """
+        SELECT outcome, COUNT(*) AS diagnosis_count
+        FROM diagnosis_decisions
+        GROUP BY outcome
+        ORDER BY diagnosis_count DESC, outcome
+        """
+    ).fetchall()
     summary = {
         "farmers": connection.execute(
             "SELECT COUNT(*) FROM users WHERE role = 'farmer'"
@@ -232,4 +257,5 @@ def reports():
         by_crop=by_crop,
         by_disease=by_disease,
         by_outcome=by_outcome,
+        by_decision=by_decision,
     )

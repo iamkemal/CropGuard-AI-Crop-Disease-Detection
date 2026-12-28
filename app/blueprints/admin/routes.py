@@ -65,6 +65,23 @@ def _score() -> float:
     return score
 
 
+def _form_weights(symptom_ids: list[int]) -> dict[int, float]:
+    """Read the optional weight of each selected symptom."""
+    weights = {}
+    for symptom_id in symptom_ids:
+        value = request.form.get(f"weight_{symptom_id}", "").strip()
+        if not value:
+            continue
+        try:
+            weight = float(value)
+        except ValueError as error:
+            raise ValueError("Each weight must be a number from 0.1 to 10.") from error
+        if not isfinite(weight) or not 0.1 <= weight <= 10:
+            raise ValueError("Each weight must be a number from 0.1 to 10.")
+        weights[symptom_id] = weight
+    return weights
+
+
 def _form_ids(field: str) -> list[int]:
     try:
         values = [int(value) for value in request.form.getlist(field)]
@@ -258,7 +275,9 @@ def _disease_form_data(disease=None):
     }
 
 
-def _store_disease(disease_id: int | None = None) -> None:
+def _store_disease(  # pylint: disable=too-many-locals
+    disease_id: int | None = None,
+) -> None:
     connection = get_db()
     crop_id = _integer("crop_id", "Crop", 1, 2_147_483_647)
     if connection.execute(
@@ -278,6 +297,7 @@ def _store_disease(disease_id: int | None = None) -> None:
         raise ValueError("Key symptoms must also be selected as disease symptoms.")
     _validate_symptom_ids(connection, crop_id, symptom_ids)
 
+    saved_weights: dict[int, float] = {}
     if disease_id is None:
         cursor = connection.execute(
             """
@@ -335,6 +355,13 @@ def _store_disease(disease_id: int | None = None) -> None:
                 disease_id,
             ),
         )
+        saved_weights = {
+            int(row["symptom_id"]): float(row["weight"])
+            for row in connection.execute(
+                "SELECT symptom_id, weight FROM disease_symptoms WHERE disease_id = ?",
+                (disease_id,),
+            )
+        }
         connection.execute(
             "DELETE FROM disease_symptoms WHERE disease_id = ?",
             (disease_id,),
@@ -342,11 +369,16 @@ def _store_disease(disease_id: int | None = None) -> None:
 
     connection.executemany(
         """
-        INSERT INTO disease_symptoms (disease_id, symptom_id, is_key)
-        VALUES (?, ?, ?)
+        INSERT INTO disease_symptoms (disease_id, symptom_id, weight, is_key)
+        VALUES (?, ?, ?, ?)
         """,
         (
-            (disease_id, symptom_id, int(symptom_id in key_ids))
+            (
+                disease_id,
+                symptom_id,
+                saved_weights.get(symptom_id, 1.0),
+                int(symptom_id in key_ids),
+            )
             for symptom_id in symptom_ids
         ),
     )
@@ -578,13 +610,14 @@ def _rule_form_data(rule=None):
     if rule is not None:
         conditions = get_db().execute(
             """
-            SELECT symptom_id, condition_type
+            SELECT symptom_id, condition_type, weight
             FROM rule_conditions
             WHERE rule_id = ?
             """,
             (rule["id"],),
         ).fetchall()
         rules_data = {
+            "weights": {row["symptom_id"]: row["weight"] for row in conditions},
             "required_ids": {
                 row["symptom_id"]
                 for row in conditions
@@ -617,6 +650,41 @@ def _rule_form_data(rule=None):
         ).fetchall(),
         "rule_conditions": rules_data,
     }
+
+
+def _replace_rule_conditions(
+    connection,
+    rule_id: int,
+    required_ids: list[int],
+    supporting_ids: list[int],
+) -> None:
+    """Rewrite a rule's conditions with entered weights, else the saved ones."""
+    saved_weights = {
+        int(row["symptom_id"]): float(row["weight"])
+        for row in connection.execute(
+            "SELECT symptom_id, weight FROM rule_conditions WHERE rule_id = ?",
+            (rule_id,),
+        )
+    }
+    saved_weights.update(_form_weights(required_ids + supporting_ids))
+    connection.execute(
+        "DELETE FROM rule_conditions WHERE rule_id = ?",
+        (rule_id,),
+    )
+    connection.executemany(
+        """
+        INSERT INTO rule_conditions (rule_id, symptom_id, condition_type, weight)
+        VALUES (?, ?, ?, ?)
+        """,
+        (
+            (rule_id, symptom_id, condition_type, saved_weights.get(symptom_id, 1.0))
+            for condition_type, symptom_ids in (
+                ("required", required_ids),
+                ("supporting", supporting_ids),
+            )
+            for symptom_id in symptom_ids
+        ),
+    )
 
 
 def _store_rule(rule_id: int | None = None) -> None:
@@ -691,25 +759,8 @@ def _store_rule(rule_id: int | None = None) -> None:
                 rule_id,
             ),
         )
-        connection.execute(
-            "DELETE FROM rule_conditions WHERE rule_id = ?",
-            (rule_id,),
-        )
 
-    connection.executemany(
-        """
-        INSERT INTO rule_conditions (rule_id, symptom_id, condition_type, weight)
-        VALUES (?, ?, ?, 1.0)
-        """,
-        (
-            (rule_id, symptom_id, condition_type)
-            for condition_type, symptom_ids in (
-                ("required", required_ids),
-                ("supporting", supporting_ids),
-            )
-            for symptom_id in symptom_ids
-        ),
-    )
+    _replace_rule_conditions(connection, rule_id, required_ids, supporting_ids)
     connection.commit()
 
 

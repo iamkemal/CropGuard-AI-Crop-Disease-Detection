@@ -44,7 +44,7 @@ The system is designed around two complementary diagnostic approaches:
 1. **Rule-Based Diagnosis:** Evaluates farmer-selected symptoms using a structured agricultural knowledge base.
 2. **AI Image Prediction:** Uses a pre-trained MobileNetV2 model to analyze uploaded crop images and generate a preliminary prediction.
 
-These approaches operate independently. An image prediction does not automatically change or override the symptom-based diagnosis.
+These approaches operate independently. CropGuard then compares them and states one of seven outcomes, including open disagreement. It never averages the two scores, and an image prediction never overrides the symptom-based diagnosis.
 
 ## Key Features
 
@@ -142,7 +142,23 @@ The application records the image prediction separately from the symptom-based d
                Guidance and Explanations
 ```
 
-**Important distinction:** The rule-based engine and image classifier are independent. Their results are presented separately rather than being treated as one confirmed diagnosis.
+### Combined Decision
+
+| Outcome | Meaning |
+|---|---|
+| Photo and symptoms agree | Both name the same disease. Still a possibility, not proof |
+| Photo with some symptom support | The symptoms only partly support the photo |
+| Based on symptoms only | The photo was missing, unclear, or cannot recognize this disease |
+| Photo and symptoms disagree | Both answers are shown, none is chosen, and treatment advice is held back behind a warning |
+| Not enough evidence yet | Neither side names one disease |
+| Not covered yet | The photo appears to show something CropGuard does not support |
+| Photo not usable | The photo is blank or too small |
+
+Each photo is read in eight fixed views. If the answer changes, the photo result is treated as uncertain. Blur and lighting checks only give advice, because their limits are not validated on local photos.
+
+Set `HYBRID_DECISION_ENABLED=0` to return to separate results. Stored decisions are kept.
+
+**Important distinction:** The rule-based engine and image classifier are independent. Agreement between them is not a confirmed diagnosis.
 
 ---
 
@@ -347,7 +363,7 @@ The verified development environment used:
 | TensorFlow | 2.22.0 |
 | Keras | 3.16.0 |
 
-TensorFlow is installed separately from the project's standard dependency file in the current development setup.
+TensorFlow is pinned in `requirements-ml.txt`. Without it, symptom-based results still work, but photos are not analyzed.
 
 ---
 
@@ -386,7 +402,7 @@ python -m pip install -r requirements.txt
 Install the verified TensorFlow version:
 
 ```bash
-python -m pip install tensorflow==2.22.0
+python -m pip install -r requirements-ml.txt
 ```
 
 Keras is installed as a TensorFlow dependency. The verified environment used Keras 3.16.0.
@@ -441,6 +457,8 @@ CropGuard uses environment variables for application configuration.
 | `APP_ENV` | Application environment | `development` |
 | `DATABASE_PATH` | SQLite database location | `instance/maize_tomato.sqlite3` |
 | `UPLOAD_FOLDER` | Private image storage | `instance/uploads` |
+| `HYBRID_DECISION_ENABLED` | `0` hides and stops the combined decision | `1` |
+| `CALIBRATION_PATH` | Released photo limits; ignored unless every gate passed | `models/calibration.json` (not supplied) |
 
 For production deployment:
 
@@ -475,6 +493,13 @@ The database includes the following main tables:
 | `sources` | Agricultural reference sources |
 | `disease_sources` | Disease reference relationships |
 | `diagnosis_image_predictions` | AI image prediction records |
+| `diagnosis_decisions` | Combined outcome, reasons and policy version |
+| `diagnosis_image_scores` | Five highest model scores |
+| `diagnosis_image_quality` | Photo size, brightness, contrast, sharpness and view agreement |
+| `diagnosis_consents` | Farmer permission to use a case for testing |
+| `diagnosis_reviews` | Independent expert labels |
+| `diagnosis_field_details` | Farm code and phone model of a reviewed case |
+| `knowledge_updates` | Numbered knowledge updates already applied |
 
 The database preserves diagnosis information and associated image evidence for authorized review.
 
@@ -553,6 +578,19 @@ python -m pytest -q
 The project includes GitHub Actions workflows for automated code checks and testing.
 
 The workflows use Python 3.12 and run on pushes and pull requests targeting `main`. They can also be triggered manually from the GitHub Actions interface.
+
+---
+
+## Field Evidence and Maintenance
+
+| Task | Command or page |
+|---|---|
+| Label permitted photos, without seeing the CropGuard result | Admin > Expert reviews |
+| Export settled cases without names | `flask --app run export-field-data FOLDER` |
+| Measure, calibrate and test a release | See `evaluation/README.md` |
+| Check which reviewed diseases are ready | `flask --app run prepare-knowledge-update` |
+| Apply the owner's decisions in `translations/somali-owner-approval.csv`. Safety and permission lines stay in English, and the consent question stays hidden, until approved | `flask --app run apply-somali-review` |
+| Test status for each crop | [Testing roadmap](docs/testing/README.md) |
 
 ---
 

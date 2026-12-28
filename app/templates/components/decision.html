@@ -1,0 +1,119 @@
+{% from "components/ui.html" import icon with context %}
+{% macro decision_label(outcome) -%}
+{%- set labels = {
+  'agreement': _('Photo and symptoms agree'),
+  'photo_supported': _('Photo with some symptom support'),
+  'symptoms_only': _('Based on symptoms only'),
+  'conflict': _('Photo and symptoms disagree'),
+  'inconclusive': _('Not enough evidence yet'),
+  'unsupported': _('Not covered yet'),
+  'unsuitable_photo': _('Photo not usable')
+} -%}
+{{ labels.get(outcome, _('Unknown')) }}
+{%- endmacro %}
+
+{% macro decision_tone(outcome) -%}
+{{ {'agreement': 'status-success', 'conflict': 'status-danger', 'symptoms_only': 'status-info'}.get(outcome, 'status-warning') }}
+{%- endmacro %}
+
+{% macro decision_summary(outcome) -%}
+{%- set summaries = {
+  'agreement': _('The photo and your symptoms point to the same disease. This is still a possibility, not a confirmed diagnosis.'),
+  'photo_supported': _('The photo suggests a disease that your symptoms only partly support. Check the signs below to be more certain.'),
+  'symptoms_only': _('This result comes from your symptoms. The photo was not used.'),
+  'conflict': _('The photo and your symptoms point to different answers. Do not start a treatment from this result alone. Show the plant to a local agricultural adviser.'),
+  'inconclusive': _('There is not enough evidence to name one disease. Check the plant again and add what you can clearly see.'),
+  'unsupported': _('CropGuard does not cover what the photo appears to show, and the symptoms do not point clearly to one disease.'),
+  'unsuitable_photo': _('The photo could not be used, and the symptoms do not point clearly to one disease.')
+} -%}
+{{ summaries.get(outcome, '') }}
+{%- endmacro %}
+
+{% macro decision_reason(code) -%}
+{%- set reasons = {
+  'different_disease': _('The photo model named a different disease.'),
+  'healthy_photo': _('The photo model called the plant healthy, but you reported symptoms. A healthy photo result never cancels symptoms.'),
+  'photo_cannot_recognize': _('The photo model has not learned this disease, so it cannot support or contradict it.'),
+  'symptoms_tied': _('Your symptoms match more than one disease about equally well.'),
+  'symptoms_partial': _('Your symptoms match this disease only in part.'),
+  'healthy_not_proof': _('The photo model called the plant healthy. This does not prove that the plant is healthy.'),
+  'photo_only': _('Only the photo points to a disease. A photo alone is not enough evidence.'),
+  'symptoms_do_not_support_photo': _('Your symptoms do not support what the photo model named.'),
+  'no_photo': _('No photo was added.'),
+  'photo_not_analyzed': _('The photo was saved, but it could not be analyzed.'),
+  'low_score': _('The photo model was not certain enough.'),
+  'views_disagree': _('The photo model changed its answer when the same photo was turned.'),
+  'crop_mismatch': _('The photo looks like a different crop from the one you chose.'),
+  'unsupported_crop': _('The photo looks like a crop that CropGuard does not cover.'),
+  'unmapped_disease': _('The photo model named a condition that CropGuard has no guide for.'),
+  'photo_too_small': _('The photo is too small.'),
+  'photo_blank': _('The photo shows almost no detail.'),
+  'photo_not_plant': _('The photo does not appear to show a plant.'),
+  'photo_blurry': _('The photo looks blurred.'),
+  'photo_dark': _('The photo is dark.'),
+  'photo_bright': _('The photo is very bright.'),
+  'photo_small': _('The photo has a low resolution.')
+} -%}
+{{ reasons.get(code, '') }}
+{%- endmacro %}
+
+{% macro decision_panel(decision) -%}
+<section class="content-panel decision-panel" aria-labelledby="decision-heading" data-decision="{{ decision['outcome'] }}">
+  <span class="status-badge {{ decision_tone(decision['outcome']) }}">{{ decision_label(decision['outcome']) }}</span>
+
+  <h2 id="decision-heading">
+    {%- if decision['disease'] -%}
+      {{ _('Possible: %(disease)s', disease=translate_database_text(decision['disease']['name'])) }}
+    {%- else -%}
+      {{ _('No single disease can be named') }}
+    {%- endif -%}
+  </h2>
+
+  <p>{{ decision_summary(decision['outcome']) }}</p>
+
+  {% if decision['outcome'] == 'conflict' %}
+  <dl class="decision-pair">
+    <div>
+      <dt>{{ _('Photo') }}</dt>
+      <dd>{% for item in decision['photo_disease'] %}{{ translate_database_text(item['name']) }}{% else %}{{ _('Healthy') }}{% endfor %}</dd>
+    </div>
+    <div>
+      <dt>{{ _('Symptoms') }}</dt>
+      <dd>{% for item in decision['symptom_diseases'] %}{{ translate_database_text(item['name']) }}{{ ', ' if not loop.last else '' }}{% endfor %}</dd>
+    </div>
+  </dl>
+  {% endif %}
+
+  <ul class="decision-reasons">
+    {% for code in decision['reasons'] %}
+      {% set reason = decision_reason(code) %}
+      {% if reason|trim %}<li>{{ reason }}</li>{% endif %}
+    {% endfor %}
+    {% if decision['unexplained'] %}
+    <li>{{ _('Not explained by the leading disease:') }}
+      {% for item in decision['unexplained'] %}{{ translate_database_text(item['name']) }}{{ ', ' if not loop.last else '' }}{% endfor %}</li>
+    {% endif %}
+  </ul>
+
+  {% if decision['check'] %}
+  <h3>{{ _('Look for these signs') }}</h3>
+  <ul>
+    {% for item in decision['check'] %}<li>{{ translate_database_text(item['name']) }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if decision['warnings'] or decision['photo_state'] in ['uncertain', 'unsuitable'] %}
+  <h3>{{ _('For a better photo') }}</h3>
+  <ul>
+    {% for code in decision['warnings'] if code not in decision['reasons'] %}<li>{{ decision_reason(code) }}</li>{% endfor %}
+    <li>{{ _('Photograph one affected leaf, close up, in daylight, and hold the phone still.') }}</li>
+  </ul>
+  {% endif %}
+
+  {% if decision['disease'] and decision['disease']['is_active'] %}
+  <p class="mb-2"><a class="btn btn-light-green btn-sm" href="{{ url_for('farmer.disease_detail', disease_slug=decision['disease']['slug']) }}">{{ _('View disease guide') }} {{ icon('arrow', 16) }}</a></p>
+  {% endif %}
+
+  <p class="image-caption mb-0">{{ _('Preliminary. The photo model and the symptom rules have not been validated on local farms.') }}</p>
+</section>
+{%- endmacro %}

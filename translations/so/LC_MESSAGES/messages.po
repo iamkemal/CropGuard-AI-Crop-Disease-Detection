@@ -1,0 +1,2396 @@
+# Somali translations for CropGuard AI.
+# Copyright (C) 2026 CropGuard
+# Language: so
+msgid ""
+msgstr ""
+"Project-Id-Version: CropGuard AI 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 21:25+0300\n"
+"PO-Revision-Date: 2026-12-23 20:25+0300\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: so\n"
+"Language-Team: Somali\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+# ==========================================
+# ABOUT PAGE
+#: app/templates/about.html:2 app/templates/about.html:13 app/templates/base.html:202
+#: app/templates/home.html:133
+msgid "About CropGuard"
+msgstr "Ku saabsan CropGuard"
+
+#: app/templates/about.html:17
+msgid "Practical guidance."
+msgstr "Hagitaan wax ku ool ah."
+
+#: app/templates/about.html:18
+msgid "Clear reasoning."
+msgstr "Sababayn cad."
+
+#: app/templates/about.html:22
+msgid ""
+"CropGuard supports maize and tomato growers in Bosaso with symptom-based disease guidance. Each "
+"result shows the observations and rules behind it."
+msgstr ""
+"CropGuard wuxuu beeraleyda galleyda iyo yaanyada ee Boosaaso siiyaa hagitaan cudur oo ku salaysan"
+" calaamadaha. Natiijo kastaa waxay muujisaa calaamadaha la arkay iyo xeerarka lagu saleeyay."
+
+#: app/templates/about.html:42
+msgid "How the assessment works"
+msgstr "Sida qiimayntu u shaqayso"
+
+#: app/templates/about.html:53
+msgid "Observe"
+msgstr "U fiirso"
+
+#: app/templates/about.html:56
+msgid ""
+"Inspect the plant and choose only symptoms you can identify. Clear descriptions help you record "
+"what you see."
+msgstr ""
+"Baadh geedka, doorona keliya calaamadaha aad garan karto. Sharaxaadaha cad waxay kaa caawinayaan "
+"inaad diiwaangeliso waxa aad aragto."
+
+#: app/templates/about.html:71
+msgid "Compare"
+msgstr "Isbarbar dhig"
+
+#: app/templates/about.html:74
+msgid "The system compares your selections with stored IF-THEN rules and ranks possible disease matches."
+msgstr ""
+"Nidaamku wuxuu xulashooyinkaaga la barbar dhigaa xeerarka IF-THEN ee kaydsan, wuxuuna kala "
+"hormariyaa cudurrada suuragalka ah."
+
+#: app/templates/about.html:89
+msgid "Decide"
+msgstr "Go'aan gaar"
+
+#: app/templates/about.html:92
+msgid ""
+"Review evidence and care guidance. Consult a local agricultural adviser when signs are severe or "
+"unclear."
+msgstr ""
+"Dib u eeg caddaymaha iyo tilmaamaha daryeelka. La tasho la-taliye beeraha oo deegaanka ah marka "
+"calaamaduhu daran yihiin ama aanay caddayn."
+
+#: app/templates/about.html:105
+msgid ""
+"Photos are optional records. Disease matching uses your symptom selections. A rule-match score "
+"describes coverage of stored rules and does not confirm a diagnosis."
+msgstr ""
+"Sawirradu waa diiwaanno ikhtiyaari ah. Iswaafajinta cudurradu waxay ku salaysan tahay calaamadaha"
+" aad dooratay. Dhibcaha isku-aadka xeerarka miisaaman waxay muujinayaan heerka ay calaamaduhu ula "
+"jaanqaadaan xeerarka kaydsan, mana xaqiijinayaan cudur."
+
+#: app/templates/about.html:116
+msgid "How the rules work"
+msgstr "Sida xeerarku u shaqeeyaan"
+
+#: app/templates/about.html:119
+msgid ""
+"Each rule lists required and supporting symptoms. CropGuard explains the matched rules, weighted "
+"symptom coverage, and cases where more evidence is needed."
+msgstr ""
+"Xeer kastaa wuxuu taxayaa calaamadaha loo baahan yahay iyo kuwa taageeraya. CropGuard wuxuu "
+"sharxayaa xeerarka iswaafaqay, miisaanka calaamadaha iyo xaaladaha caddayn dheeraad ah loo baahan"
+" yahay."
+
+#: app/templates/about.html:126
+msgid "Images are documentation only"
+msgstr "Sawirradu waa diiwaangelin oo keliya"
+
+#: app/templates/about.html:129
+msgid ""
+"Uploaded photographs and camera pictures are not analyzed or sent to an image-recognition model. "
+"They stay with the private diagnosis record for your reference."
+msgstr ""
+"Sawirrada la soo geliyo ama kamaradda lagu qaado lama falanqeeyo, loomana diro moodel aqoonsada "
+"sawirrada. Waxay ku kaydsan yihiin diiwaanka gaarka ah ee cilad-baarista si aad tixraac ugu "
+"yeelato."
+
+# ==========================================
+# BASE TEMPLATE AND NAVIGATION
+#: app/templates/base.html:8 app/templates/base.html:170 app/templates/base.html:190
+#: app/templates/base.html:578 app/templates/base.html:586
+msgid "Overview"
+msgstr "Guudmar"
+
+#: app/templates/base.html:9 app/templates/base.html:10 app/templates/base.html:192
+#: app/templates/base.html:588 app/templates/farmer/dashboard.html:17
+#: app/templates/farmer/history.html:22 app/templates/farmer/result.html:29
+msgid "New diagnosis"
+msgstr "Cilad-baaris cusub"
+
+#: app/templates/base.html:9 app/templates/base.html:174
+msgid "Crops"
+msgstr "Dalagyada"
+
+#: app/templates/base.html:11
+msgid "Diagnosis result"
+msgstr "Natiijada cilad-baarista"
+
+#: app/templates/base.html:12 app/templates/base.html:194 app/templates/base.html:590
+msgid "History"
+msgstr "Taariikhda"
+
+#: app/templates/base.html:13
+msgid "Disease guide"
+msgstr "Hagaha cudurrada"
+
+#: app/templates/base.html:14 app/templates/base.html:172 app/templates/base.html:580
+msgid "Farmers"
+msgstr "Beeraleyda"
+
+#: app/templates/base.html:15 app/templates/base.html:176
+msgid "Diseases"
+msgstr "Cudurrada"
+
+#: app/templates/base.html:16 app/templates/base.html:178 app/templates/farmer/diagnose.html:28
+msgid "Symptoms"
+msgstr "Calaamadaha"
+
+#: app/templates/base.html:17 app/templates/base.html:180
+msgid "Rules"
+msgstr "Xeerarka"
+
+#: app/templates/base.html:18 app/templates/base.html:182
+msgid "Recommendations"
+msgstr "Talooyinka"
+
+#: app/templates/base.html:19 app/templates/base.html:184
+msgid "Diagnoses"
+msgstr "Cilad-baarisyada"
+
+#: app/templates/base.html:20
+msgid "Diagnosis record"
+msgstr "Diiwaanka cilad-baarista"
+
+#: app/templates/base.html:21 app/templates/base.html:186 app/templates/base.html:582
+msgid "Reports"
+msgstr "Warbixinnada"
+
+#: app/templates/base.html:36
+msgid ""
+"CropGuard helps maize and tomato growers compare observed symptoms with explainable disease rules"
+" and keep private crop records."
+msgstr ""
+"CropGuard wuxuu ka caawiyaa beeraleyda galleyda iyo yaanyada inay isbarbardhigaan calaamadaha ay "
+"arkaan iyo xeerarka cudurrada ee la fahmi karo, isla markaana si gaar ah u kaydiyaan diiwaannada "
+"dalagyadooda."
+
+#: app/templates/base.html:125
+msgid "Skip to content"
+msgstr "U gudub nuxurka"
+
+#: app/templates/base.html:139
+msgid "Workspace navigation"
+msgstr "Hagidda goobta shaqada"
+
+#: app/templates/base.html:144 app/templates/base.html:356
+msgid "CropGuard home"
+msgstr "Bogga hore ee CropGuard"
+
+#: app/templates/base.html:152 app/templates/base.html:211
+msgid "Close navigation"
+msgstr "Xir hagidda"
+
+#: app/templates/base.html:160
+msgid "Workspace"
+msgstr "Goobta shaqada"
+
+#: app/templates/base.html:160 app/templates/farmer/dashboard.html:2
+msgid "Your workspace"
+msgstr "Goobtaada shaqada"
+
+#: app/templates/base.html:165
+msgid "Administrator"
+msgstr "Maamule"
+
+#: app/templates/base.html:165
+msgid "Farmer"
+msgstr "Beeraley"
+
+#: app/templates/base.html:165
+msgid "navigation"
+msgstr "Hagid"
+
+#: app/templates/base.html:227
+msgid "Open navigation"
+msgstr "Fur hagidda"
+
+#: app/templates/base.html:235
+msgid "Admin workspace"
+msgstr "Goobta shaqada ee maamulka"
+
+#: app/templates/base.html:235
+msgid "Farmer workspace"
+msgstr "Goobta shaqada ee beeraleyga"
+
+#: app/templates/base.html:272 app/templates/base.html:279 app/templates/base.html:406
+#: app/templates/base.html:413
+msgid "Select language"
+msgstr "Dooro luqadda"
+
+#: app/templates/base.html:287 app/templates/base.html:421
+msgid "English"
+msgstr "Ingiriisi"
+
+#: app/templates/base.html:294 app/templates/base.html:428
+msgid "Somali"
+msgstr "Af-Soomaali"
+
+#: app/templates/base.html:329 app/templates/base.html:330 app/templates/base.html:478
+msgid "Log out"
+msgstr "Ka bax"
+
+#: app/templates/base.html:369
+msgid "Open menu"
+msgstr "Fur menu-ga"
+
+#: app/templates/base.html:379
+msgid "Main navigation"
+msgstr "Hagidda guud"
+
+#: app/templates/base.html:441
+msgid "Home"
+msgstr "Bogga hore"
+
+#: app/templates/base.html:450
+msgid "About"
+msgstr "Ku saabsan"
+
+#: app/templates/base.html:459
+msgid "Open workspace"
+msgstr "Fur goobta shaqada"
+
+#: app/templates/auth/login.html:2 app/templates/auth/login.html:115
+#: app/templates/auth/register.html:193 app/templates/base.html:489
+msgid "Log in"
+msgstr "Soo gal"
+
+#: app/templates/auth/register.html:2 app/templates/auth/register.html:181 app/templates/base.html:496
+msgid "Create account"
+msgstr "Samee akoon"
+
+#: app/templates/base.html:545
+msgid "Dismiss message"
+msgstr "Xir farriinta"
+
+#: app/templates/base.html:573
+msgid "Quick navigation"
+msgstr "Hagid degdeg ah"
+
+#: app/templates/base.html:605
+msgid "Symptom-based guidance for maize and tomato growers."
+msgstr "Hagitaan ku salaysan calaamadaha oo loogu talagalay beeraleyda galleyda iyo yaanyada."
+
+#: app/templates/base.html:608
+msgid "Bosaso, Puntland"
+msgstr "Boosaaso, Puntland"
+
+#: app/templates/base.html:631
+msgid "Attached crop photo"
+msgstr "Sawirka dalagga ee lifaaqan"
+
+#: app/templates/base.html:638
+msgid "Close photo"
+msgstr "Xir sawirka"
+
+#: app/templates/base.html:647
+msgid "Crop documentation attached to this private diagnosis"
+msgstr "Dukumeentiga sawirka dalagga ee ku lifaaqan cilad-baaristan gaarka ah"
+
+#: app/templates/base.html:651
+msgid "Private documentation. This photo does not affect rule matching."
+msgstr "Dukumeenti gaar ah. Sawirkani saamayn kuma laha iswaafajinta xeerarka."
+
+#: app/templates/base.html:667
+msgid "Record editor"
+msgstr "Tafatiraha diiwaanka"
+
+#: app/templates/base.html:672
+msgid "Knowledge base"
+msgstr "Kaydka aqoonta"
+
+#: app/templates/base.html:678
+msgid "Close editor"
+msgstr "Xir tafatiraha"
+
+#: app/templates/base.html:701
+msgid "Delete this item?"
+msgstr "Ma doonaysaa inaad tirtirto shaygan?"
+
+#: app/templates/base.html:705
+msgid "This action cannot be undone."
+msgstr "Ficilkan dib looma celin karo."
+
+#: app/templates/base.html:715 app/templates/farmer/diagnose.html:468
+msgid "Cancel"
+msgstr "Jooji"
+
+#: app/templates/base.html:723
+msgid "Delete"
+msgstr "Tirtir"
+
+# ==========================================
+# HOME PAGE
+#: app/templates/home.html:2
+msgid "CropGuard | Clear guidance for your crops"
+msgstr "CropGuard | Hagitaan cad oo ku saabsan dalagyadaada"
+
+#: app/templates/home.html:11
+msgid "Crop health, explained"
+msgstr "Caafimaadka dalagga, oo la sharxay"
+
+#: app/templates/home.html:15
+msgid "Understand what"
+msgstr "Faham waxa"
+
+#: app/templates/home.html:16
+msgid "your crops"
+msgstr "dalagyadaadu"
+
+#: app/templates/home.html:17
+msgid "are showing."
+msgstr "muujinayaan."
+
+#: app/templates/home.html:21
+msgid ""
+"Describe the symptoms you observe on maize or tomato plants. Get possible disease matches with "
+"clear explanations and next steps."
+msgstr ""
+"Sharax calaamadaha aad ku aragto geedaha galleyda ama yaanyada. Hel cudurrada suuragalka ah ee la"
+" jaanqaadaya, oo wata sharraxaad cad iyo tallaabooyinka xiga."
+
+#: app/templates/home.html:30
+msgid "Open admin workspace"
+msgstr "Fur goobta shaqada ee maamulka"
+
+#: app/templates/farmer/dashboard.html:250 app/templates/home.html:30
+msgid "Start a diagnosis"
+msgstr "Bilow cilad-baaris"
+
+#: app/templates/home.html:35
+msgid "How it works"
+msgstr "Sida uu u shaqeeyo"
+
+#: app/templates/home.html:42
+msgid "Your diagnosis history stays private."
+msgstr "Taariikhda cilad-baaristaadu waa mid kuu gaar ah."
+
+#: app/templates/home.html:59
+msgid "Built for maize and tomato"
+msgstr "Waxaa loo sameeyay galleyda iyo yaanyada"
+
+#: app/templates/home.html:72
+msgid "How CropGuard works"
+msgstr "Sida CropGuard u shaqeeyo"
+
+#: app/templates/home.html:79
+msgid "Start with what you see"
+msgstr "Ka bilow waxa aad aragto"
+
+#: app/templates/home.html:82
+msgid "Choose your crop and select observable symptoms."
+msgstr "Dooro dalaggaaga, kadibna calaamadee calaamadaha aad arki karto."
+
+#: app/templates/home.html:91
+msgid "Understand the evidence"
+msgstr "Faham caddaymaha"
+
+#: app/templates/home.html:94
+msgid "Read which symptoms and rules contributed to a result."
+msgstr "Akhri calaamadaha iyo xeerarka ka qayb qaatay natiijada."
+
+#: app/templates/home.html:103
+msgid "Keep your crop records"
+msgstr "Kaydi diiwaannada dalaggaaga"
+
+#: app/templates/home.html:106
+msgid "Review previous assessments and optional photos."
+msgstr "Dib u eeg qiimaymihii hore iyo sawirrada ikhtiyaariga ah."
+
+#: app/templates/home.html:123
+msgid "Supported crops"
+msgstr "Dalagyada la taageero"
+
+#: app/templates/home.html:127
+msgid "Start with your crop."
+msgstr "Ka bilow dalaggaaga."
+
+#: app/templates/home.html:152
+msgid "Maize crop logo"
+msgstr "Astaanta dalagga galleyda"
+
+#: app/templates/home.html:157
+msgid "Maize"
+msgstr "Galley"
+
+#: app/templates/home.html:160
+msgid "Compare observed leaf and plant symptoms with explainable disease rules."
+msgstr ""
+"Isbarbar dhig calaamadaha caleemaha iyo geedka aad aragtay iyo xeerarka cudurrada ee la fahmi "
+"karo."
+
+#: app/templates/home.html:180
+msgid "Tomato crop logo"
+msgstr "Astaanta dalagga yaanyada"
+
+#: app/templates/home.html:185
+msgid "Tomato"
+msgstr "Yaanyo"
+
+#: app/templates/home.html:188
+msgid "Review leaf, plant, and fruit observations to explore possible causes."
+msgstr "Dib u eeg calaamadaha caleemaha, geedka iyo miraha si aad u ogaato sababaha suuragalka ah."
+
+#: app/templates/auth/login.html:13 app/templates/auth/register.html:13
+msgid "Your crop workspace"
+msgstr "Goobta shaqada ee dalagyadaada"
+
+#: app/templates/auth/login.html:17
+msgid "Welcome back"
+msgstr "Ku soo noqo"
+
+#: app/templates/auth/login.html:18
+msgid "to your crops."
+msgstr "si aad ula socoto dalagyadaada."
+
+#: app/templates/auth/login.html:22 app/templates/auth/register.html:22
+msgid "Record observations. Review possible causes. Keep your crop history together."
+msgstr ""
+"Diiwaangeli calaamadaha aad aragto. Dib u eeg sababaha suuragalka ah. Taariikhda dalagyadaada hal"
+" meel ku kaydi."
+
+#: app/templates/auth/login.html:39
+msgid "Log in to CropGuard"
+msgstr "Soo gal CropGuard"
+
+#: app/templates/auth/login.html:42
+msgid "Use the email address linked to your account."
+msgstr "Isticmaal cinwaanka iimaylka ee ku xiran akoonkaaga."
+
+#: app/templates/auth/login.html:58 app/templates/auth/register.html:81
+msgid "Email address"
+msgstr "Cinwaanka iimaylka"
+
+#: app/templates/auth/login.html:79 app/templates/auth/register.html:103
+msgid "Password"
+msgstr "Furaha sirta ah"
+
+#: app/templates/auth/login.html:91
+msgid "Enter your password"
+msgstr "Geli furahaaga sirta ah"
+
+#: app/templates/auth/login.html:98 app/templates/auth/register.html:124
+#: app/templates/auth/register.html:164
+msgid "Show password"
+msgstr "Muuji furaha sirta ah"
+
+#: app/templates/auth/login.html:124
+msgid "New to CropGuard?"
+msgstr "Ma ku cusub tahay CropGuard?"
+
+#: app/templates/auth/login.html:127
+msgid "Create an account"
+msgstr "Samee akoon"
+
+#: app/templates/auth/login.html:135
+msgid "Your records are visible to you and authorised admins."
+msgstr "Diiwaannadaada waxaa arki kara adiga iyo maamulayaasha loo oggolaaday oo keliya."
+
+#: app/templates/auth/register.html:17
+msgid "A clearer view"
+msgstr "Aragti ka sii cad"
+
+#: app/templates/auth/register.html:18
+msgid "of crop health."
+msgstr "oo ku saabsan caafimaadka dalagga."
+
+#: app/templates/auth/register.html:39
+msgid "Create your account"
+msgstr "Samee akoonkaaga"
+
+#: app/templates/auth/register.html:42
+msgid "Start recording observations from your crops."
+msgstr "Bilow diiwaangelinta calaamadaha aad ku aragto dalagyadaada."
+
+#: app/templates/auth/register.html:58
+msgid "Full name"
+msgstr "Magaca oo buuxa"
+
+#: app/templates/auth/register.html:71
+msgid "Your full name"
+msgstr "Magacaaga oo buuxa"
+
+#: app/templates/auth/register.html:117
+msgid "Create a password"
+msgstr "Samee furaha sirta ah"
+
+#: app/templates/auth/register.html:134
+msgid "Use at least 8 characters."
+msgstr "Isticmaal ugu yaraan 8 xaraf."
+
+#: app/templates/auth/register.html:144
+msgid "Confirm password"
+msgstr "Xaqiiji furaha sirta ah"
+
+#: app/templates/auth/register.html:157
+msgid "Repeat your password"
+msgstr "Mar kale geli furahaaga sirta ah"
+
+#: app/templates/auth/register.html:190
+msgid "Already have an account?"
+msgstr "Hore ma u leedahay akoon?"
+
+#: app/templates/components/ui.html:36
+msgid "Possible match"
+msgstr "Cudur suuragal ah"
+
+#: app/templates/components/ui.html:38
+msgid "No match"
+msgstr "Wax u dhigma lama helin"
+
+#: app/templates/components/ui.html:40
+msgid "More evidence"
+msgstr "Caddeymo dheeraad ah"
+
+#: app/templates/components/ui.html:52
+msgid "Active"
+msgstr "Shaqaynaya"
+
+#: app/templates/components/ui.html:52
+msgid "Inactive"
+msgstr "Aan shaqaynayn"
+
+#: app/templates/farmer/crops.html:2 app/templates/farmer/dashboard.html:128
+msgid "Choose a crop"
+msgstr "Dooro dalag"
+
+#: app/templates/farmer/crops.html:12
+msgid "Which crop are you checking?"
+msgstr "Dalaggee ayaad baaraysaa?"
+
+#: app/templates/farmer/crops.html:15
+msgid "Choose the plant you observed to see relevant symptoms."
+msgstr "Dooro geedka aad aragtay si aad u hesho calaamadaha la xiriira."
+
+#: app/templates/farmer/crops.html:41 app/templates/farmer/diagnose.html:332
+#, python-format
+msgid "%(crop)s crop logo"
+msgstr "Astaanta dalagga: %(crop)s"
+
+#: app/templates/farmer/crops.html:54
+msgid "Check"
+msgstr "Baadh"
+
+#: app/templates/farmer/crops.html:72
+msgid "No active crops are available"
+msgstr "Ma jiraan dalagyo hadda diyaar ah."
+
+#: app/templates/farmer/crops.html:73
+msgid "Please return later or ask an administrator to review the available crops."
+msgstr "Fadlan mar dambe soo noqo ama maamulaha weydii inuu hubiyo dalagyada la heli karo."
+
+#: app/templates/farmer/crops.html:89
+msgid ""
+"Observe the crop closely before choosing symptoms. If you are unsure about a sign, leave it "
+"unselected."
+msgstr "Si dhow u eeg dalagga ka hor intaadan dooran calaamadaha. Haddii aadan hubin calaamad, ha dooran."
+
+#: app/templates/farmer/crops.html:99
+msgid "A simple assessment"
+msgstr "Qiimayn fudud"
+
+#: app/templates/farmer/crops.html:105
+msgid "Select observations"
+msgstr "Dooro calaamadaha aad aragtay"
+
+#: app/templates/farmer/crops.html:108
+msgid "Use the symptom descriptions to guide you."
+msgstr "Isticmaal sharaxaadaha calaamadaha si ay kuu hagaan."
+
+#: app/templates/farmer/crops.html:115
+msgid "Add a photo if useful"
+msgstr "Ku dar sawir haddii uu faa'iido leeyahay"
+
+#: app/templates/farmer/crops.html:118
+msgid "Take a picture or choose a photo to keep with your record."
+msgstr "Sawir qaad ama dooro sawir aad ku kaydsato diiwaankaaga."
+
+#: app/templates/farmer/crops.html:125
+msgid "Review possible matches"
+msgstr "Dib u eeg natiijooyinka suuragalka ah"
+
+#: app/templates/farmer/crops.html:128
+msgid "Read the reasoning before taking action."
+msgstr "Akhri sababaha keenay natiijada ka hor intaadan tallaabo qaadin."
+
+#: app/templates/farmer/dashboard.html:11
+msgid "Welcome"
+msgstr "Soo dhowow"
+
+#: app/templates/farmer/dashboard.html:12
+msgid "Your crop records and next assessment, in one place."
+msgstr "Diiwaannada dalagyadaada iyo baaritaanka xiga, hal meel ku wada kaydsan."
+
+#: app/templates/farmer/dashboard.html:28
+msgid "What have you noticed in your crops?"
+msgstr "Maxaad ku aragtay dalagyadaada?"
+
+#: app/templates/farmer/dashboard.html:29
+msgid "Choose maize or tomato, then select the symptoms you can see."
+msgstr "Dooro galley ama yaanyo, kadibna dooro calaamadaha aad arki karto."
+
+#: app/templates/farmer/dashboard.html:62
+msgid "Your diagnoses"
+msgstr "Baaritaannadaada"
+
+#: app/templates/farmer/dashboard.html:70
+msgid "View history"
+msgstr "Eeg taariikhda"
+
+#: app/templates/farmer/dashboard.html:88
+msgid "Latest diagnosis"
+msgstr "Baaritaankii ugu dambeeyay"
+
+#: app/templates/farmer/dashboard.html:97 app/templates/farmer/dashboard.html:205
+#: app/templates/farmer/history.html:73 app/templates/farmer/result.html:19
+msgid "No stored rule matched"
+msgstr "Ma jiro xeer kaydsan oo la jaanqaaday."
+
+#: app/templates/farmer/dashboard.html:99 app/templates/farmer/dashboard.html:207
+#: app/templates/farmer/history.html:77
+msgid "More observations needed"
+msgstr "Waxaa loo baahan yahay calaamado dheeraad ah."
+
+#: app/templates/farmer/dashboard.html:113
+msgid "Review result"
+msgstr "Dib u eeg natiijada"
+
+#: app/templates/farmer/dashboard.html:120
+msgid "Your first assessment starts here."
+msgstr "Baaritaankaaga ugu horreeya halkan ayuu ka bilaabmaa."
+
+#: app/templates/farmer/dashboard.html:124
+msgid "You have not submitted a diagnosis yet."
+msgstr "Weli ma aadan gudbin baaritaan."
+
+#: app/templates/farmer/dashboard.html:155
+msgid "Recent assessments"
+msgstr "Baaritaannadii ugu dambeeyay"
+
+#: app/templates/farmer/dashboard.html:158
+msgid "View all history"
+msgstr "Eeg dhammaan taariikhda"
+
+#: app/templates/farmer/dashboard.html:170 app/templates/farmer/dashboard.html:188
+#: app/templates/farmer/diagnose.html:23
+msgid "Crop"
+msgstr "Dalag"
+
+#: app/templates/farmer/dashboard.html:171 app/templates/farmer/dashboard.html:200
+#: app/templates/farmer/history.html:40
+msgid "Result"
+msgstr "Natiijo"
+
+#: app/templates/farmer/dashboard.html:172 app/templates/farmer/dashboard.html:212
+#: app/templates/farmer/history.html:41
+msgid "Outcome"
+msgstr "Gunaanad"
+
+#: app/templates/farmer/dashboard.html:173 app/templates/farmer/dashboard.html:216
+msgid "Date"
+msgstr "Taariikhda"
+
+#: app/templates/farmer/dashboard.html:176 app/templates/farmer/dashboard.html:220
+#: app/templates/farmer/history.html:44
+msgid "Actions"
+msgstr "Ficillo"
+
+#: app/templates/farmer/dashboard.html:226 app/templates/farmer/history.html:123
+msgid "View result"
+msgstr "Eeg natiijada"
+
+#: app/templates/farmer/dashboard.html:247
+msgid "No assessments yet"
+msgstr "Weli qiimayn ma jirto"
+
+#: app/templates/farmer/dashboard.html:248 app/templates/farmer/history.html:150
+msgid "Your crop history will appear after your first assessment."
+msgstr "Taariikhda dalagyadaadu waxay soo muuqan doontaa markaad samayso baaritaankaaga ugu horreeya."
+
+#: app/templates/farmer/diagnose.html:4
+#, python-format
+msgid "%(crop)s symptoms | CropGuard"
+msgstr "Calaamadaha %(crop)s | CropGuard"
+
+#: app/templates/farmer/diagnose.html:13 app/templates/farmer/diagnose.html:79
+#, python-format
+msgid "%(count)s selected"
+msgstr "%(count)s la doortay"
+
+#: app/templates/farmer/diagnose.html:14 app/templates/farmer/diagnose.html:346
+msgid "No symptoms selected yet."
+msgstr "Weli wax calaamado ah lama dooran."
+
+#: app/templates/farmer/diagnose.html:19
+msgid "Assessment progress"
+msgstr "Horumarka qiimaynta"
+
+# ==========================================
+# BASE TEMPLATE AND NAVIGATION
+#: app/templates/farmer/diagnose.html:33
+msgid "Review"
+msgstr "Dib-u-eegis"
+
+#: app/templates/farmer/diagnose.html:43
+#, python-format
+msgid "What do you see on the %(crop)s plant?"
+msgstr "Maxaad ku arkaysaa geedka %(crop)s?"
+
+#: app/templates/farmer/diagnose.html:48
+msgid "Select all symptoms you can confidently identify."
+msgstr "Dooro dhammaan calaamadaha aad si hubaal ah u garan karto."
+
+#: app/templates/farmer/diagnose.html:53
+msgid "Review your observations"
+msgstr "Dib u eeg waxyaabaha aad aragtay"
+
+#: app/templates/farmer/diagnose.html:56
+msgid "Add a photo for your records, then get symptom-based results."
+msgstr "Ku dar sawir diiwaankaaga, kadibna hel natiijooyin ku salaysan calaamadaha."
+
+#: app/templates/farmer/diagnose.html:75
+msgid "Leaf and plant symptoms"
+msgstr "Calaamadaha caleenta iyo geedka"
+
+#: app/templates/farmer/diagnose.html:117
+msgid "No active symptoms are configured for this crop."
+msgstr "Dalaggan looma diyaarin calaamado hadda shaqaynaya."
+
+#: app/templates/farmer/diagnose.html:133
+msgid "Crop photo"
+msgstr "Sawirka dalagga"
+
+#: app/templates/farmer/diagnose.html:135
+msgid "optional"
+msgstr "ikhtiyaari"
+
+#: app/templates/farmer/diagnose.html:140
+msgid "A photo is stored with this record for your reference. It is not analyzed by the diagnosis engine."
+msgstr ""
+"Sawirka waxaa lagu kaydinayaa diiwaankan si aad tixraac ugu isticmaasho. Mashiinka baaritaanku ma"
+" falanqaynayo."
+
+#: app/templates/farmer/diagnose.html:150
+msgid "Add a plant photo"
+msgstr "Ku dar sawirka geedka"
+
+#: app/templates/farmer/diagnose.html:160
+msgid "No photo selected."
+msgstr "Weli sawir lama dooran."
+
+#: app/templates/farmer/diagnose.html:161
+msgid "Selected:"
+msgstr "La doortay:"
+
+#: app/templates/farmer/diagnose.html:162
+msgid "Uploaded with your assessment."
+msgstr "Waxaa lala diri doonaa qiimayntaada."
+
+#: app/templates/farmer/diagnose.html:163
+msgid "This image cannot be previewed. Choose a readable JPG, PNG, or WEBP photo."
+msgstr "Hordhaca sawirkan lama soo bandhigi karo. Dooro sawir JPG, PNG ama WEBP ah oo la furi karo."
+
+#: app/templates/farmer/diagnose.html:164
+msgid "Please select a JPG, JPEG, PNG, or WEBP image."
+msgstr "Fadlan dooro sawir JPG, JPEG, PNG ama WEBP ah."
+
+#: app/templates/farmer/diagnose.html:165
+msgid "The image must not exceed 5 MB."
+msgstr "Sawirku waa inuusan ka badnaan 5 MB."
+
+#: app/templates/farmer/diagnose.html:166
+msgid "Camera permission was not granted. Allow camera access in your browser or choose a photo instead."
+msgstr "Oggolaanshaha kamaradda lama bixin. Browser-kaaga ka oggolow isticmaalka kamaradda, ama dooro sawir."
+
+#: app/templates/farmer/diagnose.html:167
+msgid "No camera was found on this device. You can choose an existing photo instead."
+msgstr "Qalabkan kamarad lagama helin. Waxaad dooran kartaa sawir hore u jiray."
+
+#: app/templates/farmer/diagnose.html:168
+msgid "The camera could not be opened. It may be in use by another application."
+msgstr "Kamaradda lama furi karin. Waxaa laga yaabaa in barnaamij kale isticmaalayo."
+
+#: app/templates/farmer/diagnose.html:169
+msgid "This camera could not use the requested settings. You can choose a photo instead."
+msgstr "Kamaraddani ma isticmaali karin dejinta la codsaday. Waxaad dooran kartaa sawir."
+
+#: app/templates/farmer/diagnose.html:170
+msgid "The camera could not start. Try again or choose an existing photo."
+msgstr "Kamaraddu ma bilaaban karin. Mar kale isku day ama dooro sawir hore u jiray."
+
+#: app/templates/farmer/diagnose.html:171
+msgid "Live camera access needs a supported browser on HTTPS or localhost. You can still choose a photo."
+msgstr "Isticmaalka tooska ah ee kamaraddu wuxuu u baahan yahay browser taageera iyo HTTPS ama localhost. Weli waad dooran kartaa sawir."
+
+#: app/templates/farmer/diagnose.html:172
+msgid "Allow camera access, then position the plant clearly in the frame."
+msgstr "Oggolow isticmaalka kamaradda, kadibna geedka si cad ugu hagaaji gudaha muuqaalka kamaradda."
+
+#: app/templates/farmer/diagnose.html:173
+msgid "Waiting for the camera image. Try reopening the camera if it stays blank."
+msgstr "Waxaa la sugayaa muuqaalka kamaradda. Haddii uu maran yahay, xir kamaradda oo mar kale fur."
+
+#: app/templates/farmer/diagnose.html:174
+msgid "Position the plant clearly, then select Capture."
+msgstr "Geedka si cad u hagaaji, kadibna dooro Qaado sawirka."
+
+#: app/templates/farmer/diagnose.html:175
+msgid "Close this window to choose an existing photo."
+msgstr "Xir daaqaddan si aad u doorato sawir hore u jiray."
+
+#: app/templates/farmer/diagnose.html:176
+msgid "A picture could not be created. Try again or choose a photo."
+msgstr "Sawirka lama samayn karin. Mar kale isku day ama dooro sawir."
+
+#: app/templates/farmer/diagnose.html:177
+msgid "The picture could not be saved within the 5 MB limit. Try again or choose a smaller photo."
+msgstr "Sawirka laguma kaydin karin xadka 5 MB. Mar kale isku day ama dooro sawir ka yar."
+
+#: app/templates/farmer/diagnose.html:178
+msgid "Review your picture. Use photo to attach it, or Retake to try again."
+msgstr "Dib u eeg sawirkaaga. Dooro Isticmaal sawirka si aad ugu lifaaqdo, ama Mar kale sawir qaad."
+
+#: app/templates/farmer/diagnose.html:179
+msgid "This browser could not attach the picture. Close the camera and choose a photo instead."
+msgstr "Browser-kani ma lifaaqi karin sawirka. Xir kamaradda oo dooro sawir."
+
+#: app/templates/farmer/diagnose.html:182
+msgid "JPG, JPEG, PNG, or WEBP; maximum 5 MB. Camera access requires your permission."
+msgstr ""
+"JPG, JPEG, PNG ama WEBP; ugu badnaan 5 MB. Isticmaalka kamaraddu wuxuu u baahan yahay "
+"oggolaanshahaaga."
+
+#: app/templates/farmer/diagnose.html:211
+msgid "Take picture"
+msgstr "Sawir qaad"
+
+#: app/templates/farmer/diagnose.html:221
+msgid "Choose photo"
+msgstr "Dooro sawir"
+
+#: app/templates/farmer/diagnose.html:248
+msgid "Preview of the selected crop photo"
+msgstr "Hordhaca sawirka dalagga ee la doortay"
+
+#: app/templates/farmer/diagnose.html:254
+msgid "Remove photo"
+msgstr "Ka saar sawirka"
+
+#: app/templates/farmer/diagnose.html:258
+msgid "Preview only; the image does not affect rule matching."
+msgstr "Hordhac keliya; sawirku saamayn kuma laha iswaafajinta xeerarka."
+
+#: app/templates/farmer/diagnose.html:264
+msgid "Take or choose a photo. Review the preview before submitting."
+msgstr "Sawir qaad ama dooro sawir. Hubi hordhaca sawirka ka hor intaadan gudbin."
+
+#: app/templates/farmer/diagnose.html:270
+msgid "If you attached a photo before, please select it again before resubmitting."
+msgstr "Haddii aad hore sawir ugu lifaaqday, fadlan mar kale dooro ka hor intaadan dib u gudbin."
+
+#: app/templates/farmer/diagnose.html:287
+msgid "Continue to review"
+msgstr "U gudub dib-u-eegista"
+
+#: app/templates/farmer/diagnose.html:297
+msgid "Get symptom-based results"
+msgstr "Hel natiijooyin ku salaysan calaamadaha"
+
+#: app/templates/farmer/diagnose.html:308
+msgid "Back to symptoms"
+msgstr "Ku noqo calaamadaha"
+
+#: app/templates/farmer/diagnose.html:315
+msgid "Change crop"
+msgstr "Beddel dalagga"
+
+#: app/templates/farmer/diagnose.html:334
+msgid "Your observations"
+msgstr "Calaamadaha aad aragtay"
+
+#: app/templates/farmer/diagnose.html:358
+msgid "Edit observations"
+msgstr "Wax ka beddel calaamadaha"
+
+#: app/templates/farmer/diagnose.html:365
+msgid "Clear observations help the rules distinguish possible causes."
+msgstr "Calaamado si cad loo arkay waxay xeerarka ka caawiyaan kala saaridda sababaha suuragalka ah."
+
+#: app/templates/farmer/diagnose.html:384
+msgid "Take a crop picture"
+msgstr "Sawir ka qaad dalagga"
+
+#: app/templates/farmer/diagnose.html:391
+msgid "Close camera"
+msgstr "Xir kamaradda"
+
+#: app/templates/farmer/diagnose.html:393
+msgid "Close"
+msgstr "Xir"
+
+#: app/templates/farmer/diagnose.html:404
+msgid "Position the plant clearly in the frame."
+msgstr "Geedka si cad ugu hagaaji gudaha muuqaalka kamaradda."
+
+#: app/templates/farmer/diagnose.html:421
+msgid "Live camera preview"
+msgstr "Muuqaalka tooska ah ee kamaradda"
+
+#: app/templates/farmer/diagnose.html:426
+msgid "Review the picture you just took"
+msgstr "Dib u eeg sawirka aad hadda qaaday"
+
+#: app/templates/farmer/diagnose.html:439
+msgid "Capture"
+msgstr "Qaado sawirka"
+
+#: app/templates/farmer/diagnose.html:449
+msgid "Retake"
+msgstr "Mar kale sawir qaad"
+
+#: app/templates/farmer/diagnose.html:459
+msgid "Use photo"
+msgstr "Isticmaal sawirka"
+
+#: app/templates/farmer/history.html:5
+msgid "Diagnosis history | CropGuard"
+msgstr "Taariikhda cilad-baarista | CropGuard"
+
+#: app/templates/farmer/history.html:13
+msgid "Your diagnosis history"
+msgstr "Taariikhda baaritaannadaada"
+
+#: app/templates/farmer/history.html:16
+msgid "Review previous observations and possible disease matches."
+msgstr "Dib u eeg calaamadihii hore iyo cudurrada suuragalka ah."
+
+#: app/templates/farmer/history.html:35
+msgid "Search crop or result"
+msgstr "Raadi dalag ama natiijo"
+
+#: app/templates/farmer/history.html:39
+msgid "Crop / record"
+msgstr "Dalag / diiwaan"
+
+#: app/templates/farmer/history.html:42
+msgid "Created"
+msgstr "La sameeyay"
+
+#: app/templates/farmer/history.html:43
+msgid "Photo"
+msgstr "Sawir"
+
+#: app/templates/farmer/history.html:62 app/templates/farmer/result.html:12
+#, python-format
+msgid "Assessment CG-%(id)s"
+msgstr "Baaritaan CG-%(id)s"
+
+#: app/templates/farmer/history.html:103
+#, python-format
+msgid "Photo uploaded with diagnosis %(id)s"
+msgstr "Sawir lala soo geliyey baaritaanka %(id)s"
+
+#: app/templates/farmer/history.html:110
+msgid "No photo"
+msgstr "Sawir ma jiro"
+
+#: app/templates/farmer/history.html:142
+msgid "Only your own diagnosis records and uploaded images are shown here."
+msgstr "Halkan waxaa lagu muujinayaa oo keliya diiwaannada baaritaannadaada iyo sawirradaada."
+
+#: app/templates/farmer/history.html:149
+msgid "No diagnoses have been saved yet."
+msgstr "Weli wax baaritaanno ah lama kaydin."
+
+#: app/templates/farmer/history.html:152
+msgid "Start your first diagnosis"
+msgstr "Bilow cilad-baaristaada ugu horreysa"
+
+#: app/templates/farmer/result.html:4
+msgid "Diagnosis result | CropGuard"
+msgstr "Natiijada cilad-baarista | CropGuard"
+
+#: app/templates/farmer/result.html:17
+msgid "Possible disease matches"
+msgstr "Cudurrada suuragalka ah"
+
+#: app/templates/farmer/result.html:21
+msgid "More evidence is needed"
+msgstr "Waxaa loo baahan yahay caddeymo dheeraad ah"
+
+#: app/templates/farmer/result.html:42
+#, python-format
+msgid "Candidate %(rank)s"
+msgstr "Cudur suuragal ah %(rank)s"
+
+#: app/templates/farmer/result.html:61
+msgid "Weighted rule match"
+msgstr "Isku-aadka xeerarka miisaaman"
+
+#: app/templates/farmer/result.html:62
+#, python-format
+msgid "%(level)s evidence"
+msgstr "Caddeyn heerkeedu yahay %(level)s"
+
+#: app/templates/farmer/result.html:71
+msgid "Why this appeared"
+msgstr "Sababta natiijadani u soo baxday"
+
+#: app/templates/farmer/result.html:78
+msgid "Next steps"
+msgstr "Tallaabooyinka xiga"
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+#: app/templates/farmer/result.html:80
+msgid ""
+"Review the disease guide and care recommendations. Consult a local adviser if symptoms are severe"
+" or spreading."
+msgstr ""
+
+#: app/templates/farmer/result.html:88
+msgid "View disease guide"
+msgstr "Eeg tilmaamaha cudurka"
+
+#: app/templates/farmer/result.html:94
+msgid "View rule evidence"
+msgstr "Eeg caddeynta xeerarka"
+
+#: app/templates/farmer/result.html:99
+msgid "Cause:"
+msgstr "Sababta:"
+
+#: app/templates/farmer/result.html:103
+msgid "Rules that contributed"
+msgstr "Xeerarkii ka qayb qaatay"
+
+#: app/templates/farmer/result.html:123
+msgid "Treatment and care"
+msgstr "Daaweyn iyo daryeel"
+
+#: app/templates/farmer/result.html:125
+msgid "Prevention"
+msgstr "Ka-hortag"
+
+#: app/templates/farmer/result.html:141
+msgid "Agricultural references"
+msgstr "Tixraacyada beeraha"
+
+#: app/templates/farmer/result.html:163
+msgid "What you can do next"
+msgstr "Waxa aad xigi karto"
+
+#: app/templates/farmer/result.html:166
+msgid ""
+"Recheck the plant and select any additional symptoms you observe. If symptoms are severe, "
+"spreading, or unclear, consult a local agricultural adviser."
+msgstr ""
+"Mar kale si dhow u eeg geedka, doorona calaamado dheeraad ah oo aad aragto. Haddii calaamaduhu "
+"daran yihiin, faafayaan ama aanay caddayn, la tasho la-taliye beeraha ah oo deegaankaaga jooga."
+
+#: app/templates/farmer/result.html:171
+msgid "A missing rule match does not mean that the plant is healthy."
+msgstr "In aanu jirin xeer la jaanqaaday calaamadaha macnaheedu ma aha in geedku caafimaad qabo."
+
+#: app/templates/farmer/result.html:176
+msgid "Review another crop"
+msgstr "Dib u eeg dalag kale"
+
+#: app/templates/farmer/result.html:187
+msgid ""
+"The weighted rule-match score measures symptom coverage; it is not a probability or confirmed "
+"diagnosis."
+msgstr ""
+"Dhibcaha isku-aadka xeerarka miisaaman waxay cabbiraan inta calaamadood ee xeerarku daboolayaan; ma aha "
+"suuragalnimo tiro ahaan loo xaqiijiyey ama baaritaan cudur oo kama dambays ah."
+
+#: app/templates/farmer/result.html:193
+msgid "AI Image Prediction"
+msgstr "Saadaasha AI-ga ee sawirka"
+
+#: app/templates/farmer/result.html:197
+msgid "Possible disease predicted"
+msgstr "Cudur suuragal ah ayaa la saadaaliyey"
+
+#: app/templates/farmer/result.html:199
+msgid "Healthy"
+msgstr "Caafimaad qaba"
+
+#: app/templates/farmer/result.html:201
+msgid "Low score"
+msgstr "Dhibco hoose"
+
+#: app/templates/farmer/result.html:203
+msgid "Crop mismatch"
+msgstr "Dalagga la saadaaliyey ma waafaqsana kan la doortay"
+
+#: app/templates/farmer/result.html:205
+msgid "Unsupported crop"
+msgstr "Dalag aan model-ku taageerin"
+
+#: app/templates/farmer/result.html:207
+msgid "Unmapped disease"
+msgstr "Cudur aan weli lagu darin xogta CropGuard"
+
+#: app/templates/farmer/result.html:209 app/templates/farmer/result.html:222
+msgid "Unknown"
+msgstr "Lama yaqaan"
+
+#: app/templates/farmer/result.html:218
+msgid "Predicted crop:"
+msgstr "Dalagga la saadaaliyey:"
+
+#: app/templates/farmer/result.html:228
+msgid "Model score"
+msgstr "Dhibcaha moodeelka"
+
+#: app/templates/farmer/result.html:233
+msgid "The model identified a possible disease class."
+msgstr "Moodeelku wuxuu aqoonsaday nooc cudur oo suuragal ah."
+
+#: app/templates/farmer/result.html:237
+msgid "The model classified the image as healthy."
+msgstr "Moodeelku sawirka wuxuu u kala saaray mid muujinaya geed caafimaad qaba."
+
+#: app/templates/farmer/result.html:241
+msgid "The model score is below the configured threshold. The result is inconclusive."
+msgstr ""
+"Dhibcaha moodeelku waxay ka hooseeyaan heerka xadka loo dejiyey. Sidaas darteed, natiijadu weli "
+"ma cadda."
+
+#: app/templates/farmer/result.html:245
+msgid "The predicted crop does not match the selected crop."
+msgstr "Dalagga moodeelku saadaaliyey lama mid aha dalagga aad dooratay."
+
+#: app/templates/farmer/result.html:249
+msgid "This crop is not supported by the current model."
+msgstr "Moodeelka hadda jira ma taageerayo dalaggan."
+
+#: app/templates/farmer/result.html:253
+msgid "The predicted class is not currently mapped to the CropGuard disease database."
+msgstr "Nooca moodeelku saadaaliyey weli kuma xirna xogta cudurrada ee CropGuard."
+
+#: app/templates/farmer/result.html:258
+msgid ""
+"AI image prediction is a preliminary result based on the uploaded photo. It is separate from the "
+"symptom-based rule diagnosis and is not a confirmed diagnosis. The model score is not verified "
+"diagnostic accuracy."
+msgstr ""
+"Saadaasha AI-ga ee sawirku waa natiijo hordhac ah oo ku salaysan sawirka la soo geliyey. Waxay ka"
+" duwan tahay baaritaanka ku salaysan calaamadaha iyo xeerarka. Ma aha baaritaan cudur oo la "
+"xaqiijiyey, dhibcaha moodeelkuna ma aha cabbir saxnaanta baaritaan oo la xaqiijiyey."
+
+#: app/templates/farmer/result.html:262
+msgid "Model:"
+msgstr "Moodeelka:"
+
+#: app/templates/farmer/result.html:268
+msgid "Symptoms selected"
+msgstr "Calaamadaha la doortay"
+
+#: app/templates/farmer/result.html:278
+msgid "No symptoms were selected."
+msgstr "Calaamado lama dooran."
+
+#: app/templates/farmer/result.html:285
+msgid "Your uploaded photo"
+msgstr "Sawirka aad soo gelisay"
+
+#: app/templates/farmer/result.html:291
+msgid "Uploaded crop documentation"
+msgstr "Sawirka dalagga ee la soo geliyey"
+
+#: app/templates/farmer/result.html:295
+msgid "This photo was uploaded for AI image prediction. See the prediction result above when available."
+msgstr ""
+"Sawirkan waxaa loo soo geliyey saadaasha AI-ga. Eeg natiijada saadaasha ee kore marka ay diyaar "
+"noqoto."
+
+#: app/templates/farmer/result.html:306
+msgid "Start another diagnosis"
+msgstr "Bilow cilad-baaris kale"
+
+#: app/templates/farmer/result.html:310
+msgid "View diagnosis history"
+msgstr "Eeg taariikhda cilad-baarista"
+
+msgid "Symptoms selected."
+msgstr "Calaamadaha la doortay."
+
+msgid "All crops"
+msgstr "Dhammaan dalagyada"
+
+msgid "All outcomes"
+msgstr "Dhammaan natiijooyinka"
+
+msgid "All statuses"
+msgstr "Dhammaan xaaladaha"
+
+msgid "Rows"
+msgstr "Safafka"
+
+msgid "Rows per page"
+msgstr "Safafka bog kasta"
+
+msgid "Filter by"
+msgstr "Ku kala shaandhee"
+
+msgid "Previous"
+msgstr "kuwii hore"
+
+msgid "Next"
+msgstr "kuwa xiga"
+
+msgid "Showing __START__–__END__ of __TOTAL__ records"
+msgstr "Waxaa la muujinayaa diiwaannada __START__–__END__ ee __TOTAL__"
+
+msgid "0 matching records"
+msgstr "0 diiwaan oo iswaafaqay"
+
+msgid "No records match your search. Try another term or clear a filter."
+msgstr "Wax diiwaan ah lama helin. Isku day eray kale ama nadiifi shaandhada."
+
+#, python-format
+msgid "Showing %(start)s–%(end)s of %(total)s records"
+msgstr "Waxaa la muujinayaa diiwaannada %(start)s–%(end)s ee %(total)s"
+
+#~ msgid "Gray or tan leaf lesions"
+#~ msgstr "Nabarro caleen ah oo cawl ama bunni khafiif ah"
+
+#~ msgid "Leaf spots or lesions become pale tan or gray as they develop."
+#~ msgstr ""
+#~ "Dhibcaha ama nabarrada caleenta ayaa marka ay sii"
+#~ " samaysmaan isu beddela bunni khafiif ah ama "
+#~ "cawl."
+
+#~ msgid "Leaves are curled or distorted"
+#~ msgstr "Caleemuhu way duuduubmaan ama qaabkoodu wuu qalloocmaa"
+
+#~ msgid "New or affected leaves appear rolled, curled, or otherwise distorted."
+#~ msgstr ""
+#~ "Caleemaha cusub ama kuwa uu cudurku saameeyey waxay"
+#~ " u muuqdaan kuwo duuban ama qaabkoodu isbeddelay."
+
+#~ msgid "Lesions first appear on lower leaves"
+#~ msgstr "Nabarradu marka hore waxay ka soo baxaan caleemaha hoose"
+
+#~ msgid "The earliest visible leaf damage is concentrated on older, lower leaves."
+#~ msgstr "Dhaawaca ugu horreeya ee muuqda wuxuu ku badan yahay caleemaha duqoobay ee hoose."
+
+#~ msgid "Long, cigar-shaped leaf lesions"
+#~ msgstr "Nabarro dhaadheer oo sigaarka u eg oo caleenta ku yaal"
+
+#~ msgid "Elongated gray-green or tan lesions extending along the maize leaf."
+#~ msgstr "Nabarro dhaadheer oo cagaar-cawl ama bunni khafiif ah leh, kuna fidsan caleenta galleyda."
+
+#~ msgid "Older pustules turn dark or black"
+#~ msgstr "Finanka duugga ah waxay isu beddelaan madow"
+
+#~ msgid "Mature rust pustules darken as the spores age."
+#~ msgstr "Finanka miridhku way madoobaadaan marka kudka fangasku sii duqoobaan."
+
+#~ msgid "Pale yellow streaks run along leaf veins"
+#~ msgstr "Xariijimo huruud khafiif ah ayaa raaca xididdada caleenta"
+
+#~ msgid "Multiple narrow yellow or whitish streaks extend lengthwise along the leaf."
+#~ msgstr "Dhowr xariijimood oo dhuuban oo huruud ama caddaan ah ayaa dherer ahaan u fidsama caleenta."
+
+#~ msgid "Plants are smaller or stunted"
+#~ msgstr "Geeduhu way gaagaabaan ama koritaankoodu wuu gaabiyaa"
+
+#~ msgid "Plants show reduced height or growth compared with nearby healthy plants."
+#~ msgstr "Geeduhu waxay yeeshaan dherer ama koritaan ka yar kan geedaha caafimaadka qaba ee u dhow."
+
+#~ msgid "Raised brick-red leaf pustules"
+#~ msgstr "Finan casaan leben u eg oo ka soo koray caleenta"
+
+#~ msgid "Small powdery red-brown pustules break through the leaf surface."
+#~ msgstr "Finan yaryar oo budo leh, casaan-bunni ah ayaa ka soo dillaaca oogada caleenta."
+
+#~ msgid "Rectangular lesions bounded by leaf veins"
+#~ msgstr "Nabarro leydi ah oo ay xaddidaan xididdada caleenta"
+
+#~ msgid "Long, narrow lesions with relatively straight sides that stop at leaf veins."
+#~ msgstr "Nabarro dhaadheer oo dhuuban, dhinacyadooduna toosan yihiin, kuna joogsada xididdada caleenta."
+
+#~ msgid "Yellow flecks near leaf pustules"
+#~ msgstr "Dhibco huruud ah oo u dhow finanka caleenta"
+
+#~ msgid "Small chlorotic flecks appear before or around rust pustules."
+#~ msgstr "Dhibco yaryar oo huruud ah ayaa ka soo muuqda ka hor ama hareeraha finanka miridhka."
+
+#~ msgid "Dark spots start on lower leaves"
+#~ msgstr "Dhibco madow ayaa ka bilaabma caleemaha hoose"
+
+#~ msgid "Small brown to black spots are first noticeable on older, lower tomato leaves."
+#~ msgstr ""
+#~ "Dhibco yaryar oo bunni ilaa madow ah ayaa "
+#~ "marka hore ka muuqda caleemaha hoose ee yaanyada "
+#~ "ee duqoobay."
+
+#~ msgid "Firm brown lesions on fruit"
+#~ msgstr "Nabarro bunni ah oo adag oo ka samaysma miraha"
+
+#~ msgid "Fruit develops firm, brown or leathery lesions that may enlarge."
+#~ msgstr "Miruhu waxay yeeshaan nabarro adag oo bunni ah ama maqaar u eg, kuwaas oo sii weynaan kara."
+
+#~ msgid "Flowers drop before fruit set"
+#~ msgstr "Ubaxyadu way daataan ka hor samaysanka miraha"
+
+#~ msgid "Flowers fall before fruit forms, reducing the number of fruits."
+#~ msgstr "Ubaxyadu way daataan ka hor inta aysan miruhu samaysmin, taas oo yaraysa tirada miraha."
+
+#~ msgid "Irregular water-soaked leaf lesions"
+#~ msgstr "Nabarro aan sinnayn oo biyo qooyeen u eg oo caleenta ka muuqda"
+
+#~ msgid "Irregular dark or water-soaked lesions appear on tomato leaves, often on newer growth."
+#~ msgstr ""
+#~ "Nabarro madow ama biyo qooyeen u eg oo aan "
+#~ "sinnayn ayaa ka soo baxa caleemaha yaanyada, badanaa"
+#~ " qaybaha cusub."
+
+#~ msgid "Leaves yellow around spots"
+#~ msgstr "Caleemuhu waxay huruud ka noqdaan hareeraha dhibcaha"
+
+#~ msgid "Yellowing develops around leaf lesions or spreads across affected lower leaves."
+#~ msgstr ""
+#~ "Huruud ayaa ka samaysanta hareeraha nabarrada caleenta "
+#~ "ama ku faafta caleemaha hoose ee ay dhibaatadu "
+#~ "saamaysay."
+
+#~ msgid "Older leaves yellow uniformly"
+#~ msgstr "Caleemaha duqoobay si isku mid ah ayay u huruudaan"
+
+#~ msgid "Older leaves show general yellowing without the distinctive signs listed for a disease rule."
+#~ msgstr ""
+#~ "Caleemaha duqoobay guud ahaan way huruudaan, iyada "
+#~ "oo aan la arkin calaamadaha gaarka ah ee "
+#~ "xeerka cudurka lagu taxay."
+
+#~ msgid "Plants are stunted or bushy"
+#~ msgstr "Geeduhu way gaagaabaan ama si cufan ayay u baxaan"
+
+#~ msgid "Shortened growth produces a compact or bushy appearance."
+#~ msgstr "Koritaanka gaaban wuxuu geedka ka dhigaa mid yar oo cufan ama laamo badan leh."
+
+#~ msgid "Plants wilt suddenly"
+#~ msgstr "Geeduhu si kedis ah ayay u engegaan"
+
+#~ msgid "Whole plants wilt rapidly, sometimes during the heat of the day."
+#~ msgstr "Geedka oo dhan si dhakhso ah ayuu u engegaa, mararka qaarkood xilliga kulaylka maalintii."
+
+#~ msgid "Spots have concentric rings"
+#~ msgstr "Dhibcuhu waxay leeyihiin goobo isku dhex yaal"
+
+#~ msgid "Dark leaf spots show visible target-like or concentric rings."
+#~ msgstr "Dhibcaha madow ee caleenta waxay muujiyaan goobo isku dhex yaal oo bartilmaameed u eg."
+
+#~ msgid "Stem vascular tissue is brown"
+#~ msgstr "Nudaha gudbiya biyaha ee jirriddu waa bunni"
+
+#~ msgid "The inner water-conducting tissue of a cut lower stem appears brown or discolored."
+#~ msgstr ""
+#~ "Nudaha gudaha ee biyaha gudbiya ee jirrid hoose "
+#~ "oo la jaray waxay u muuqdaan bunni ama "
+#~ "midabkoodu wuu isbeddelay."
+
+#~ msgid "White growth appears under leaves"
+#~ msgstr "Koritaan cad ayaa ka muuqda caleemaha hoostooda"
+
+#~ msgid "White cottony growth may appear on the underside of leaves in humid conditions."
+#~ msgstr ""
+#~ "Dahaadh cad oo suuf u eg ayaa ka soo "
+#~ "bixi kara dhinaca hoose ee caleemaha marka huurku"
+#~ " badan yahay."
+
+#~ msgid "Wilted leaves initially remain green"
+#~ msgstr "Caleemaha engegay marka hore weli cagaar ayay ahaanayaan"
+
+#~ msgid "Leaves and stems wilt while foliage initially shows little or no yellowing."
+#~ msgstr ""
+#~ "Caleemaha iyo jirriddu way engegaan, halka caleemuhu "
+#~ "marka hore muujiyaan huruud yar ama aanay muujin."
+
+#~ msgid "Young leaves curl upward"
+#~ msgstr "Caleemaha yaryar kor ayay u duuduubmaan"
+
+#~ msgid "New leaves curl upward or appear crumpled or distorted."
+#~ msgstr "Caleemaha cusub kor ayay u duuduubmaan ama way laalaabmaan, qaabkooduna wuu qalloocmaa."
+
+#~ msgid "Young leaves turn yellow"
+#~ msgstr "Caleemaha yaryar waxay isu beddelaan huruud"
+
+#~ msgid "New leaves show yellowing, often between veins or along leaf margins."
+#~ msgstr "Caleemaha cusub waxay yeeshaan huruud, badanaa inta u dhexaysa xididdada ama geesaha caleenta."
+
+#~ msgid "Selected: %(filename)s. Uploaded with your assessment."
+#~ msgstr ""
+
+msgid "Edit crop"
+msgstr "Wax ka beddel dalagga"
+
+#, python-format
+msgid "Edit %(name)s"
+msgstr "Wax ka beddel %(name)s"
+
+msgid "Slug"
+msgstr "Magaca URL-ka (slug)"
+
+msgid "Name"
+msgstr "Magaca"
+
+msgid "Description"
+msgstr "Sharaxaad"
+
+msgid "Existing SVG logo filename"
+msgstr "Magaca faylka astaanta SVG ee jira"
+
+msgid "Status"
+msgstr "Xaaladda"
+
+msgid "Save changes"
+msgstr "Kaydi isbeddellada"
+
+msgid "Crop management"
+msgstr "Maamulka dalagyada"
+
+msgid "A crop in use by diseases or diagnosis history cannot be deleted; deactivate it to preserve records."
+msgstr "Dalag ay adeegsanayaan cudurro ama taariikhda baaritaannada lama tirtiri karo; hakii si diiwaannadu u sii jiraan."
+
+msgid "Logo file"
+msgstr "Faylka astaanta"
+
+msgid "Edit"
+msgstr "Wax ka beddel"
+
+msgid "Delete this crop?"
+msgstr "Ma tirtiraysaa dalaggan?"
+
+msgid "This action cannot be undone. Records that are in use stay protected."
+msgstr "Ficilkan dib looma soo celin karo. Diiwaannada la isticmaalayo way sii badqabaan."
+
+msgid "No crops found."
+msgstr "Dalagyo lama helin."
+
+msgid "Add a crop"
+msgstr "Ku dar dalag"
+
+msgid "Choose a logo already present in the crop logo folder."
+msgstr "Dooro astaan horeba ugu jirta galka astaamaha dalagyada."
+
+msgid "Add crop"
+msgstr "Ku dar dalag"
+
+msgid "Admin overview"
+msgstr "Guudmarka maamulka"
+
+msgid "System overview"
+msgstr "Guudmarka nidaamka"
+
+msgid "Manage the knowledge base and review crop assessments."
+msgstr "Maamul kaydka aqoonta oo dib u eeg qiimaynta dalagyada."
+
+msgid "Registered farmers"
+msgstr "Beeralayda diiwaangashan"
+
+msgid "Active diseases"
+msgstr "Cudurrada shaqaynaya"
+
+msgid "Active rules"
+msgstr "Xeerarka shaqaynaya"
+
+msgid "Maize, tomato, and crop details"
+msgstr "Galleyda, yaanyada iyo faahfaahinta dalagyada"
+
+msgid "Descriptions and associated signs"
+msgstr "Sharaxaadaha iyo calaamadaha la xiriira"
+
+msgid "Farmer-facing observations"
+msgstr "Waxyaabaha ay beeralaydu arki karo"
+
+msgid "IF-THEN rules"
+msgstr "Xeerarka HADDII-MARKAAS (IF-THEN)"
+
+msgid "Conditions and thresholds"
+msgstr "Shuruudaha iyo heerarka ugu yar"
+
+msgid "Treatment and prevention guidance"
+msgstr "Hagidda daaweynta iyo ka hortagga"
+
+msgid "Record management"
+msgstr "Maamulka diiwaannada"
+
+msgid "Diagnosis records"
+msgstr "Diiwaannada baaritaanka"
+
+msgid "System reports"
+msgstr "Warbixinnada nidaamka"
+
+msgid "Use reviewed sources when updating care guidance."
+msgstr "Isticmaal ilo la hubiyey marka aad cusboonaysiinayso hagidda daryeelka."
+
+msgid "Farmer records"
+msgstr "Diiwaannada beeralayda"
+
+msgid "Showing the latest 200 records. Uploaded images remain private and are available only to the record owner and administrators."
+msgstr "Waxaa muuqda 200-kii diiwaan ee ugu dambeeyey. Sawirrada la soo geliyey waa sir, waxaana arki kara oo keliya milkiilaha diiwaanka iyo maamulayaasha."
+
+msgid "Top candidate"
+msgstr "Cudurka ugu dhow"
+
+msgid "Image"
+msgstr "Sawirka"
+
+msgid "Deleted account"
+msgstr "Akoon la tirtiray"
+
+msgid "View image"
+msgstr "Eeg sawirka"
+
+msgid "Details"
+msgstr "Faahfaahin"
+
+msgid "No diagnosis records yet."
+msgstr "Weli ma jiraan diiwaanno baaritaan."
+
+#, python-format
+msgid "Diagnosis #%(id)s"
+msgstr "Baaritaanka #%(id)s"
+
+#, python-format
+msgid "Diagnosis record #%(id)s"
+msgstr "Diiwaanka baaritaanka #%(id)s"
+
+msgid "Selected symptoms"
+msgstr "Calaamadaha la doortay"
+
+msgid "No symptoms selected."
+msgstr "Calaamado lama dooran."
+
+msgid "Matching disease candidates"
+msgstr "Cudurrada suurtagalka ah ee u dhigma"
+
+#, python-format
+msgid "%(score)s%% weighted rule match (%(level)s evidence)"
+msgstr "%(score)s%% u dhigma xeerka miisaaman (caddayn %(level)s)"
+
+msgid "No disease rule matched."
+msgstr "Ma jiro xeer cudur oo u dhigmay."
+
+msgid "Uploaded crop image"
+msgstr "Sawirka dalagga ee la soo geliyey"
+
+msgid "Farmer's uploaded crop documentation"
+msgstr "Sawirka dalagga ee ay beeralaydu soo gelisay"
+
+msgid "No image was uploaded for this diagnosis."
+msgstr "Baaritaankan sawir looma soo gelin."
+
+msgid "Back to diagnosis records"
+msgstr "Ku noqo diiwaannada baaritaanka"
+
+msgid "Edit disease"
+msgstr "Wax ka beddel cudurka"
+
+msgid "Add disease"
+msgstr "Ku dar cudur"
+
+msgid "Disease name"
+msgstr "Magaca cudurka"
+
+msgid "Scientific name"
+msgstr "Magaca cilmiga ah"
+
+msgid "Cause and spread"
+msgstr "Sababta iyo faafidda"
+
+msgid "Associated symptoms"
+msgstr "Calaamadaha la xiriira"
+
+msgid "Choose symptoms for the selected crop. Mark the most distinctive signs as key."
+msgstr "U dooro calaamadaha dalagga aad dooratay. Calaamadaha ugu gaarsan u calaamadee kuwo muhiim ah."
+
+msgid "Key sign"
+msgstr "Calaamad muhiim ah"
+
+msgid "No active symptoms for this crop."
+msgstr "Dalaggan ma laha calaamado shaqaynaya."
+
+msgid "Save disease"
+msgstr "Kaydi cudurka"
+
+msgid "Disease management"
+msgstr "Maamulka cudurrada"
+
+msgid "Manage descriptions, causes, and associated disease symptoms."
+msgstr "Maamul sharaxaadaha, sababaha iyo calaamadaha la xiriira cudurrada."
+
+msgid "Disease"
+msgstr "Cudurka"
+
+msgid "Delete this disease?"
+msgstr "Ma tirtiraysaa cudurkan?"
+
+msgid "No diseases found."
+msgstr "Cudurro lama helin."
+
+msgid "Usage and diagnosis summary"
+msgstr "Soo koobidda isticmaalka iyo baaritaannada"
+
+msgid "Current records, grouped by crop, outcome, and candidate disease."
+msgstr "Diiwaannada hadda jira, oo loo kala saaray dalag, natiijo iyo cudur suurtagal ah."
+
+msgid "Active farmers"
+msgstr "Beeralayda shaqaynaysa"
+
+msgid "With photos"
+msgstr "Kuwa sawirrada leh"
+
+msgid "Diagnoses by crop"
+msgstr "Baaritaannada dalag kasta"
+
+msgid "No data"
+msgstr "Xog ma jirto"
+
+#, python-format
+msgid "%(count)s total diagnosis records"
+msgstr "Wadarta diiwaannada baaritaanka: %(count)s"
+
+msgid "Outcomes"
+msgstr "Natiijooyinka"
+
+msgid "Records"
+msgstr "Diiwaannada"
+
+msgid "No assessments yet."
+msgstr "Weli qiimayn ma jirto."
+
+msgid "Candidate disease mentions"
+msgstr "Inta jeer ee la xusay cudurrada suurtagalka ah"
+
+msgid "A diagnosis with multiple candidates counts once for each candidate listed."
+msgstr "Baaritaan leh dhowr cudur oo suurtagal ah waxaa hal mar loo tiriyaa cudur kasta oo ku qoran."
+
+msgid "Search crop or disease"
+msgstr "Raadi dalag ama cudur"
+
+msgid "Edit rule"
+msgstr "Wax ka beddel xeerka"
+
+msgid "Create rule"
+msgstr "Samee xeer"
+
+msgid "Inference knowledge base"
+msgstr "Kaydka aqoonta go'aan-qaadashada"
+
+msgid "Edit IF-THEN rule"
+msgstr "Wax ka beddel xeerka HADDII-MARKAAS (IF-THEN)"
+
+msgid "Create IF-THEN rule"
+msgstr "Samee xeer HADDII-MARKAAS (IF-THEN)"
+
+msgid "Choose a disease"
+msgstr "Dooro cudur"
+
+msgid "Rule code"
+msgstr "Koodhka xeerka"
+
+msgid "Rule name"
+msgstr "Magaca xeerka"
+
+msgid "Explain the IF-THEN rule"
+msgstr "Sharax xeerka HADDII-MARKAAS (IF-THEN)"
+
+msgid "Minimum matched symptoms"
+msgstr "Tirada ugu yar ee calaamadaha u dhigma"
+
+msgid "Minimum weighted score"
+msgstr "Dhibcaha miisaaman ee ugu yar"
+
+msgid "Priority (lower first)"
+msgstr "Mudnaanta (tirada yar ayaa hor marta)"
+
+msgid "Required symptoms (all must be selected)"
+msgstr "Calaamadaha khasabka ah (dhammaan waa in la doortaa)"
+
+msgid "Supporting symptoms (add evidence)"
+msgstr "Calaamadaha taageeraya (waxay kordhiyaan caddaynta)"
+
+msgid "Save rule"
+msgstr "Kaydi xeerka"
+
+msgid "Rule management"
+msgstr "Maamulka xeerarka"
+
+msgid "Each rule requires all marked required symptoms plus its minimum match threshold."
+msgstr "Xeer kasta wuxuu u baahan yahay dhammaan calaamadaha khasabka ah iyo tirada ugu yar ee u dhigma."
+
+msgid "Rule"
+msgstr "Xeerka"
+
+msgid "Threshold"
+msgstr "Heerka ugu yar"
+
+#, python-format
+msgid "%(count)s symptoms"
+msgstr "%(count)s calaamadood"
+
+msgid "Delete this rule?"
+msgstr "Ma tirtiraysaa xeerkan?"
+
+msgid "Rules linked to diagnosis history are deactivated to preserve existing records."
+msgstr "Xeerarka ku xiran taariikhda baaritaannada waa la hakiyaa si diiwaannada jira loo ilaaliyo."
+
+msgid "No rules found."
+msgstr "Xeerar lama helin."
+
+msgid "Edit symptom"
+msgstr "Wax ka beddel calaamadda"
+
+msgid "Add symptom"
+msgstr "Ku dar calaamad"
+
+msgid "Farmer-facing label"
+msgstr "Magaca ay beeralaydu arkayso"
+
+msgid "Save symptom"
+msgstr "Kaydi calaamadda"
+
+msgid "Symptom management"
+msgstr "Maamulka calaamadaha"
+
+msgid "Inactive symptoms stay in historical diagnoses but are not offered to farmers."
+msgstr "Calaamadaha aan shaqaynayn waxay ku sii jiraan baaritaannadii hore, laakiin beeralayda looma soo bandhigo."
+
+msgid "Symptom"
+msgstr "Calaamadda"
+
+msgid "Delete this symptom?"
+msgstr "Ma tirtiraysaa calaamaddan?"
+
+msgid "No symptoms found."
+msgstr "Calaamado lama helin."
+
+msgid "Edit recommendation"
+msgstr "Wax ka beddel talada"
+
+msgid "Add recommendation"
+msgstr "Ku dar talo"
+
+msgid "Category"
+msgstr "Qaybta"
+
+msgid "Treatment"
+msgstr "Daaweyn"
+
+msgid "Recommendation"
+msgstr "Talada"
+
+msgid "Display order"
+msgstr "Kala horreynta muuqaalka"
+
+msgid "Save recommendation"
+msgstr "Kaydi talada"
+
+msgid "Treatment management"
+msgstr "Maamulka daaweynta"
+
+msgid "Care recommendations"
+msgstr "Talooyinka daryeelka"
+
+msgid "Crop and disease"
+msgstr "Dalagga iyo cudurka"
+
+msgid "Order"
+msgstr "Kala horreynta"
+
+msgid "Delete this recommendation?"
+msgstr "Ma tirtiraysaa taladan?"
+
+msgid "No recommendations found."
+msgstr "Talooyin lama helin."
+
+msgid "Farmer accounts"
+msgstr "Akoonnada beeralayda"
+
+msgid "Administration"
+msgstr "Maamulka"
+
+msgid "Administrators are provisioned through the secure command line and are not changed here."
+msgstr "Maamulayaasha waxaa lagu sameeyaa khadka amarrada ee ammaanka ah, halkanna lagama beddelo."
+
+msgid "Email"
+msgstr "Iimayl"
+
+msgid "Deactivate"
+msgstr "Hakii"
+
+msgid "Reactivate"
+msgstr "Dib u shaqaysii"
+
+msgid "Delete this farmer account?"
+msgstr "Ma tirtiraysaa akoonkan beeralayda?"
+
+msgid "The farmer account will be removed. Its diagnosis history will be anonymised."
+msgstr "Akoonka beeralayda waa la tirtiri doonaa. Taariikhda baaritaannadiisa waxaa laga saari doonaa magaca iyo aqoonsiga."
+
+msgid "No farmer accounts yet."
+msgstr "Weli ma jiraan akoonno beeralay."
+
+msgid "high"
+msgstr "sare"
+
+msgid "medium"
+msgstr "dhexdhexaad ah"
+
+msgid "low"
+msgstr "hoose"
+
+msgid "strong"
+msgstr "xooggan"
+
+msgid "moderate"
+msgstr "dhexdhexaad ah"
+
+msgid "limited"
+msgstr "kooban"
+
+msgid "weak"
+msgstr "daciif ah"
+
+# ==========================================
+# EXPERT REVIEWS, DECISION RESULTS AND MESSAGES (2026-12-28)
+# ==========================================
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "The photo and your symptoms point to the same disease. This is still a possibility, not a confirmed diagnosis."
+msgstr ""
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "The photo and your symptoms point to different answers. Do not start a treatment from this result alone. Show the plant to a local agricultural adviser."
+msgstr ""
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "The photo model called the plant healthy, but you reported symptoms. A healthy photo result never cancels symptoms."
+msgstr ""
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "The photo model called the plant healthy. This does not prove that the plant is healthy."
+msgstr ""
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "Preliminary. The photo model and the symptom rules have not been validated on local farms."
+msgstr ""
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "Treatment advice for this possibility. Speak to an adviser first."
+msgstr ""
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "Your permission was withdrawn for this diagnosis."
+msgstr ""
+
+msgid "Photo and symptoms agree"
+msgstr "Sawirka iyo calaamadaha way isku raacsan yihiin"
+
+msgid "Photo with some symptom support"
+msgstr "Sawir ay calaamaduhu qayb ahaan taageerayaan"
+
+msgid "Based on symptoms only"
+msgstr "Waxay ku salaysan tahay calaamadaha oo keliya"
+
+msgid "Photo and symptoms disagree"
+msgstr "Sawirka iyo calaamadaha isma waafaqsana"
+
+msgid "Not enough evidence yet"
+msgstr "Weli caddeyn ku filan ma jirto"
+
+msgid "Not covered yet"
+msgstr "Weli CropGuard ma taageero"
+
+msgid "Photo not usable"
+msgstr "Sawirka lama isticmaali karo"
+
+msgid "The photo suggests a disease that your symptoms only partly support. Check the signs below to be more certain."
+msgstr "Sawirku wuxuu tilmaamayaa cudur ay calaamadaha aad dooratay qayb ahaan oo keliya taageerayaan. Hubi calaamadaha hoose si aad u sii hubsato."
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "This result comes from your symptoms. The photo was not used."
+msgstr ""
+
+msgid "There is not enough evidence to name one disease. Check the plant again and add what you can clearly see."
+msgstr "Ma jirto caddeyn ku filan oo lagu magacaabo hal cudur. Mar kale hubi geedka, kuna dar waxa aad si cad u aragto."
+
+msgid "CropGuard does not cover what the photo appears to show, and the symptoms do not point clearly to one disease."
+msgstr "CropGuard ma taageero waxa sawirku u muuqdo inuu muujinayo, calaamaduhuna si cad uma tilmaamayaan hal cudur."
+
+msgid "The photo could not be used, and the symptoms do not point clearly to one disease."
+msgstr "Sawirka lama isticmaali karin, calaamaduhuna si cad uma tilmaamayaan hal cudur."
+
+msgid "The photo model named a different disease."
+msgstr "Moodeelka sawirku wuxuu magacaabay cudur kale."
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "The photo model has not learned this disease, so it cannot support or contradict it."
+msgstr ""
+
+msgid "Your symptoms match more than one disease about equally well."
+msgstr "Calaamadaha aad dooratay waxay ku dhowaad si isku mid ah ula jaanqaadayaan in ka badan hal cudur."
+
+msgid "Your symptoms match this disease only in part."
+msgstr "Calaamadaha aad dooratay qayb ahaan oo keliya ayay cudurkan ula jaanqaadayaan."
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "Only the photo points to a disease. A photo alone is not enough evidence."
+msgstr ""
+
+msgid "Your symptoms do not support what the photo model named."
+msgstr "Calaamadaha aad dooratay ma taageerayaan waxa moodeelka sawirku magacaabay."
+
+msgid "No photo was added."
+msgstr "Sawir laguma darin."
+
+msgid "The photo was saved, but it could not be analyzed."
+msgstr "Sawirka waa la kaydiyey, laakiin lama falanqayn karin."
+
+msgid "The photo model was not certain enough."
+msgstr "Moodeelka sawirku si ku filan uma hubin jawaabta."
+
+msgid "The photo model changed its answer when the same photo was turned."
+msgstr "Moodeelka sawirku wuu beddelay jawaabtiisa markii isla sawirka la wareejiyey."
+
+msgid "The photo looks like a different crop from the one you chose."
+msgstr "Sawirku wuxuu u eg yahay dalag ka duwan kan aad dooratay."
+
+msgid "The photo looks like a crop that CropGuard does not cover."
+msgstr "Sawirku wuxuu u eg yahay dalag aan CropGuard taageerin."
+
+msgid "The photo model named a condition that CropGuard has no guide for."
+msgstr "Moodeelka sawirku wuxuu magacaabay xaalad aan CropGuard hage u hayn."
+
+msgid "The photo is too small."
+msgstr "Sawirku aad buu u yar yahay."
+
+msgid "The photo shows almost no detail."
+msgstr "Sawirku faahfaahin ma muujinayo."
+
+msgid "The photo does not appear to show a plant."
+msgstr "Sawirku uma muuqdo inuu geed muujinayo."
+
+msgid "The photo looks blurred."
+msgstr "Sawirku ma cadda."
+
+msgid "The photo is dark."
+msgstr "Sawirku waa mugdi."
+
+msgid "The photo is very bright."
+msgstr "Sawirku aad buu u iftiin badan yahay."
+
+msgid "The photo has a low resolution."
+msgstr "Tayada sawirku way hoosaysaa."
+
+#, python-format
+msgid "Possible: %(disease)s"
+msgstr "Suuragal: %(disease)s"
+
+msgid "No single disease can be named"
+msgstr "Hal cudur lama magacaabi karo"
+
+msgid "Not explained by the leading disease:"
+msgstr "Calaamado uusan sharxayn cudurka ugu horreeya:"
+
+msgid "Look for these signs"
+msgstr "Raadi calaamadahan"
+
+msgid "For a better photo"
+msgstr "Si aad u hesho sawir ka fiican"
+
+msgid "Photograph one affected leaf, close up, in daylight, and hold the phone still."
+msgstr "Ka sawir hal caleen oo ay dhibaatadu ka muuqato meel dhow, iftiinka maalinta, taleefankana si deggan u hay."
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "You allowed this photo and your symptom answers to be used, without your name, to test CropGuard."
+msgstr ""
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "Withdraw permission"
+msgstr ""
+
+msgid "No matching disease explains at least half of the selected symptoms. Keep only the symptoms you can clearly see on this plant, then try again."
+msgstr "Ma jiro cudur iswaafaqay oo sharxaya ugu yaraan kala bar calaamadaha la doortay. Dooro oo keliya calaamadaha aad si cad ugu aragto geedkan, kadibna mar kale isku day."
+
+#, python-format
+msgid "Matched symptoms: %(labels)s. This disease explains %(explained)s of %(selected)s selected symptoms. Weighted rule match: %(score)s%%."
+msgstr "Calaamadaha iswaafaqay: %(labels)s. Cudurkani wuxuu sharxayaa %(explained)s ka mid ah %(selected)s calaamadood oo la doortay. Isku-aadka xeerarka miisaaman: %(score)s%%."
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "A photo is stored with this record and analyzed by an AI image model. The AI result is shown separately and does not change the symptom-based result."
+msgstr ""
+
+msgid "Add a photo if you have one, then get your results."
+msgstr "Ku dar sawir haddii aad hayso, kadibna hel natiijooyinkaaga."
+
+msgid "How photos are used"
+msgstr "Sida sawirrada loo isticmaalo"
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "Uploaded photographs and camera pictures are analyzed by an AI image model inside CropGuard. They are not sent to an outside service. The result is preliminary, and the photo stays with the private diagnosis record."
+msgstr ""
+
+#, python-format
+msgid "%(crop)s disease information"
+msgstr "Macluumaadka cudurka: %(crop)s"
+
+msgid "No symptoms are currently associated with this disease."
+msgstr "Hadda ma jiraan calaamado la xiriira cudurkan."
+
+#. HELD FOR OWNER APPROVAL: see translations/somali-owner-approval.csv
+msgid "Use only locally registered crop-protection products and follow their labels. Seek local agricultural advice for severe or uncertain cases."
+msgstr ""
+
+msgid "Access denied | CropGuard"
+msgstr "Gelitaanka waa la diiday | CropGuard"
+
+msgid "403 / Access restricted"
+msgstr "403 / Gelitaanku waa xaddidan yahay"
+
+msgid "You cannot open this page."
+msgstr "Boggan ma furi kartid."
+
+msgid "You do not have access to this page. Sign in with an account that has the required role. Private crop records are available to their owner and authorised administrators."
+msgstr "Ma lihid oggolaansho aad ku furto boggan. Ku soo gal akoon leh doorka loo baahan yahay. Diiwaannada gaarka ah ee dalagyada waxaa arki kara milkiilahooda iyo maamulayaasha loo oggolaaday."
+
+msgid "Back to dashboard"
+msgstr "Ku noqo guudmarka"
+
+msgid "Image too large | CropGuard"
+msgstr "Sawirku aad buu u weyn yahay | CropGuard"
+
+msgid "Upload limit"
+msgstr "Xadka soo gelinta"
+
+msgid "That image is too large."
+msgstr "Sawirkaasi aad buu u weyn yahay."
+
+msgid "Choose a JPG, JPEG, PNG, or WEBP image no larger than 5 MB, then try again. You can also take a new camera picture."
+msgstr "Dooro sawir JPG, JPEG, PNG ama WEBP ah oo aan ka weynayn 5 MB, kadibna mar kale isku day. Waxaad sidoo kale kamaradda ku qaadi kartaa sawir cusub."
+
+msgid "Try again"
+msgstr "Mar kale isku day"
+
+msgid "Expert reviews"
+msgstr "Dib-u-eegista khubarada"
+
+msgid "Healthy plant"
+msgstr "Geed caafimaad qaba"
+
+msgid "Another disease or problem"
+msgstr "Cudur ama dhibaato kale"
+
+msgid "Another crop"
+msgstr "Dalag kale"
+
+msgid "Not a plant"
+msgstr "Geed maaha"
+
+msgid "Cannot be decided"
+msgstr "Lama go'aamin karo"
+
+msgid "Photo only"
+msgstr "Sawirka oo keliya"
+
+msgid "Field visit"
+msgstr "Booqasho beereed"
+
+msgid "Laboratory test"
+msgstr "Baaritaan shaybaar"
+
+msgid "Check the review. One of the values is not allowed."
+msgstr "Hubi dib-u-eegista. Mid ka mid ah xogta la geliyey lama oggola."
+
+msgid "Review saved."
+msgstr "Dib-u-eegista waa la kaydiyey."
+
+#, python-format
+msgid "Review case CG-%(id)s"
+msgstr "Dib u eeg kiiska CG-%(id)s"
+
+msgid "Label what you can support with evidence. The CropGuard result and other reviews are hidden on purpose."
+msgstr "Dooro oo keliya waxa aad caddeyn u hayso. Natiijada CropGuard iyo dib-u-eegisyada kale si ula kac ah ayaa loo qariyey."
+
+msgid "Crop photo to review"
+msgstr "Sawirka dalagga ee dib loo eegayo"
+
+msgid "What does the photo or plant show?"
+msgstr "Maxuu sawirka ama geedku muujinayaa?"
+
+msgid "Choose a label"
+msgstr "Dooro jawaab"
+
+msgid "How was this decided?"
+msgstr "Sidee baa tan lagu go'aamiyey?"
+
+msgid "Viruses and bacterial wilt often need a field visit or a laboratory test."
+msgstr "Fayrasyada iyo engegga bakteeriyada badanaa waxay u baahan yihiin booqasho beereed ama baaritaan shaybaar."
+
+msgid "Farm code (optional)"
+msgstr "Koodka beerta (ikhtiyaari)"
+
+msgid "Use a code such as FARM-07, never a name or phone number. Photos from one farm must share one code."
+msgstr "Isticmaal kood sida FARM-07, marnaba ha gelin magac ama lambar taleefan. Sawirrada hal beer waa inay wadaagaan hal kood."
+
+msgid "Phone model (optional)"
+msgstr "Nooca taleefanka (ikhtiyaari)"
+
+msgid "Notes (optional)"
+msgstr "Qoraallo dheeraad ah (ikhtiyaari)"
+
+msgid "Save review"
+msgstr "Kaydi dib-u-eegista"
+
+msgid "Cases that farmers allowed for testing. Two reviewers label each photo independently, without seeing the CropGuard result."
+msgstr "Kiisaska ay beeraleydu u oggolaadeen tijaabada. Laba khabiir ayaa sawir kasta si madax bannaan u qiimeeya, iyaga oo aan arkin natiijada CropGuard."
+
+msgid "Allowed cases with a photo"
+msgstr "Kiisaska la oggolaaday ee sawirka leh"
+
+msgid "Settled cases"
+msgstr "Kiisaska la go'aamiyey"
+
+msgid "Waiting for you"
+msgstr "Adiga ku sugaya"
+
+msgid "Settled cases by label"
+msgstr "Kiisaska la go'aamiyey, jawaab ahaan"
+
+msgid "These counts show how much evidence exists. They are not accuracy figures."
+msgstr "Tiradani waxay muujinaysaa inta caddeyn ah ee jirta. Ma aha tirooyin muujinaya saxnaanta."
+
+msgid "No settled cases yet."
+msgstr "Weli ma jiraan kiisas la go'aamiyey."
+
+msgid "Case"
+msgstr "Kiis"
+
+msgid "Reviews"
+msgstr "Dib-u-eegisyo"
+
+msgid "Settled"
+msgstr "La go'aamiyey"
+
+msgid "Open"
+msgstr "Furan"
+
+msgid "Change my review"
+msgstr "Beddel dib-u-eegistayda"
+
+msgid "No farmer has allowed a case for testing yet."
+msgstr "Weli beeraley ma oggolaan kiis tijaabada loo isticmaalo."
+
+msgid "photo"
+msgstr "sawir"
+
+msgid "field visit"
+msgstr "booqasho beereed"
+
+msgid "lab test"
+msgstr "baaritaan shaybaar"
+
+msgid "healthy"
+msgstr "caafimaad qaba"
+
+msgid "other disease"
+msgstr "cudur kale"
+
+msgid "other crop"
+msgstr "dalag kale"
+
+msgid "not a plant"
+msgstr "geed maaha"
+
+msgid "uncertain"
+msgstr "aan la hubin"
+
+msgid "Search records"
+msgstr "Raadi diiwaannada"
+
+msgid "Combined decision"
+msgstr "Go'aanka la isku daray"
+
+#, python-format
+msgid "Photo: %(photo)s · Symptoms: %(symptoms)s · Policy %(version)s"
+msgstr "Sawirka: %(photo)s · Calaamadaha: %(symptoms)s · Xeerka go'aanka %(version)s"
+
+msgid "Five highest model scores"
+msgstr "Shanta dhibcood ee ugu sarreeya ee moodeelka"
+
+#, python-format
+msgid "Photo %(width)s × %(height)s, brightness %(brightness)s, contrast %(contrast)s, sharpness %(sharpness)s, same answer in %(views)s of 8 views"
+msgstr "Sawirka %(width)s × %(height)s, iftiinka %(brightness)s, kala duwanaanshaha iftiinka %(contrast)s, caddaanta %(sharpness)s, isla jawaabta %(views)s ka mid ah 8 muuqaal"
+
+msgid "none"
+msgstr "ma jiro"
+
+msgid "unsuitable"
+msgstr "aan la isticmaali karin"
+
+msgid "outside scope"
+msgstr "ka baxsan waxa la taageero"
+
+msgid "usable"
+msgstr "la isticmaali karo"
+
+msgid "partial"
+msgstr "qayb ahaan"
+
+msgid "tied"
+msgstr "isku dhow"
+
+msgid "clear"
+msgstr "cad"
+
+msgid "Photo and symptom decisions"
+msgstr "Go'aannada sawirka iyo calaamadaha"
+
+msgid "How often each outcome occurred. This does not show how often it was right."
+msgstr "Inta jeer ee natiijo kasta timid. Tani ma muujinayso inta jeer ee ay sax ahayd."
+
+msgid "Decision"
+msgstr "Go'aan"
+
+msgid "Symptom weights"
+msgstr "Miisaanka calaamadaha"
+
+msgid "A higher weight makes a symptom count more. Leave a box empty to keep the saved weight; a new condition starts at 1. Only selected symptoms are used."
+msgstr "Miisaan sare wuxuu calaamadda ka dhigaa mid saamayn badan. Sanduuqa maran ku daa si loo hayo miisaanka kaydsan; shuruudda cusub waxay ka bilaabataa 1. Calaamadaha la doortay oo keliya ayaa la isticmaalaa."
+
+msgid "High"
+msgstr "sare"
+
+msgid "Moderate"
+msgstr "dhexdhexaad ah"
+
+msgid "Low"
+msgstr "hoose"
+
+msgid "maize"
+msgstr "galley"
+
+msgid "tomato"
+msgstr "yaanyo"
+
+msgid "Apple Scab"
+msgstr "Cudurka qolofta tufaaxa"
+
+msgid "Black Rot"
+msgstr "Qudhunka madow"
+
+msgid "Cedar Apple Rust"
+msgstr "Miridhka tufaaxa"
+
+msgid "Cercospora Leaf Spot (Gray Leaf Spot)"
+msgstr "Cudurka dhibcaha cawl ee caleenta (Cercospora)"
+
+msgid "Esca (Black Measles)"
+msgstr "Cudurka Esca ee canabka"
+
+msgid "Haunglongbing (Citrus Greening)"
+msgstr "Cagaaranka liinta (Huanglongbing)"
+
+msgid "Leaf Blight (Isariopsis Leaf Spot)"
+msgstr "Gubashada caleenta (Isariopsis)"
+
+msgid "Leaf Mold"
+msgstr "Caariyada caleenta"
+
+msgid "Leaf Scorch"
+msgstr "Gubashada cidhifka caleenta"
+
+msgid "Powdery Mildew"
+msgstr "Caariyada budada cad"
+
+msgid "Septoria Leaf Spot"
+msgstr "Dhibcaha caleenta ee Septoria"
+
+msgid "Spider Mites (Two-Spotted Spider Mite)"
+msgstr "Injirta caarada (Two-spotted spider mite)"
+
+msgid "Target Spot"
+msgstr "Dhibcaha bartilmaameedka u eg"
+
+msgid "Tomato Mosaic Virus"
+msgstr "Fayraska moosayka yaanyada"
+
+msgid "The photo was saved, but AI image analysis could not be completed. Symptom-based results are still available."
+msgstr "Sawirka waa la kaydiyey, laakiin falanqaynta AI-ga ee sawirka lama dhammaystirin. Natiijooyinka ku salaysan calaamadaha weli waa la heli karaa."
+
+msgid "The symptom-based diagnosis was saved, but the AI prediction could not be stored."
+msgstr "Cilad-baarista ku salaysan calaamadaha waa la kaydiyey, laakiin saadaasha AI-ga lama kaydin karin."
+
+msgid "Images must be no larger than 5 MB."
+msgstr "Sawirradu waa inaysan ka weynaan 5 MB."
+
+msgid "Choose a JPG, JPEG, PNG, or WEBP image."
+msgstr "Dooro sawir JPG, JPEG, PNG ama WEBP ah."
+
+msgid "The image dimensions are invalid or exceed the 20-megapixel limit."
+msgstr "Cabbirka sawirku ma saxna ama wuxuu dhaafay xadka 20 megapixel."
+
+msgid "The file extension does not match the image content."
+msgstr "Dhammaadka magaca faylku lama jaanqaadayo nooca sawirka ku jira."
+
+msgid "The uploaded file is not a valid, readable image."
+msgstr "Faylka la soo geliyey ma aha sawir sax ah oo la akhrin karo."
+
+#, python-format
+msgid "Symptoms are unknown or do not belong to %(crop)s: %(symptoms)s"
+msgstr "Calaamadahan lama yaqaan ama kuma habboona %(crop)s: %(symptoms)s"
+
+msgid "Please log in to continue."
+msgstr "Fadlan soo gal si aad u sii waddo."
+
+msgid "You have been logged out."
+msgstr "Waad ka baxday akoonkaaga."
+
+msgid "Invalid email or password."
+msgstr "Iimaylka ama furaha sirta ah waa khalad."
+
+msgid "Your farmer account was created. You can now log in."
+msgstr "Akoonkaaga beeraleyda waa la sameeyey. Hadda waad soo geli kartaa."
+
+#, python-format
+msgid "Matched symptoms: %(labels)s. Weighted rule coverage: %(score)s%%."
+msgstr "Calaamadaha iswaafaqay: %(labels)s. Isku-aadka xeerarka miisaaman: %(score)s%%."
+
+msgid "Username must contain 2 to 80 characters."
+msgstr "Magaca isticmaaluhu waa inuu ka koobnaadaa 2 ilaa 80 xaraf."
+
+msgid "Enter a valid email address."
+msgstr "Geli cinwaan iimayl oo sax ah."
+
+msgid "Password must contain at least 8 characters."
+msgstr "Furaha sirta ahi waa inuu ka koobnaadaa ugu yaraan 8 xaraf."
+
+msgid "The passwords do not match."
+msgstr "Labada fure ee sirta ah isma waafaqsana."
+
+msgid "An account already uses that email address."
+msgstr "Cinwaankan iimaylka akoon kale ayaa hore u isticmaala."
+
+msgid "Review Case"
+msgstr "Dib u eegista kiiska"

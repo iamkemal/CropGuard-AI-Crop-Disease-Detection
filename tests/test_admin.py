@@ -309,6 +309,111 @@ class AdminConsoleTests(FlaskTestCase):
         self.assertIn("private", image.headers["Cache-Control"])
         image.close()
 
+    def test_saving_a_rule_unchanged_keeps_its_weights(self) -> None:
+        """Verify the rule form does not reset saved symptom weights."""
+        rule = dict(
+            self.database_row("SELECT * FROM rules WHERE code = 'tomato_early_blight'")
+        )
+        query = (
+            "SELECT group_concat(symptom_id || ':' || condition_type || ':' || weight) "
+            "FROM (SELECT * FROM rule_conditions WHERE rule_id = ? ORDER BY symptom_id)"
+        )
+        before = self.database_value(query, (rule["id"],))
+        response = self.client.post(
+            f"/admin/rules/{rule['id']}/edit",
+            data={
+                **{key: str(value) for key, value in rule.items() if key != "id"},
+                "required_symptoms": [str(self.symptom_id("concentric_rings_in_spots"))],
+                "supporting_symptoms": [
+                    str(self.symptom_id("dark_lower_leaf_spots")),
+                    str(self.symptom_id("yellowing_around_leaf_spots")),
+                ],
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("0.5", before)
+        self.assertEqual(self.database_value(query, (rule["id"],)), before)
+
+    def test_rule_weights_can_be_edited_and_are_checked(self) -> None:
+        """Verify a weight can be changed in the form and invalid weights are refused."""
+        rule = self.database_row("SELECT * FROM rules WHERE code = 'tomato_early_blight'")
+        with closing(sqlite3.connect(self.database_path)) as connection:
+            conditions = connection.execute(
+                "SELECT symptom_id, condition_type FROM rule_conditions WHERE rule_id = ?",
+                (rule["id"],),
+            ).fetchall()
+        changed = conditions[0][0]
+        form = {
+            **{key: rule[key] for key in (
+                "disease_id", "code", "name", "description", "minimum_matches",
+                "minimum_score", "priority",
+            )},
+            "required_symptoms": [row[0] for row in conditions if row[1] == "required"],
+            "supporting_symptoms": [row[0] for row in conditions if row[1] != "required"],
+        }
+        for entered, stored in (("2.5", 2.5), ("nan", 2.5), ("0", 2.5), ("", 2.5)):
+            self.client.post(
+                f"/admin/rules/{rule['id']}/edit",
+                data={**form, f"weight_{changed}": entered},
+            )
+            self.assertEqual(self.database_value(
+                "SELECT weight FROM rule_conditions WHERE rule_id = ? AND symptom_id = ?",
+                (rule["id"], changed),
+            ), stored)
+        page = self.client.get(f"/admin/rules/{rule['id']}/edit").get_data(as_text=True)
+        self.assertIn(f'name="weight_{changed}"', page)
+
+    def test_saving_a_disease_keeps_its_symptom_weights(self) -> None:
+        """Verify an unchanged disease form does not reset link weights to 1."""
+        disease = self.database_row("SELECT * FROM diseases WHERE slug = 'early_blight'")
+        query = """
+            SELECT group_concat(symptom_id || ':' || weight || ':' || is_key) FROM
+            (SELECT * FROM disease_symptoms WHERE disease_id = ? ORDER BY symptom_id)
+        """
+        before = self.database_value(query, (disease["id"],))
+        links = [item.split(":") for item in before.split(",")]
+        self.assertTrue(any(weight != "1.0" for _symptom, weight, _key in links))
+        response = self.client.post(
+            f"/admin/diseases/{disease['id']}/edit",
+            data={
+                **{key: disease[key] or "" for key in (
+                    "crop_id", "slug", "name", "scientific_name", "description", "cause",
+                )},
+                "symptom_ids": [item[0] for item in links],
+                "key_symptom_ids": [item[0] for item in links if item[2] == "1"],
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(self.database_value(query, (disease["id"],)), before)
+
+    def test_diagnosis_page_shows_the_photo_prediction(self) -> None:
+        """Verify administrators can review the stored image-model result."""
+        with closing(sqlite3.connect(self.database_path)) as connection:
+            with connection:
+                diagnosis_id = connection.execute(
+                    """
+                    INSERT INTO diagnoses
+                        (user_id, crop_id, outcome, confidence_level, explanation)
+                    VALUES (?, ?, 'no_match', 'none', 'Test')
+                    """,
+                    (self.farmer_id, self.crop_id("tomato")),
+                ).lastrowid
+                connection.execute(
+                    """
+                    INSERT INTO diagnosis_image_predictions
+                        (diagnosis_id, model_name, model_version, predicted_class,
+                         display_name, predicted_crop, disease_slug, score_percent,
+                         status, accepted)
+                    VALUES (?, 'MobileNetV2', 'test', 'Tomato___Late_blight',
+                            'Late Blight', 'tomato', 'late_blight', 91.0,
+                            'disease_predicted', 1)
+                    """,
+                    (diagnosis_id,),
+                )
+        page = self.client.get(f"/admin/diagnoses/{diagnosis_id}").data
+        self.assertIn(b"AI Image Prediction", page)
+        self.assertIn(b"91.0%", page)
+
     def test_rule_with_history_is_deactivated_instead_of_deleted(self) -> None:
         """Verify deleting a rule with diagnosis history preserves its evidence."""
         rule_id = int(

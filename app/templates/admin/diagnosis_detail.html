@@ -1,25 +1,40 @@
 {% extends "base.html" %}
-{% block title %}Diagnosis #{{ diagnosis['id'] }} | CropGuard{% endblock %}
+{% from "components/decision.html" import decision_label, decision_reason, decision_tone with context %}
+{% block title %}{{ _('Diagnosis #%(id)s', id=diagnosis['id']) }} | CropGuard{% endblock %}
 {% block content %}
 <section class="content-panel p-4 p-lg-5 mb-4">
-  <p class="eyebrow mb-2">Diagnosis record #{{ diagnosis['id'] }}</p>
-  <h1 class="h2">{{ diagnosis['crop_name'] }} · {{ diagnosis['outcome'].replace('_', ' ')|title }}</h1>
-  <p class="text-secondary">Farmer: {{ diagnosis['username'] or 'Deleted account' }} · {{ diagnosis['created_at'] }}</p>
-  <p class="lead mb-0">{{ diagnosis['explanation'] }}</p>
+  <p class="eyebrow mb-2">{{ _('Diagnosis record #%(id)s', id=diagnosis['id']) }}</p>
+  <h1 class="h2">{{ translate_database_text(diagnosis['crop_name']) }} · {{ outcome_label(diagnosis['outcome']) }}</h1>
+  <p class="text-secondary">{{ _('Farmer') }}: {{ diagnosis['username'] or _('Deleted account') }} · {{ diagnosis['created_at'] }}</p>
+  <p class="lead mb-0">{{ translate_explanation(diagnosis['explanation']) }}</p>
 </section>
+{% if decision %}
+<section class="content-panel mb-4">
+  <h2>{{ _('Combined decision') }}</h2>
+  <p><span class="status-badge {{ decision_tone(decision['outcome']) }}">{{ decision_label(decision['outcome']) }}</span></p>
+  <ul>{% for code in decision['reasons'] %}{% set reason = decision_reason(code) %}{% if reason|trim %}<li>{{ reason }}</li>{% endif %}{% endfor %}</ul>
+  <p class="small text-secondary mb-0">{{ _('Photo: %(photo)s · Symptoms: %(symptoms)s · Policy %(version)s', photo=translate_database_text(decision['photo_state']|replace('_', ' ')), symptoms=translate_database_text(decision['symptom_state']|replace('_', ' ')), version=decision['policy_version']) }}</p>
+  {% if decision['scores'] %}
+  <details class="evidence-details"><summary>{{ _('Five highest model scores') }}</summary><ol>{% for score in decision['scores'] %}<li>{{ score['class_label'] }}: {{ "%.1f"|format(score['score_percent']) }}%</li>{% endfor %}</ol></details>
+  {% endif %}
+  {% if decision['quality'] %}
+  <p class="small text-secondary mb-0">{{ _('Photo %(width)s × %(height)s, brightness %(brightness)s, contrast %(contrast)s, sharpness %(sharpness)s, same answer in %(views)s of 8 views', width=decision['quality']['width'], height=decision['quality']['height'], brightness=decision['quality']['brightness'], contrast=decision['quality']['contrast'], sharpness=decision['quality']['sharpness'], views=decision['quality']['view_agreement'] if decision['quality']['view_agreement'] is not none else '–') }}</p>
+  {% endif %}
+</section>
+{% endif %}
 <div class="row g-4">
   <div class="col-lg-7">
     <section class="content-panel p-4 mb-4">
-      <h2 class="h5">Selected symptoms</h2>
-      <ul class="mb-0">{% for symptom in selected_symptoms %}<li>{{ symptom['label'] }}</li>{% else %}<li>No symptoms selected.</li>{% endfor %}</ul>
+      <h2 class="h5">{{ _('Selected symptoms') }}</h2>
+      <ul class="mb-0">{% for symptom in selected_symptoms %}<li>{{ translate_database_text(symptom['label']) }}</li>{% else %}<li>{{ _('No symptoms selected.') }}</li>{% endfor %}</ul>
     </section>
     <section class="content-panel p-4">
-      <h2 class="h5">Matching disease candidates</h2>
+      <h2 class="h5">{{ _('Matching disease candidates') }}</h2>
       <ul class="mb-0">
         {% for candidate in candidates %}
-          <li class="mb-2"><strong>{{ candidate['rank'] }}. {{ candidate['name'] }}</strong> · {{ "%.0f"|format(candidate['match_score'] * 100) }}% weighted rule match ({{ candidate['confidence_level'] }} evidence)<br><span class="small text-secondary">{{ candidate['explanation'] }}</span></li>
+          <li class="mb-2"><strong>{{ candidate['rank'] }}. {{ translate_database_text(candidate['name']) }}</strong> · {{ _('%(score)s%% weighted rule match (%(level)s evidence)', score="%.0f"|format(candidate['match_score'] * 100), level=_(candidate['confidence_level']) if candidate['confidence_level'] else '') }}<br><span class="small text-secondary">{{ translate_explanation(candidate['explanation']) }}</span></li>
         {% else %}
-          <li>No disease rule matched.</li>
+          <li>{{ _('No disease rule matched.') }}</li>
         {% endfor %}
       </ul>
     </section>
@@ -27,13 +42,34 @@
   <div class="col-lg-5">
     {% if diagnosis['image_path'] %}
       <section class="content-panel p-3">
-        <h2 class="h6">Uploaded crop image</h2>
-        <a href="{{ url_for('admin.diagnosis_image', diagnosis_id=diagnosis['id']) }}" data-image-preview><img class="history-image" src="{{ url_for('admin.diagnosis_image', diagnosis_id=diagnosis['id']) }}" alt="Farmer's uploaded crop documentation"></a>
+        <h2 class="h6">{{ _('Uploaded crop image') }}</h2>
+        <a href="{{ url_for('admin.diagnosis_image', diagnosis_id=diagnosis['id']) }}" data-image-preview><img class="history-image" src="{{ url_for('admin.diagnosis_image', diagnosis_id=diagnosis['id']) }}" alt="{{ _("Farmer's uploaded crop documentation") }}"></a>
       </section>
     {% else %}
-      <section class="content-panel p-4"><p class="mb-0">No image was uploaded for this diagnosis.</p></section>
+      <section class="content-panel p-4"><p class="mb-0">{{ _('No image was uploaded for this diagnosis.') }}</p></section>
+    {% endif %}
+    {% if image_prediction %}
+      {% set status_labels = {
+        'disease_predicted': _('Possible disease predicted'),
+        'healthy': _('Healthy'),
+        'low_score': _('Low score'),
+        'crop_mismatch': _('Crop mismatch'),
+        'unsupported_crop': _('Unsupported crop'),
+        'unmapped_disease': _('Unmapped disease')
+      } %}
+      <section class="content-panel p-4 mt-4">
+        <h2 class="h6">{{ _('AI Image Prediction') }}</h2>
+        <p class="mb-1"><strong>{{ translate_database_text(image_prediction['display_name']) }}</strong> · {{ status_labels.get(image_prediction['status'], _('Unknown')) }}</p>
+        <p class="small text-secondary mb-0">{{ _('Model score') }}: {{ "%.1f"|format(image_prediction['score_percent']) }}% · {{ _('Model:') }} {{ image_prediction['model_name'] }}</p>
+      </section>
     {% endif %}
   </div>
 </div>
-<a class="btn btn-outline-success mt-4" href="{{ url_for('admin.diagnoses') }}">Back to diagnosis records</a>
+{% if reviews %}
+<section class="content-panel mt-4">
+  <h2>{{ _('Expert reviews') }}</h2>
+  <ul class="mb-0">{% for review in reviews %}<li>{{ translate_database_text(review['disease_name'] or review['label']|replace('_', ' ')) }} · {{ translate_database_text(review['method']|replace('_', ' ')) }} · {{ review['reviewer'] or _('Deleted account') }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+<a class="btn btn-outline-success mt-4" href="{{ url_for('admin.diagnoses') }}">{{ _('Back to diagnosis records') }}</a>
 {% endblock %}

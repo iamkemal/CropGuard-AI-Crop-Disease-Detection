@@ -1,30 +1,30 @@
 {% extends "base.html" %}
-{% block title %}Rule management | CropGuard{% endblock %}
+{% block title %}{{ _('Rule management') }} | CropGuard{% endblock %}
 {% block content %}
 <section class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-  <div><p class="eyebrow mb-2">Inference knowledge base</p><h1 class="h2">IF-THEN rules</h1><p class="text-secondary mb-0">Each rule requires all marked required symptoms plus its minimum match threshold.</p></div>
-  <a class="btn btn-success" href="{{ url_for('admin.new_rule') }}" data-editor-link>Create rule</a>
+  <div><p class="eyebrow mb-2">{{ _('Inference knowledge base') }}</p><h1 class="h2">{{ _('IF-THEN rules') }}</h1><p class="text-secondary mb-0">{{ _('Each rule requires all marked required symptoms plus its minimum match threshold.') }}</p></div>
+  <a class="btn btn-success" href="{{ url_for('admin.new_rule') }}" data-editor-link>{{ _('Create rule') }}</a>
 </section>
 <div class="table-responsive content-panel p-3">
   <table class="table align-middle mb-0" data-table>
-    <thead><tr><th>Rule</th><th>Disease</th><th>Crop</th><th>Threshold</th><th>Status</th><th>Actions</th></tr></thead>
+    <thead><tr><th>{{ _('Rule') }}</th><th>{{ _('Disease') }}</th><th>{{ _('Crop') }}</th><th>{{ _('Threshold') }}</th><th>{{ _('Status') }}</th><th>{{ _('Actions') }}</th></tr></thead>
     <tbody>
       {% for rule in rules %}
         <tr data-crop="{{ rule['crop_name'] }}" data-status="{{ 'Active' if rule['is_active'] else 'Inactive' }}">
           <td>{{ rule['name'] }}<div class="small text-secondary">{{ rule['code'] }}</div></td>
-          <td>{{ rule['disease_name'] }}</td><td>{{ rule['crop_name'] }}</td>
-          <td>{{ rule['minimum_matches'] }} symptoms · {{ "%.0f"|format(rule['minimum_score'] * 100) }}%</td>
+          <td>{{ translate_database_text(rule['disease_name']) }}</td><td>{{ translate_database_text(rule['crop_name']) }}</td>
+          <td>{{ _('%(count)s symptoms', count=rule['minimum_matches']) }} · {{ "%.0f"|format(rule['minimum_score'] * 100) }}%</td>
           <td>{{ active_badge(rule['is_active']) }}</td>
           <td class="d-flex flex-wrap gap-2">
-            <a class="btn btn-sm btn-outline-success" href="{{ url_for('admin.edit_rule', rule_id=rule['id']) }}" data-editor-link>Edit</a>
-            <form method="post" action="{{ url_for('admin.delete_rule', rule_id=rule['id']) }}" data-confirm-title="Delete this rule?" data-confirm-description="Rules linked to diagnosis history are deactivated to preserve existing records.">
+            <a class="btn btn-sm btn-outline-success" href="{{ url_for('admin.edit_rule', rule_id=rule['id']) }}" data-editor-link>{{ _('Edit') }}</a>
+            <form method="post" action="{{ url_for('admin.delete_rule', rule_id=rule['id']) }}" data-confirm-title="{{ _('Delete this rule?') }}" data-confirm-description="{{ _('Rules linked to diagnosis history are deactivated to preserve existing records.') }}">
               <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-              <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+              <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Delete') }}</button>
             </form>
           </td>
         </tr>
       {% else %}
-        <tr><td colspan="6" class="text-center text-secondary py-4">No rules found.</td></tr>
+        <tr><td colspan="6" class="text-center text-secondary py-4">{{ _('No rules found.') }}</td></tr>
       {% endfor %}
     </tbody>
   </table>

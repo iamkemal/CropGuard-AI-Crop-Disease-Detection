@@ -77,6 +77,28 @@ class CropImageUploadTests(unittest.TestCase):
                     temporary_directory,
                 )
 
+    def test_renamed_files_never_reach_other_decoders(self) -> None:
+        """Verify a TIFF, GIF or BMP named .jpg is refused before it is decoded."""
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            for image_format in ("TIFF", "GIF", "BMP"):
+                with self.assertRaises(UploadValidationError):
+                    save_crop_image(
+                        self.create_image_upload(image_format, "plant.jpg"),
+                        temporary_directory,
+                    )
+            self.assertEqual(list(Path(temporary_directory).iterdir()), [])
+
+    def test_accepts_phone_jpeg_with_a_second_picture(self) -> None:
+        """Verify a multi-picture phone photo is stored as one ordinary JPEG."""
+        data = BytesIO()
+        picture = Image.new("RGB", (40, 30), color=(30, 120, 55))
+        picture.save(data, "MPO", save_all=True, append_images=[picture.rotate(90)])
+        data.seek(0)
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            name = save_crop_image(FileStorage(data, "phone.jpg"), temporary_directory)
+            with Image.open(Path(temporary_directory) / name) as saved:
+                self.assertEqual((saved.format, saved.size), ("JPEG", (40, 30)))
+
     def test_rejects_corrupt_image_data(self) -> None:
         """Verify corrupt image uploads leave the destination directory empty."""
         with tempfile.TemporaryDirectory() as temporary_directory:

@@ -1,6 +1,7 @@
 """Farmer diagnosis, history, disease information, and private upload views."""
 
 import sqlite3
+from dataclasses import replace
 from pathlib import Path
 
 from flask import (
@@ -14,18 +15,31 @@ from flask import (
     send_from_directory,
     url_for,
 )
+from flask_babel import gettext as _
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from app.blueprints.auth.routes import roles_required
 from app.blueprints.farmer.blueprint import farmer_bp
 from app.database import get_db
+from app.i18n import consent_text, select_locale
+from app.services.calibration import released_calibration
+from app.services.decision_engine import POLICY_VERSION
+from app.services.decision_service import (
+    load_decision,
+    make_decision,
+    save_decision,
+)
 from app.services.diagnosis_service import get_diagnosis_symptoms
 from app.services.inference_engine import InferenceResult, infer_disease
 from app.services.image_classifier import (
+    MODEL_PATH,
+    MODEL_VERSION,
     ImageClassifierError,
     ImagePrediction,
     predict_crop_image,
 )
+from app.services.image_quality import ImageQuality, measure_quality
+from app.services.review_service import give_consent, withdraw_consent
 from app.services.upload_service import UploadValidationError, save_crop_image
 
 
@@ -130,6 +144,8 @@ def crop_diagnosis(crop_slug: str):
     uploaded_file = request.files.get("crop_image")
     image_path = None
     image_prediction = None
+    image_quality = None
+    calibration = _active_calibration()
 
     if uploaded_file is not None and uploaded_file.filename:
         try:
@@ -149,11 +165,21 @@ def crop_diagnosis(crop_slug: str):
                 400,
             )
 
+        stored_photo = Path(current_app.config["UPLOAD_FOLDER"]) / image_path
+        try:
+            image_quality = measure_quality(stored_photo)
+        except (OSError, ValueError):
+            current_app.logger.exception("Photo quality could not be measured.")
+
         # Analyze the saved photo using the TensorFlow model.
         try:
             image_prediction = predict_crop_image(
-                Path(current_app.config["UPLOAD_FOLDER"]) / image_path,
+                stored_photo,
                 crop_slug,
+                include_features=calibration is not None,
+            )
+            image_prediction = _check_disease_mapping(
+                connection, image_prediction, int(crop["id"])
             )
         except ImageClassifierError:
             current_app.logger.exception(
@@ -190,7 +216,54 @@ def crop_diagnosis(crop_slug: str):
                 "but the AI prediction could not be stored.",
                 "warning",
             )
+
+    if current_app.config["HYBRID_DECISION_ENABLED"]:
+        _store_decision(
+            connection, diagnosis_id, result, image_prediction, image_quality,
+            calibration,
+        )
+
+    if image_path is not None and request.form.get("research_consent") == "yes":
+        _record_consent(connection, diagnosis_id)
     return redirect(url_for("farmer.diagnosis_result", diagnosis_id=diagnosis_id))
+
+
+def _active_calibration():
+    """Return released photo limits, which exist only after field evaluation."""
+    if not current_app.config["HYBRID_DECISION_ENABLED"]:
+        return None
+    return released_calibration(
+        current_app.config["CALIBRATION_PATH"], MODEL_PATH, POLICY_VERSION
+    )
+
+
+# Each argument is one independent piece of evidence for the same decision.
+def _store_decision(  # pylint: disable=too-many-arguments,too-many-positional-arguments
+    connection: sqlite3.Connection,
+    diagnosis_id: int,
+    result: InferenceResult,
+    prediction: ImagePrediction | None,
+    quality: ImageQuality | None,
+    calibration,
+) -> None:
+    """Add the combined decision without ever losing the saved diagnosis."""
+    try:
+        decision = make_decision(connection, result, prediction, quality, calibration)
+        save_decision(connection, diagnosis_id, result, decision, prediction, quality)
+    except (sqlite3.Error, ValueError):
+        current_app.logger.exception("The combined decision could not be stored.")
+
+
+def _record_consent(connection: sqlite3.Connection, diagnosis_id: int) -> None:
+    """Accept consent only if the question was shown in the farmer's language."""
+    if consent_text() is None:
+        return
+    try:
+        give_consent(connection, diagnosis_id, int(g.user["id"]), select_locale())
+        connection.commit()
+    except sqlite3.Error:
+        connection.rollback()
+        current_app.logger.exception("The research consent could not be stored.")
 
 
 def _save_diagnosis(
@@ -244,7 +317,9 @@ def _save_diagnosis(
             )
             candidate_explanation = (
                 f"Matched symptoms: {matched_labels}. "
-                f"Weighted rule coverage: {candidate.match_score:.0%}."
+                f"This disease explains {candidate.explained_count} of "
+                f"{candidate.selected_count} selected symptoms. "
+                f"Weighted rule match: {candidate.match_score:.0%}."
             )
             connection.execute(
                 """
@@ -273,6 +348,32 @@ def _save_diagnosis(
             stored_image.unlink(missing_ok=True)
         raise
 
+
+def _check_disease_mapping(
+    connection: sqlite3.Connection,
+    prediction: ImagePrediction,
+    crop_id: int,
+) -> ImagePrediction:
+    """Accept a predicted disease only when its database record is active."""
+    if prediction.status != "disease_predicted":
+        return prediction
+    disease = connection.execute(
+        """
+        SELECT 1 FROM diseases
+        WHERE slug = ? AND crop_id = ? AND is_active = 1
+        """,
+        (prediction.disease_slug, crop_id),
+    ).fetchone()
+    if disease is not None:
+        return prediction
+    return replace(
+        prediction,
+        disease_slug=None,
+        status="unmapped_disease",
+        accepted=False,
+    )
+
+
 def _save_image_prediction(
     connection: sqlite3.Connection,
     diagnosis_id: int,
@@ -300,7 +401,7 @@ def _save_image_prediction(
             (
                 diagnosis_id,
                 "MobileNetV2",
-                "cropguard_mobilenetv2.keras",
+                MODEL_VERSION,
                 prediction.class_label,
                 prediction.display_name,
                 prediction.predicted_crop,
@@ -398,7 +499,34 @@ def diagnosis_result(diagnosis_id: int):
         selected_symptoms=selected_symptoms,
         candidates=candidates,
         image_prediction=image_prediction,
+        decision=(
+            load_decision(connection, diagnosis_id)
+            if current_app.config["HYBRID_DECISION_ENABLED"]
+            else None
+        ),
+        has_consent=connection.execute(
+            "SELECT 1 FROM diagnosis_consents WHERE diagnosis_id = ?",
+            (diagnosis_id,),
+        ).fetchone() is not None,
     )
+
+
+@farmer_bp.post("/diagnoses/<int:diagnosis_id>/withdraw-consent")
+@roles_required("farmer")
+def withdraw_research_consent(diagnosis_id: int):
+    """Let the owner withdraw permission to use one case for testing."""
+    connection = get_db()
+    owned = connection.execute(
+        "SELECT 1 FROM diagnoses WHERE id = ? AND user_id = ?",
+        (diagnosis_id, int(g.user["id"])),
+    ).fetchone()
+    if owned is None:
+        abort(404)
+    withdraw_consent(connection, diagnosis_id)
+    connection.commit()
+    flash(_("Your permission was withdrawn for this diagnosis."), "success")
+    return redirect(url_for("farmer.diagnosis_result", diagnosis_id=diagnosis_id))
+
 
 @farmer_bp.get("/history")
 @roles_required("farmer")
@@ -407,9 +535,11 @@ def history():
     diagnoses = get_db().execute(
         """
         SELECT d.id, d.outcome, d.confidence_level, d.created_at, d.image_path,
-               c.name AS crop_name, candidate.name AS disease_name
+               c.name AS crop_name, candidate.name AS disease_name,
+               decision.outcome AS decision_outcome
         FROM diagnoses AS d
         JOIN crops AS c ON c.id = d.crop_id
+        LEFT JOIN diagnosis_decisions AS decision ON decision.diagnosis_id = d.id
         LEFT JOIN diagnosis_candidates AS dc
             ON dc.diagnosis_id = d.id AND dc.rank = 1
         LEFT JOIN diseases AS candidate ON candidate.id = dc.disease_id

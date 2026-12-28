@@ -1497,7 +1497,20 @@ svg.ui-icon {
   border-radius:11px;
   background:#FAFCF9;
   padding:28px 22px;
-  text-align:center
+  text-align:center;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+/* Drag and drop active state */
+.upload-zone.is-drag-over {
+  border-color: var(--cg-primary);
+  background: rgba(34, 113, 72, .07);
+  box-shadow: inset 0 0 0 1px var(--cg-primary);
+}
+
+/* Hide the native input when enhanced upload controls are active */
+.upload-zone #cropImage[hidden] {
+  display: none !important;
 }
 .upload-zone>.ui-icon {
   color:var(--cg-primary);
@@ -2487,7 +2500,7 @@ svg.ui-icon {
     font-size:.7rem;
     font-weight:500
   }
-  .data-table[data-cards=true] tbody td[data-label='Actions'] {
+  .data-table[data-cards=true] tbody td[data-actions] {
     display:flex!important;
     align-items:center;
     flex-wrap:wrap;
@@ -2496,10 +2509,10 @@ svg.ui-icon {
     border-top:1px solid var(--cg-border);
     margin-top:8px
   }
-  .data-table[data-cards=true] tbody td[data-label='Actions']::before {
+  .data-table[data-cards=true] tbody td[data-actions]::before {
     display:none
   }
-  .data-table[data-cards=true] tbody td[data-label='Actions']>* {
+  .data-table[data-cards=true] tbody td[data-actions]>* {
     margin:0
   }
   .data-table[data-cards=true] tbody td:first-child {
@@ -2606,6 +2619,10 @@ svg.ui-icon {
   }
   .rule-score {
     font-size:1.8rem
+  }
+  /* Somali labels are longer, so they may use a second line on phones. */
+  :lang(so) .rule-score small {
+    white-space:normal
   }
   .candidate-heading h2 {
     font-size:1.22rem
@@ -2747,4 +2764,551 @@ svg.ui-icon {
   .data-table[data-cards=true] td .record-meta {
     grid-column:2
   }
+}
+/* =========================================
+   CROPGUARD RESPONSIVE HEADER SYSTEM
+========================================= */
+
+/* Language selector */
+
+.language-switcher {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.language-select {
+  width: 145px;
+  min-width: 145px;
+  min-height: 38px;
+  padding: 7px 32px 7px 12px;
+  border: 1px solid var(--cg-border);
+  border-radius: 8px;
+  background-color: #fff;
+  color: var(--cg-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* PUBLIC DESKTOP HEADER */
+
+.public-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+.public-brand {
+  flex: 0 0 auto;
+}
+
+.public-menu {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 20px;
+  min-width: 0;
+}
+
+.public-menu > * {
+  flex: 0 0 auto;
+}
+
+.public-menu .language-select {
+  width: 140px;
+  min-width: 140px;
+}
+
+/* WORKSPACE DESKTOP HEADER */
+
+.workspace-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.workspace-breadcrumb {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.account-summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 12px;
+  width: auto;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.account-summary > * {
+  flex: 0 0 auto;
+}
+
+.account-summary .language-select {
+  width: 140px;
+  min-width: 140px;
+}
+
+.account-summary .account-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================
+   TABLET RESPONSIVE — 768px to 991px
+========================================= */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+  /* Public navigation */
+
+  .public-navigation {
+    position: relative;
+    width: calc(100% - 48px);
+    min-height: 74px;
+  }
+
+  .public-menu-toggle {
+    display: inline-flex;
+  }
+
+  .public-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    background: white;
+    border: 1px solid var(--cg-border);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 15px 25px #0F2F2508;
+  }
+
+  .public-menu.is-open {
+    display: flex;
+  }
+
+  .public-menu .language-switcher,
+  .public-menu .language-select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .public-menu > a:not(.btn) {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .public-menu .btn,
+  .public-menu form:not(.language-switcher) button {
+    width: 100%;
+  }
+
+  /* Workspace */
+
+  .workspace-topbar {
+    gap: 12px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .account-summary {
+    gap: 8px;
+  }
+
+  .account-summary .language-select {
+    width: 120px;
+    min-width: 120px;
+  }
+
+  .account-name {
+    max-width: 100px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE — 767px and below
+========================================= */
+
+@media (max-width: 767px) {
+
+  /* Public header */
+
+  .public-navigation {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    width: calc(100% - 40px);
+    min-height: 74px;
+    gap: 12px;
+    padding: 0;
+  }
+
+  .public-menu-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .public-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    width: auto;
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    background: white;
+    border: 1px solid var(--cg-border);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 15px 25px #0F2F2508;
+    z-index: 1030;
+  }
+
+  .public-menu.is-open {
+    display: flex;
+  }
+
+  .public-menu .language-switcher,
+  .public-menu .language-select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .public-menu > a:not(.btn) {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .public-menu .btn,
+  .public-menu form:not(.language-switcher) button {
+    width: 100%;
+  }
+
+  /* Workspace header: two-row layout */
+
+  .workspace-topbar {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-areas:
+      "menu account"
+      "breadcrumb breadcrumb";
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    min-height: auto;
+  }
+
+  .workspace-topbar .mobile-menu-toggle {
+    grid-area: menu;
+    display: inline-flex;
+    justify-self: start;
+  }
+
+  .workspace-breadcrumb {
+    grid-area: breadcrumb;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .workspace-breadcrumb > strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .account-summary {
+    grid-area: account;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 9px;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .account-summary .language-select {
+    width: 125px;
+    min-width: 125px;
+  }
+
+  .account-summary .account-name {
+    display: none;
+  }
+
+  .account-summary .account-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE — 420px and below
+========================================= */
+
+@media (max-width: 420px) {
+
+  .public-navigation {
+    width: calc(100% - 40px);
+  }
+
+  .workspace-topbar {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .account-summary {
+    gap: 6px;
+  }
+
+  .account-summary .language-select {
+    width: 108px;
+    min-width: 108px;
+    font-size: 0.72rem;
+  }
+
+  .account-summary .account-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .account-summary .icon-button {
+    width: 34px;
+    height: 34px;
+  }
+
+}
+
+/* Combined photo and symptom decision */
+.decision-panel {
+  margin-bottom: 20px;
+}
+
+.decision-panel h2 {
+  margin-top: 12px;
+}
+
+.decision-panel h3 {
+  margin: 18px 0 8px;
+  font-size: 1rem;
+}
+
+.decision-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.decision-pair>div {
+  padding: 12px 14px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+.decision-pair dt {
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+.decision-pair dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.rule-weight {
+  flex: 0 0 90px;
+}
+
+/* =========================================
+   TABLES, ALERTS AND LANGUAGE SELECTOR
+========================================= */
+
+/* Long names and codes may break, but short words need room to stay whole. */
+.table[data-table] > tbody > tr > td {
+  min-width: 92px;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .table[data-table] > thead th {
+    padding: 12px 8px;
+    white-space: normal;
+  }
+
+  .table[data-table] > tbody > tr > td {
+    min-width: 74px;
+    padding: 16px 8px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .table[data-table] > tbody > tr > td[data-actions] {
+    white-space: nowrap;
+  }
+}
+
+.table-responsive {
+  max-width: 100%;
+}
+
+.table-responsive.is-scrollable {
+  background-image: linear-gradient(to left, #0F2F2514, transparent 24px);
+  background-repeat: no-repeat;
+}
+
+.table-responsive.is-scrollable:focus-visible {
+  outline: 3px solid #BDD7C2;
+  outline-offset: 2px;
+}
+
+/* The home page starts without space, so an alert there needs its own. */
+.public-content:has(.home-hero) > .flash-stack {
+  margin: 24px 0;
+}
+
+.flash-stack .alert {
+  margin-bottom: 0;
+}
+
+.flash-stack .alert + .alert {
+  margin-top: 10px;
+}
+
+.flash-stack .alert > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.flash-stack .alert > .ui-icon {
+  flex: 0 0 auto;
+}
+
+.language-field {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 4px 0 9px;
+  border: 1px solid var(--cg-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--cg-primary);
+}
+
+.language-field:focus-within {
+  outline: 3px solid #BDD7C2;
+  border-color: var(--cg-primary);
+}
+
+.language-field > .language-mark,
+.language-field > .ui-icon {
+  flex: 0 0 auto;
+}
+
+.language-field > .language-select,
+.account-summary .language-field > .language-select,
+.public-menu .language-field > .language-select {
+  flex: 1 1 auto;
+  width: 118px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 28px 7px 4px;
+  border: 0;
+  background-color: transparent;
+  background-position: right 6px center;
+  box-shadow: none;
+}
+
+@media (max-width: 991px) {
+  .public-menu .language-field > .language-select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .table[data-table] > tbody > tr > td {
+    min-width: 0;
+  }
+
+  .data-table[data-cards=true] tbody td {
+    grid-template-columns: minmax(104px, 32%) minmax(0, 1fr);
+    gap: 3px 12px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Every value belongs under the value column, never under the label. */
+  .data-table[data-cards=true] tbody td > * {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .data-table[data-cards=true] tbody td[data-actions] .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .table-options label:first-child:not(:only-child) {
+    flex: 1 1 150px;
+  }
+
+  .table-options label:first-child:not(:only-child) select {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .language-field {
+    gap: 5px;
+    padding-left: 7px;
+  }
+
+  .account-summary .language-field > .language-select {
+    width: 104px;
+    padding-right: 24px;
+  }
+}
+
+/* A long Somali status wraps inside its card instead of leaving it. */
+.status-badge {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.table .status-badge {
+  overflow-wrap: normal;
 }

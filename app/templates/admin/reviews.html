@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Expert reviews') }} | CropGuard{% endblock %}
+{% block content %}
+<div class="workspace-heading"><div><h1>{{ _('Expert reviews') }}</h1><p>{{ _('Cases that farmers allowed for testing. Two reviewers label each photo independently, without seeing the CropGuard result.') }}</p></div></div>
+<div class="row g-4 mb-4">{% for label, value in [(_('Allowed cases with a photo'), cases|length), (_('Settled cases'), settled_total), (_('Waiting for you'), waiting)] %}<div class="col-sm-4"><article class="stat-card"><p class="stat-label">{{ label }}</p><p class="stat-value">{{ value }}</p></article></div>{% endfor %}</div>
+<section class="content-panel mb-4"><h2>{{ _('Settled cases by label') }}</h2><p class="small text-secondary">{{ _('These counts show how much evidence exists. They are not accuracy figures.') }}</p><ul class="mb-0">{% for label, count in settled %}<li>{{ translate_database_text(label) }}: {{ count }}</li>{% else %}<li>{{ _('No settled cases yet.') }}</li>{% endfor %}</ul></section>
+<div class="table-responsive content-panel"><table class="table align-middle" data-table><thead><tr><th>{{ _('Case') }}</th><th>{{ _('Crop') }}</th><th>{{ _('Date') }}</th><th>{{ _('Reviews') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
+{% for case in cases %}<tr><td>CG-{{ case['id'] }}</td><td>{{ translate_database_text(case['crop_name']) }}</td><td>{{ case['created_at'][:10] }}</td><td>{{ case['reviews']|length }}</td><td><span class="status-badge {{ 'status-success' if case['label'] else 'status-warning' }}">{{ _('Settled') if case['label'] else _('Open') }}</span></td><td><a class="btn btn-sm btn-outline-success" href="{{ url_for('admin.review_case', diagnosis_id=case['id']) }}">{{ _('Change my review') if case['mine'] else _('Review') }}</a></td></tr>
+{% else %}<tr><td colspan="6" class="text-center text-secondary py-4">{{ _('No farmer has allowed a case for testing yet.') }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

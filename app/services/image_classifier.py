@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import lru_cache
+from importlib.util import find_spec
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,14 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 INPUT_SIZE = (224, 224)
 EXPECTED_CLASSES = 38
 CONFIDENCE_THRESHOLD = 70.0
+
+# The model reads each photo in its four rotations, plain and mirrored. Turning a
+# photo cannot change the disease, so different answers show that the model is
+# unsure. Full agreement is only the absence of that warning, never proof.
+VIEW_COUNT = 8
+
+# Recorded with every prediction. Older records keep the name they were saved with.
+MODEL_VERSION = "cropguard_mobilenetv2.keras/repeatable-1"
 
 SUPPORTED_CROPS = {"maize", "tomato"}
 
@@ -64,14 +73,19 @@ CLASS_NAMES = (
     "Tomato___Healthy",
 )
 
-# Only map diseases already present in the original seeded knowledge base.
+# A mapped disease is accepted only while its database record exists and is active,
+# so classes whose record still waits for expert review stay unmapped until then.
 CLASS_TO_DISEASE_SLUG = {
     "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot":
         "gray_leaf_spot",
     "Corn_(maize)___Common_rust_": "common_rust",
     "Corn_(maize)___Northern_Leaf_Blight": "northern_leaf_blight",
+    "Tomato___Bacterial_spot": "tomato_bacterial_spot",
     "Tomato___Early_blight": "early_blight",
     "Tomato___Late_blight": "late_blight",
+    "Tomato___Leaf_Mold": "tomato_leaf_mold",
+    "Tomato___Septoria_leaf_spot": "tomato_septoria_leaf_spot",
+    "Tomato___Tomato_mosaic_virus": "tomato_mosaic_virus",
     "Tomato___Tomato_Yellow_Leaf_Curl_Virus":
         "tomato_yellow_leaf_curl_virus",
 }
@@ -86,8 +100,9 @@ class ImageClassifierError(RuntimeError):
     """Raised when the image classifier cannot load or process a prediction."""
 
 
+# Flat records keep every recorded model output visible in one place.
 @dataclass(frozen=True)
-class ImagePrediction:
+class ImagePrediction:  # pylint: disable=too-many-instance-attributes
     """Represent one image prediction and its model scores."""
 
     class_label: str
@@ -97,6 +112,10 @@ class ImagePrediction:
     score_percent: float
     status: str
     accepted: bool
+    top_scores: tuple[tuple[str, float], ...] = ()
+    view_agreement: int | None = None
+    probabilities: tuple[float, ...] = ()
+    features: tuple[float, ...] = ()
 
 
 def _display_name(class_label: str) -> str:
@@ -127,6 +146,15 @@ def _class_crop(class_label: str) -> str | None:
         return "tomato"
 
     return None
+
+
+def image_analysis_available() -> bool:
+    """Report whether TensorFlow is installed and the model file is present.
+
+    This does not load the model, so pages stay fast. A model that is present but
+    cannot be loaded is still reported to the farmer when a photo is submitted.
+    """
+    return find_spec("tensorflow") is not None and MODEL_PATH.is_file()
 
 
 @lru_cache(maxsize=2)
@@ -168,7 +196,91 @@ def _load_model_cached(model_path: str):
             f"Unexpected model output shape: {model.output_shape}"
         )
 
-    return model
+    return _without_random_layers(model)
+
+
+def _without_random_layers(model):
+    """Skip training-time random layers so one photo always gives one result.
+
+    The saved file stores training=True on these layers, which overrides the
+    training=False used for prediction. Only random layers may be skipped: the
+    pixel scaling, every other operation and all trained weights must remain.
+    """
+    operations = [
+        operation
+        for operation in model.operations
+        if type(operation).__name__ != "InputLayer"
+    ]
+    random_layers = [
+        operation
+        for operation in operations
+        if type(operation).__name__.startswith("Random")
+    ]
+
+    if not random_layers:
+        return model
+
+    kept_operations = operations[len(random_layers):]
+
+    if operations[:len(random_layers)] != random_layers:
+        raise ImageClassifierError(
+            "The image model has an unexpected order of random layers."
+        )
+
+    import tensorflow as tf  # pylint: disable=import-outside-toplevel
+
+    try:
+        repeatable_model = tf.keras.Model(  # pylint: disable=no-member
+            random_layers[-1].output,
+            model.output,
+        )
+    except Exception as error:
+        raise ImageClassifierError(
+            "Could not prepare the image model for repeatable predictions."
+        ) from error
+
+    if repeatable_model.operations[1:] != kept_operations:
+        raise ImageClassifierError(
+            "A required image model step was lost while removing random layers."
+        )
+
+    return repeatable_model
+
+
+@lru_cache(maxsize=2)
+def _load_feature_model(model_path: str):
+    """Expose the pooled features that a released plant check needs."""
+    import tensorflow as tf  # pylint: disable=import-outside-toplevel
+
+    model = _load_model_cached(model_path)
+    pooled = [
+        operation
+        for operation in model.operations
+        if type(operation).__name__ == "GlobalAveragePooling2D"
+    ]
+    if len(pooled) != 1:
+        raise ImageClassifierError("The image model has no single pooling step.")
+    # Both ends must come from the same graph, so start at the first kept step.
+    first_step = next(
+        operation
+        for operation in model.operations
+        if type(operation).__name__ != "InputLayer"
+    )
+    return tf.keras.Model(  # pylint: disable=no-member
+        first_step.input, pooled[0].output
+    )
+
+
+def _photo_views(pixels: np.ndarray) -> np.ndarray:
+    """Return the photo, its mirror image, and both in three more rotations."""
+    return np.stack([
+        view
+        for turns in range(4)
+        for view in (
+            np.rot90(pixels, turns),
+            np.fliplr(np.rot90(pixels, turns)),
+        )
+    ])
 
 
 def _process_image(image_path: str | Path) -> np.ndarray:
@@ -232,21 +344,19 @@ def _prediction_status(
 
     return "disease_predicted"
 
-def _predict_class(
-    model,
-    batch: np.ndarray,
-) -> tuple[str, float]:
-    """Run model inference and return the predicted class and score."""
+
+def _predict_scores(model, batch: np.ndarray) -> np.ndarray:
+    """Run model inference and return one checked row of scores per view."""
 
     try:
-        predictions = model([batch], training=False).numpy()
+        predictions = model(batch, training=False).numpy()
 
     except Exception as error:
         raise ImageClassifierError(
             "The model could not generate a prediction."
         ) from error
 
-    if predictions.ndim != 2 or predictions.shape[0] != 1:
+    if predictions.ndim != 2 or predictions.shape[0] != len(batch):
         raise ImageClassifierError(
             "The model returned an invalid prediction shape."
         )
@@ -261,21 +371,33 @@ def _predict_class(
             "The model returned invalid prediction values."
         )
 
-    predicted_index = int(np.argmax(predictions[0]))
-    class_label = CLASS_NAMES[predicted_index]
-    score_percent = round(
-        float(predictions[0][predicted_index]) * 100,
-        2,
-    )
+    return predictions
 
-    return class_label, score_percent
 
-def predict_crop_image(
+def _photo_features(model_path: str, batch: np.ndarray) -> tuple[float, ...]:
+    """Return the model's internal description of the unturned photo."""
+    try:
+        features = _load_feature_model(model_path)(batch, training=False).numpy()
+    except ImageClassifierError:
+        raise
+    except Exception as error:
+        raise ImageClassifierError(
+            "The model could not describe the photo."
+        ) from error
+    return tuple(float(value) for value in features[0])
+
+
+def predict_crop_image(  # pylint: disable=too-many-locals
     image_path: str | Path,
     selected_crop: str,
     model_path: str | Path | None = None,
+    include_features: bool = False,
 ) -> ImagePrediction:
-    """Predict a crop disease from an uploaded image."""
+    """Predict a crop disease from an uploaded image.
+
+    The class and score always come from the unturned photo. The other views only
+    show whether the model keeps its answer.
+    """
 
     selected_crop = selected_crop.strip().lower()
 
@@ -291,14 +413,15 @@ def predict_crop_image(
             "The image classification model was not found."
         )
 
-    model = _load_model_cached(
-        str(selected_model_path.resolve())
-    )
+    resolved_path = str(selected_model_path.resolve())
+    model = _load_model_cached(resolved_path)
 
-    image_array = _process_image(image_path)
-    batch = np.expand_dims(image_array, axis=0)
-
-    class_label, score_percent = _predict_class(model, batch)
+    batch = _photo_views(_process_image(image_path))
+    scores = _predict_scores(model, batch)
+    ranking = np.argsort(-scores[0], kind="stable")
+    predicted_index = int(ranking[0])
+    class_label = CLASS_NAMES[predicted_index]
+    score_percent = round(float(scores[0][predicted_index]) * 100, 2)
 
     predicted_crop = _class_crop(class_label)
     disease_slug = CLASS_TO_DISEASE_SLUG.get(class_label)
@@ -321,4 +444,13 @@ def predict_crop_image(
         score_percent=score_percent,
         status=status,
         accepted=accepted,
+        top_scores=tuple(
+            (CLASS_NAMES[index], round(float(scores[0][index]) * 100, 2))
+            for index in ranking[:5]
+        ),
+        view_agreement=int((scores.argmax(axis=1) == predicted_index).sum()),
+        probabilities=tuple(float(value) for value in scores[0]),
+        features=(
+            _photo_features(resolved_path, batch[:1]) if include_features else ()
+        ),
     )

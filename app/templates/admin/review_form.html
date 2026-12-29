@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Review case CG-%(id)s', id=case['id']) }} | CropGuard{% endblock %}
+{% block content %}
+<div class="workspace-heading"><div><h1>{{ _('Review case CG-%(id)s', id=case['id']) }}</h1><p>{{ _('Label what you can support with evidence. The CropGuard result and other reviews are hidden on purpose.') }}</p></div></div>
+<div class="row g-4">
+  <div class="col-lg-6"><section class="content-panel"><h2>{{ translate_database_text(case['crop_name']) }}</h2><a href="{{ url_for('admin.diagnosis_image', diagnosis_id=case['id']) }}" data-image-preview><img class="history-image" src="{{ url_for('admin.diagnosis_image', diagnosis_id=case['id']) }}" alt="{{ _('Crop photo to review') }}"></a></section></div>
+  <div class="col-lg-6"><section class="form-panel">
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3"><label class="form-label" for="label">{{ _('What does the photo or plant show?') }}</label><select class="form-select" id="label" name="label" required><option value="">{{ _('Choose a label') }}</option>{% for slug, name in labels %}<option value="{{ slug }}" {% if mine and mine['label'] == slug %}selected{% endif %}>{{ translate_database_text(name) }}</option>{% endfor %}</select></div>
+      <div class="mb-3"><label class="form-label" for="method">{{ _('How was this decided?') }}</label><select class="form-select" id="method" name="method" required>{% for value, name in methods %}<option value="{{ value }}" {% if mine and mine['method'] == value %}selected{% endif %}>{{ name }}</option>{% endfor %}</select><p class="form-text">{{ _('Viruses and bacterial wilt often need a field visit or a laboratory test.') }}</p></div>
+      <div class="mb-3"><label class="form-label" for="farm_code">{{ _('Farm code (optional)') }}</label><input class="form-control" id="farm_code" name="farm_code" maxlength="40" pattern="[A-Za-z0-9_\-]{0,40}" value="{{ case['farm_code'] }}"><p class="form-text">{{ _('Use a code such as FARM-07, never a name or phone number. Photos from one farm must share one code.') }}</p></div>
+      <div class="mb-3"><label class="form-label" for="device">{{ _('Phone model (optional)') }}</label><input class="form-control" id="device" name="device" maxlength="60" value="{{ case['device'] }}"></div>
+      <div class="mb-4"><label class="form-label" for="notes">{{ _('Notes (optional)') }}</label><textarea class="form-control" id="notes" name="notes" maxlength="1000" rows="3">{{ mine['notes'] if mine else '' }}</textarea></div>
+      <div class="d-flex gap-2"><button class="btn btn-success" type="submit">{{ _('Save review') }}</button><a class="btn btn-outline-secondary" href="{{ url_for('admin.reviews') }}">{{ _('Cancel') }}</a></div>
+    </form>
+  </section></div>
+</div>
+{% endblock %}

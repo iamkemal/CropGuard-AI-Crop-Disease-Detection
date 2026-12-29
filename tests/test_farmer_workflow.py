@@ -3,6 +3,7 @@
 import sqlite3
 import unittest
 from contextlib import closing
+from html import unescape
 from io import BytesIO
 from urllib.parse import urlparse
 
@@ -11,8 +12,18 @@ from unittest.mock import patch
 from PIL import Image
 from werkzeug.security import generate_password_hash
 
-from app.services.image_classifier import ImagePrediction
-from tests.support import FlaskTestCase
+from app.services.image_classifier import MODEL_VERSION, ImagePrediction
+from tests.support import (
+    LATE_BLIGHT_PREDICTION,
+    MIXED_SYMPTOMS,
+    FlaskTestCase,
+)
+
+
+PHOTO_MODEL_CHECKS = (
+    "app.services.image_classifier.find_spec",
+    "app.services.image_classifier.MODEL_PATH",
+)
 
 
 class FarmerWorkflowTests(FlaskTestCase):
@@ -70,7 +81,7 @@ class FarmerWorkflowTests(FlaskTestCase):
         self.assertIn(b"images/logos/tomato.svg", crop_response.data)
         self.assertEqual(diagnosis_response.status_code, 200)
         self.assertIn(b"cropImagePreview", diagnosis_response.data)
-        self.assertIn(b"not analyzed by the diagnosis engine", diagnosis_response.data)
+        self.assertIn(b"A photo is stored with this record", diagnosis_response.data)
         self.assertEqual(disease_response.status_code, 200)
         self.assertIn(b"Agricultural references", disease_response.data)
 
@@ -152,7 +163,7 @@ class FarmerWorkflowTests(FlaskTestCase):
         self.assertEqual(image_prediction[0], "MobileNetV2")
         self.assertEqual(
             image_prediction[1],
-            "cropguard_mobilenetv2.keras",
+            MODEL_VERSION,
         )
         self.assertGreaterEqual(image_prediction[3], 0)
         self.assertLessEqual(image_prediction[3], 100)
@@ -181,6 +192,136 @@ class FarmerWorkflowTests(FlaskTestCase):
         self.assertIn("private", image_response.headers["Cache-Control"])
         self.assertEqual(image_response.headers["X-Content-Type-Options"], "nosniff")
         image_response.close()
+
+    def submit(self, symptoms: list[str], prediction: ImagePrediction) -> tuple[int, bytes]:
+        """Submit a tomato diagnosis with a fixed photo result and open its page."""
+        with patch(
+            "app.blueprints.farmer.routes.predict_crop_image",
+            return_value=prediction,
+        ):
+            response = self.client.post(
+                "/farmer/crops/tomato",
+                data={
+                    "symptoms": symptoms,
+                    "crop_image": (self.create_image(), "leaf.png", "image/png"),
+                },
+                content_type="multipart/form-data",
+            )
+        location = urlparse(response.headers["Location"]).path
+        return int(location.rsplit("/", 1)[1]), self.client.get(location).data
+
+    def query(self, statement: str, values: tuple = ()) -> list[tuple]:
+        """Run one statement against the test database and return its rows."""
+        with closing(sqlite3.connect(self.database_path)) as connection:
+            with connection:
+                return connection.execute(statement, values).fetchall()
+
+    def test_insufficient_evidence_shows_no_treatment(self) -> None:
+        """Verify unclear symptoms give no disease advice, even with a photo result."""
+        every_symptom = [
+            row[0]
+            for row in self.query(
+                "SELECT s.slug FROM symptoms AS s JOIN crops AS c ON c.id = s.crop_id "
+                "WHERE c.slug = 'tomato'"
+            )
+        ]
+        selections = {
+            "every symptom": every_symptom,
+            "one symptom": ["concentric_rings_in_spots"],
+            "no rule": ["general_yellowing_older_leaves"],
+            "nothing": [],
+        }
+        advice = [row[0] for row in self.query("SELECT recommendation FROM treatments")]
+
+        for name, symptoms in selections.items():
+            with self.subTest(selection=name):
+                diagnosis_id, page = self.submit(symptoms, LATE_BLIGHT_PREDICTION)
+                text = unescape(page.decode())
+                self.assertEqual(
+                    self.query(
+                        "SELECT COUNT(*) FROM diagnosis_candidates WHERE diagnosis_id = ?",
+                        (diagnosis_id,),
+                    ),
+                    [(0,)],
+                )
+                self.assertNotIn("Treatment and care", text)
+                self.assertNotIn("candidate-card", text)
+                for recommendation in advice:
+                    self.assertNotIn(recommendation, text)
+
+    def test_weak_candidate_gets_no_advice_beside_a_strong_one(self) -> None:
+        """Verify mixed symptoms show advice only for the disease that qualifies."""
+        diagnosis_id, page = self.submit(
+            list(MIXED_SYMPTOMS), LATE_BLIGHT_PREDICTION
+        )
+        text = unescape(page.decode())
+        advice = self.query(
+            "SELECT d.slug, t.recommendation FROM treatments AS t "
+            "JOIN diseases AS d ON d.id = t.disease_id"
+        )
+
+        self.assertEqual(
+            self.query(
+                "SELECT d.slug FROM diagnosis_candidates AS dc "
+                "JOIN diseases AS d ON d.id = dc.disease_id WHERE dc.diagnosis_id = ?",
+                (diagnosis_id,),
+            ),
+            [("early_blight",)],
+        )
+        self.assertNotIn("/farmer/diseases/late_blight", text)
+        for disease_slug, recommendation in advice:
+            with self.subTest(disease=disease_slug):
+                if disease_slug == "early_blight":
+                    self.assertIn(recommendation, text)
+                else:
+                    self.assertNotIn(recommendation, text)
+
+    def test_photo_result_for_an_inactive_disease_is_not_accepted(self) -> None:
+        """Verify a prediction needs an active disease record."""
+        self.query("UPDATE diseases SET is_active = 0 WHERE slug = 'late_blight'")
+        diagnosis_id, _page = self.submit(
+            ["concentric_rings_in_spots", "dark_lower_leaf_spots"],
+            LATE_BLIGHT_PREDICTION,
+        )
+        self.assertEqual(
+            self.query(
+                "SELECT status, accepted FROM diagnosis_image_predictions "
+                "WHERE diagnosis_id = ?",
+                (diagnosis_id,),
+            ),
+            [("unmapped_disease", 0)],
+        )
+
+    def test_photo_wording_matches_what_the_app_can_do(self) -> None:
+        """Verify pages promise photo analysis only when it is available."""
+        analyzed = {
+            "/farmer/crops/tomato": "analyzed by an AI image model",
+            "/about": "analyzed by an AI image model inside CropGuard",
+        }
+        stored_only = {
+            "/farmer/crops/tomato": "not analyzed by the diagnosis engine",
+            "/about": "not analyzed or sent to an image-recognition model",
+        }
+        for available, expected, unexpected in (
+            (True, analyzed, stored_only),
+            (False, stored_only, analyzed),
+        ):
+            with patch(PHOTO_MODEL_CHECKS[0], return_value=available or None):
+                for path, text in expected.items():
+                    with self.subTest(available=available, path=path):
+                        page = self.client.get(path).data.decode()
+                        self.assertIn(text, page)
+                        self.assertNotIn(unexpected[path], page)
+
+    def test_photo_wording_changes_when_the_model_file_is_missing(self) -> None:
+        """Verify an installed TensorFlow is not enough without the model."""
+        with (
+            patch(PHOTO_MODEL_CHECKS[0], return_value=True),
+            patch(PHOTO_MODEL_CHECKS[1], self.temporary_path / "missing.keras"),
+        ):
+            page = self.client.get("/farmer/crops/tomato").data
+
+        self.assertIn(b"not analyzed by the diagnosis engine", page)
 
     def test_uploaded_image_is_not_used_to_classify_unmatched_symptoms(self) -> None:
         """Verify uploaded photos do not influence symptom-only disease inference."""

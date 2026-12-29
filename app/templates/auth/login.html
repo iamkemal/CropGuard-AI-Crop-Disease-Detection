@@ -1,5 +1,142 @@
 {% extends "base.html" %}
-{% block title %}Log in | CropGuard{% endblock %}
+{% block title %}{{ _('Log in') }} | CropGuard{% endblock %}
+
 {% block content %}
-<div class="auth-layout"><aside class="auth-story"><p class="eyebrow">Your crop workspace</p><h1>Welcome back<br>to your crops.</h1><p>Record observations. Review possible causes. Keep your crop history together.</p><img src="{{ url_for('static', filename='images/brand/plant-illustration.svg') }}" width="380" height="325" alt=""></aside><section class="auth-form"><h2>Log in to CropGuard</h2><p class="auth-description">Use the email address linked to your account.</p><form method="post" action="{{ url_for('auth.login') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="mb-4"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required value="{{ request.form.get('email', '') }}" placeholder="you@example.com"></div><div class="mb-4"><label class="form-label" for="password">Password</label><div class="password-field"><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"><button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false" hidden>{{ icon('eye', 20) }}</button></div></div><button class="btn btn-success w-100" type="submit">Log in {{ icon('arrow', 18) }}</button></form><p class="auth-switch">New to CropGuard? <a href="{{ url_for('auth.register') }}">Create an account</a></p><p class="privacy-caption">{{ icon('lock', 16) }} Your records are visible to you and authorised admins.</p></section></div>
+
+<div class="auth-layout">
+
+  <!-- Login Introduction -->
+
+  <aside class="auth-story">
+
+    <p class="eyebrow">
+      {{ _('Your crop workspace') }}
+    </p>
+
+    <h1>
+      {{ _('Welcome back') }}<br>
+      {{ _('to your crops.') }}
+    </h1>
+
+    <p>
+      {{ _('Record observations. Review possible causes. Keep your crop history together.') }}
+    </p>
+
+    <img
+      src="{{ url_for('static', filename='images/brand/plant-illustration.svg') }}"
+      width="380"
+      height="325"
+      alt=""
+    >
+
+  </aside>
+
+
+  <!-- Login Form -->
+
+  <section class="auth-form">
+
+    <h2>{{ _('Log in to CropGuard') }}</h2>
+
+    <p class="auth-description">
+      {{ _('Use the email address linked to your account.') }}
+    </p>
+
+    <form method="post" action="{{ url_for('auth.login') }}">
+
+      <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+      >
+
+      <!-- Email -->
+
+      <div class="mb-4">
+
+        <label class="form-label" for="email">
+          {{ _('Email address') }}
+        </label>
+
+        <input
+          class="form-control"
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          value="{{ request.form.get('email', '') }}"
+          placeholder="you@example.com"
+        >
+
+      </div>
+
+      <!-- Password -->
+
+      <div class="mb-4">
+
+        <label class="form-label" for="password">
+          {{ _('Password') }}
+        </label>
+
+        <div class="password-field">
+
+          <input
+            class="form-control"
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="{{ _('Enter your password') }}"
+          >
+
+          <button
+            class="password-toggle"
+            type="button"
+            data-password-toggle="password"
+            aria-label="{{ _('Show password') }}"
+            aria-pressed="false"
+            hidden
+          >
+            {{ icon('eye', 20) }}
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Submit -->
+
+      <button
+        class="btn btn-success w-100"
+        type="submit"
+      >
+        {{ _('Log in') }}
+        {{ icon('arrow', 18) }}
+      </button>
+
+    </form>
+
+    <!-- Registration Link -->
+
+    <p class="auth-switch">
+      {{ _('New to CropGuard?') }}
+
+      <a href="{{ url_for('auth.register') }}">
+        {{ _('Create an account') }}
+      </a>
+    </p>
+
+    <!-- Privacy Information -->
+
+    <p class="privacy-caption">
+      {{ icon('lock', 16) }}
+      {{ _('Your records are visible to you and authorised admins.') }}
+    </p>
+
+  </section>
+
+</div>
+
 {% endblock %}

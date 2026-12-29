@@ -1,10 +1,201 @@
 {% extends "base.html" %}
-{% block title %}CropGuard | Clear guidance for your crops{% endblock %}
+{% block title %}{{ _('CropGuard | Clear guidance for your crops') }}{% endblock %}
+
 {% block content %}
+
 <section class="home-hero" aria-labelledby="heroTitle">
-  <div class="hero-copy"><p class="eyebrow">Crop health, explained</p><h1 id="heroTitle">Understand what<br class="desktop-break"> your crops<br class="desktop-break"> are showing.</h1><p class="hero-description">Describe the symptoms you observe on maize or tomato plants. Get possible disease matches with clear explanations and next steps.</p><div class="hero-actions"><a class="btn btn-success btn-lg" href="{{ url_for('admin.dashboard' if g.get('user') and g.user['role'] == 'admin' else 'farmer.crops' if g.get('user') else 'auth.login') }}">{{ 'Open admin workspace' if g.get('user') and g.user['role'] == 'admin' else 'Start a diagnosis' }} {{ icon('arrow', 19) }}</a><a class="btn btn-outline-secondary btn-lg" href="#how-it-works">How it works</a></div><p class="privacy-caption">{{ icon('lock', 16) }} Your diagnosis history stays private.</p></div>
-  <div class="hero-art"><img class="plant-illustration" src="{{ url_for('static', filename='images/brand/plant-illustration.svg') }}" alt="" width="470" height="450"><span class="hero-art-label">{{ icon('leaf', 19) }} Built for maize and tomato</span></div>
+
+  <div class="hero-copy">
+
+    <p class="eyebrow">
+      {{ _('Crop health, explained') }}
+    </p>
+
+    <h1 id="heroTitle">
+      {{ _('Understand what') }}<br class="desktop-break">
+      {{ _('your crops') }}<br class="desktop-break">
+      {{ _('are showing.') }}
+    </h1>
+
+    <p class="hero-description">
+      {{ _('Describe the symptoms you observe on maize or tomato plants. Get possible disease matches with clear explanations and next steps.') }}
+    </p>
+
+    <div class="hero-actions">
+
+      <a
+        class="btn btn-success btn-lg"
+        href="{{ url_for('admin.dashboard' if g.get('user') and g.user['role'] == 'admin' else 'farmer.crops' if g.get('user') else 'auth.login') }}"
+      >
+        {{ _('Open admin workspace') if g.get('user') and g.user['role'] == 'admin' else _('Start a diagnosis') }}
+        {{ icon('arrow', 19) }}
+      </a>
+
+      <a class="btn btn-outline-secondary btn-lg" href="#how-it-works">
+        {{ _('How it works') }}
+      </a>
+
+    </div>
+
+    <p class="privacy-caption">
+      {{ icon('lock', 16) }}
+      {{ _('Your diagnosis history stays private.') }}
+    </p>
+
+  </div>
+
+  <div class="hero-art">
+
+    <img
+      class="plant-illustration"
+      src="{{ url_for('static', filename='images/brand/plant-illustration.svg') }}"
+      alt=""
+      width="470"
+      height="450"
+    >
+
+    <span class="hero-art-label">
+      {{ icon('leaf', 19) }}
+      {{ _('Built for maize and tomato') }}
+    </span>
+
+  </div>
+
 </section>
-<section class="how-it-works" id="how-it-works" aria-label="How CropGuard works"><article>{{ icon('leaf', 25) }}<h2>Start with what you see</h2><p>Choose your crop and select observable symptoms.</p></article><article>{{ icon('rules', 25) }}<h2>Understand the evidence</h2><p>Read which symptoms and rules contributed to a result.</p></article><article>{{ icon('history', 25) }}<h2>Keep your crop records</h2><p>Review previous assessments and optional photos.</p></article></section>
-<section class="home-crops" aria-labelledby="supportedCrops"><div class="section-heading"><div><p class="eyebrow">Supported crops</p><h2 id="supportedCrops">Start with your crop.</h2></div><a class="text-action" href="{{ url_for('about') }}">About CropGuard {{ icon('arrow', 17) }}</a></div><div class="row g-4"><div class="col-md-6"><article class="crop-card"><img class="crop-logo" src="{{ url_for('static', filename='images/logos/maize.svg') }}" width="80" height="80" alt="Maize crop logo"><div><h3>Maize</h3><p>Compare observed leaf and plant symptoms with explainable disease rules.</p></div></article></div><div class="col-md-6"><article class="crop-card"><img class="crop-logo" src="{{ url_for('static', filename='images/logos/tomato.svg') }}" width="80" height="80" alt="Tomato crop logo"><div><h3>Tomato</h3><p>Review leaf, plant, and fruit observations to explore possible causes.</p></div></article></div></div></section>
+
+
+<!-- How CropGuard Works -->
+
+<section
+  class="how-it-works"
+  id="how-it-works"
+  aria-label="{{ _('How CropGuard works') }}"
+>
+
+  <article>
+
+    {{ icon('leaf', 25) }}
+
+    <h2>{{ _('Start with what you see') }}</h2>
+
+    <p>
+      {{ _('Choose your crop and select observable symptoms.') }}
+    </p>
+
+  </article>
+
+  <article>
+
+    {{ icon('rules', 25) }}
+
+    <h2>{{ _('Understand the evidence') }}</h2>
+
+    <p>
+      {{ _('Read which symptoms and rules contributed to a result.') }}
+    </p>
+
+  </article>
+
+  <article>
+
+    {{ icon('history', 25) }}
+
+    <h2>{{ _('Keep your crop records') }}</h2>
+
+    <p>
+      {{ _('Review previous assessments and optional photos.') }}
+    </p>
+
+  </article>
+
+</section>
+
+
+<!-- Supported Crops -->
+
+<section class="home-crops" aria-labelledby="supportedCrops">
+
+  <div class="section-heading">
+
+    <div>
+
+      <p class="eyebrow">
+        {{ _('Supported crops') }}
+      </p>
+
+      <h2 id="supportedCrops">
+        {{ _('Start with your crop.') }}
+      </h2>
+
+    </div>
+
+    <a class="text-action" href="{{ url_for('about') }}">
+      {{ _('About CropGuard') }}
+      {{ icon('arrow', 17) }}
+    </a>
+
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Maize -->
+
+    <div class="col-md-6">
+
+      <article class="crop-card">
+
+        <img
+          class="crop-logo"
+          src="{{ url_for('static', filename='images/logos/maize.svg') }}"
+          width="80"
+          height="80"
+          alt="{{ _('Maize crop logo') }}"
+        >
+
+        <div>
+
+          <h3>{{ _('Maize') }}</h3>
+
+          <p>
+            {{ _('Compare observed leaf and plant symptoms with explainable disease rules.') }}
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <!-- Tomato -->
+
+    <div class="col-md-6">
+
+      <article class="crop-card">
+
+        <img
+          class="crop-logo"
+          src="{{ url_for('static', filename='images/logos/tomato.svg') }}"
+          width="80"
+          height="80"
+          alt="{{ _('Tomato crop logo') }}"
+        >
+
+        <div>
+
+          <h3>{{ _('Tomato') }}</h3>
+
+          <p>
+            {{ _('Review leaf, plant, and fruit observations to explore possible causes.') }}
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
 {% endblock %}

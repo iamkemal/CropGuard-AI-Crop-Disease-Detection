@@ -17,6 +17,8 @@ ALLOWED_EXTENSIONS = {
     ".png": "PNG",
     ".webp": "WEBP",
 }
+# Other decoders must never see an upload, whatever its file name says.
+ALLOWED_DECODERS = ("JPEG", "PNG", "WEBP")
 MAX_IMAGE_PIXELS = 20_000_000
 
 
@@ -50,8 +52,13 @@ def _reencode_image(uploaded_file: FileStorage, expected_format: str) -> bytes:
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
             uploaded_file.stream.seek(0)
-            with Image.open(uploaded_file.stream) as source_image:
+            with Image.open(
+                uploaded_file.stream, formats=ALLOWED_DECODERS
+            ) as source_image:
                 detected_format = source_image.format
+                if detected_format == "MPO":
+                    # Some phones store a second picture inside an ordinary JPEG.
+                    detected_format = "JPEG"
                 width, height = source_image.size
                 if width <= 0 or height <= 0 or width * height > MAX_IMAGE_PIXELS:
                     raise UploadValidationError(

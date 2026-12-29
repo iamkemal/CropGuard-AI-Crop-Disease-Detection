@@ -1,33 +1,516 @@
 {% extends "base.html" %}
-{% block title %}{{ crop['name'] }} symptoms | CropGuard{% endblock %}
+
+{% block title %}
+{{ _('%(crop)s symptoms | CropGuard', crop=_(crop['name'])) }}
+{% endblock %}
+
 {% block content %}
-<form method="post" enctype="multipart/form-data" class="diagnosis-form" data-assessment-wizard data-initial-step="{{ 'review' if request.method == 'POST' and selected_symptoms else 'symptoms' }}">
+<form method="post"
+      enctype="multipart/form-data"
+      class="diagnosis-form"
+      data-assessment-wizard
+      data-initial-step="{{ 'review' if request.method == 'POST' and selected_symptoms else 'symptoms' }}"
+      data-selected-count-template="{{ _('%(count)s selected', count='__COUNT__') }}"
+      data-no-symptoms-selected="{{ _('No symptoms selected yet.') }}">
+
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <ol class="assessment-progress" aria-label="Assessment progress"><li class="is-done" data-progress-step="1"><span class="step-number">1</span><span>Crop</span></li><li class="is-current" data-progress-step="2" aria-current="step"><span class="step-number">2</span><span>Symptoms</span></li><li data-progress-step="3"><span class="step-number">3</span><span>Review</span></li></ol>
-  <div class="workspace-heading"><div><div class="wizard-symptom-heading" tabindex="-1"><h1>What do you see on the {{ crop['name']|lower }} plant?</h1><p>Select all symptoms you can confidently identify.</p></div><div class="wizard-review-heading" tabindex="-1"><h1>Review your observations</h1><p>Add a photo for your records, then get symptom-based results.</p></div></div></div>
-  <div class="assessment-grid"><div>
-    <section class="content-panel" data-assessment-step="symptoms" aria-labelledby="symptoms-heading"><div class="symptom-panel-heading"><h2 id="symptoms-heading">Leaf and plant symptoms</h2><span class="status-badge" data-selected-count>{{ selected_symptoms|length }} selected</span></div><div class="row g-3">{% for symptom in symptoms %}<div class="col-md-6"><label class="symptom-option"><input class="form-check-input" type="checkbox" name="symptoms" value="{{ symptom['slug'] }}" data-symptom-label="{{ symptom['label'] }}" {% if symptom['slug'] in selected_symptoms %}checked{% endif %}><span><strong>{{ symptom['label'] }}</strong><span class="d-block small text-secondary">{{ symptom['description'] }}</span></span></label></div>{% else %}<p class="mb-0">No active symptoms are configured for this crop.</p>{% endfor %}</div></section>
-    <section class="content-panel" data-assessment-step="review" aria-labelledby="image-heading"><h2 id="image-heading">Crop photo <span class="text-secondary fw-normal">(optional)</span></h2><p class="photo-description">A photo is stored with this record for your reference. It is not analyzed by the diagnosis engine.</p><div class="upload-zone">{{ icon('upload',32) }}<label class="form-label fw-semibold" for="cropImage" id="plantImageLabel">Add a plant photo</label><input class="form-control" id="cropImage" name="crop_image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="photoHelp photoStatus"><div class="form-text" id="photoHelp">JPG, JPEG, PNG, or WEBP; maximum 5 MB. Camera access requires your permission.</div><div class="photo-actions" id="photoActions" role="group" aria-labelledby="plantImageLabel" hidden><button class="btn btn-success photo-option" id="takePicture" type="button" aria-haspopup="dialog" aria-controls="cameraDialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 4-2 3H3v13h18V7h-3l-2-3Z"/><circle cx="12" cy="13" r="4"/></svg>Take picture</button><button class="btn btn-outline-success photo-option" id="choosePhoto" type="button">{{ icon('image',20) }}Choose photo</button></div></div><p class="small mt-2 mb-0" id="photoStatus" role="status" aria-live="polite"></p><p class="alert alert-danger mt-3 mb-0" id="photoError" role="alert" hidden></p><div class="image-preview-wrap mt-3" id="imagePreviewWrap" hidden><img class="image-preview" id="cropImagePreview" alt="Preview of the selected crop photo"><button class="btn btn-sm btn-outline-secondary mt-2" id="removePhoto" type="button">Remove photo</button><p class="small text-secondary mt-2 mb-0">Preview only; the image does not affect rule matching.</p></div><div class="mt-4">{{ notice('Take or choose a photo. Review the preview before submitting.') }}</div>{% if request.method == 'POST' %}<p class="form-text mt-3">If you attached a photo before, please select it again before resubmitting.</p>{% endif %}</section>
-    <div class="wizard-actions"><button class="btn btn-success" type="button" data-review-next hidden>Continue to review {{ icon('arrow',18) }}</button><button class="btn btn-success" type="submit" data-assessment-submit>Get symptom-based results {{ icon('arrow',18) }}</button><button class="btn btn-outline-secondary" type="button" data-review-back hidden>Back to symptoms</button><a class="btn btn-outline-secondary" href="{{ url_for('farmer.crops') }}">Change crop</a></div>
-  </div><aside class="observation-summary" data-review-summary><img class="crop-logo" src="{{ url_for('static', filename='images/logos/' ~ crop['logo_filename']) }}" width="76" height="76" alt="{{ crop['name'] }} crop logo"><h2>Your observations</h2><p>{{ crop['name'] }}</p><ul data-selected-symptoms>{% for symptom in symptoms if symptom['slug'] in selected_symptoms %}<li>{{ symptom['label'] }}</li>{% else %}<li>No symptoms selected yet.</li>{% endfor %}</ul><button class="btn btn-sm btn-outline-success" type="button" data-edit-observations hidden>Edit observations</button><div class="summary-divider"></div><p>Clear observations help the rules distinguish possible causes.</p></aside></div>
+
+  <ol class="assessment-progress"
+      aria-label="{{ _('Assessment progress') }}">
+
+    <li class="is-done" data-progress-step="1">
+      <span class="step-number">1</span>
+      <span>{{ _('Crop') }}</span>
+    </li>
+
+    <li class="is-current" data-progress-step="2" aria-current="step">
+      <span class="step-number">2</span>
+      <span>{{ _('Symptoms') }}</span>
+    </li>
+
+    <li data-progress-step="3">
+      <span class="step-number">3</span>
+      <span>{{ _('Review') }}</span>
+    </li>
+
+  </ol>
+
+  <div class="workspace-heading">
+    <div>
+
+      <div class="wizard-symptom-heading" tabindex="-1">
+        <h1>
+          {{ _('What do you see on the %(crop)s plant?',
+               crop=_(crop['name'])|lower) }}
+        </h1>
+
+        <p>
+          {{ _('Select all symptoms you can confidently identify.') }}
+        </p>
+      </div>
+
+      <div class="wizard-review-heading" tabindex="-1">
+        <h1>{{ _('Review your observations') }}</h1>
+
+        <p>
+          {{ _('Add a photo if you have one, then get your results.') }}
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="assessment-grid">
+
+    <div>
+
+      <!-- Symptom selection -->
+      <section class="content-panel"
+               data-assessment-step="symptoms"
+               aria-labelledby="symptoms-heading">
+
+        <div class="symptom-panel-heading">
+
+        <h2 id="symptoms-heading">
+          {{ _('Leaf and plant symptoms') }}
+        </h2>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+
+          <button
+            class="btn btn-outline-success btn-sm"
+            type="button"
+            data-clear-all-symptoms>
+            {{ 'Ka saar dhammaan' if current_language == 'so' else 'Clear all' }}
+          </button>
+
+          <span class="status-badge" data-selected-count>
+            {{ _('%(count)s selected', count=selected_symptoms|length) }}
+          </span>
+
+        </div>
+
+        </div>
+
+        <div class="row g-3">
+
+          {% for symptom in symptoms %}
+
+          <div class="col-md-6">
+
+            <label class="symptom-option">
+
+              <input
+                class="form-check-input"
+                type="checkbox"
+                name="symptoms"
+                value="{{ symptom['slug'] }}"
+                data-symptom-label="{{ translate_database_text(symptom['label']) }}"
+                {% if symptom['slug'] in selected_symptoms %}checked{% endif %}>
+
+              <span>
+
+                <strong>{{ translate_database_text(symptom['label']) }}</strong>
+
+                <span class="d-block small text-secondary">
+                  {{ translate_database_text(symptom['description']) }}
+                </span>
+
+              </span>
+
+            </label>
+
+          </div>
+
+          {% else %}
+
+          <p class="mb-0">
+            {{ _('No active symptoms are configured for this crop.') }}
+          </p>
+
+          {% endfor %}
+
+        </div>
+
+      </section>
+
+
+      <!-- Photo review -->
+      <section class="content-panel"
+               data-assessment-step="review"
+               aria-labelledby="image-heading">
+
+        <h2 id="image-heading">
+          {{ _('Crop photo') }}
+          <span class="text-secondary fw-normal">
+            ({{ _('optional') }})
+          </span>
+        </h2>
+
+        <p class="photo-description">
+          {% if image_analysis_available() %}
+          {{ _('A photo is stored with this record and analyzed by an AI image model. The AI result is shown separately and does not change the symptom-based result.') }}
+          {% else %}
+          {{ _('A photo is stored with this record for your reference. It is not analyzed by the diagnosis engine.') }}
+          {% endif %}
+        </p>
+
+        <div class="upload-zone" data-drop-zone>
+
+          {{ icon('upload',32) }}
+
+          <label class="form-label fw-semibold"
+                 for="cropImage"
+                 id="plantImageLabel">
+            {{ _('Add a plant photo') }}
+          </label>
+
+          <input
+  class="form-control"
+  id="cropImage"
+  name="crop_image"
+  type="file"
+  accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+  aria-describedby="photoHelp photoStatus"
+  data-no-photo-selected="{{ _('No photo selected.') }}"
+  data-selected-photo-prefix="{{ _('Selected:') }}"
+  data-uploaded-with-assessment="{{ _('Uploaded with your assessment.') }}"
+  data-preview-error="{{ _('This image cannot be previewed. Choose a readable JPG, PNG, or WEBP photo.') }}"
+  data-invalid-file="{{ _('Please select a JPG, JPEG, PNG, or WEBP image.') }}"
+  data-file-too-large="{{ _('The image must not exceed 5 MB.') }}"
+  data-camera-permission-denied="{{ _('Camera permission was not granted. Allow camera access in your browser or choose a photo instead.') }}"
+  data-camera-not-found="{{ _('No camera was found on this device. You can choose an existing photo instead.') }}"
+  data-camera-not-readable="{{ _('The camera could not be opened. It may be in use by another application.') }}"
+  data-camera-settings-unsupported="{{ _('This camera could not use the requested settings. You can choose a photo instead.') }}"
+  data-camera-start-failed="{{ _('The camera could not start. Try again or choose an existing photo.') }}"
+  data-camera-secure-context="{{ _('Live camera access needs a supported browser on HTTPS or localhost. You can still choose a photo.') }}"
+  data-camera-allow-access="{{ _('Allow camera access, then position the plant clearly in the frame.') }}"
+  data-camera-waiting="{{ _('Waiting for the camera image. Try reopening the camera if it stays blank.') }}"
+  data-camera-position-capture="{{ _('Position the plant clearly, then select Capture.') }}"
+  data-camera-close-choose-photo="{{ _('Close this window to choose an existing photo.') }}"
+  data-picture-create-failed="{{ _('A picture could not be created. Try again or choose a photo.') }}"
+  data-picture-size-exceeded="{{ _('The picture could not be saved within the 5 MB limit. Try again or choose a smaller photo.') }}"
+  data-camera-review-picture="{{ _('Review your picture. Use photo to attach it, or Retake to try again.') }}"
+  data-photo-attach-failed="{{ _('This browser could not attach the picture. Close the camera and choose a photo instead.') }}"
+>
+          <div class="form-text" id="photoHelp">
+            {{ _('JPG, JPEG, PNG, or WEBP; maximum 5 MB. Camera access requires your permission.') }}
+          </div>
+
+          <div class="photo-actions"
+               id="photoActions"
+               role="group"
+               aria-labelledby="plantImageLabel"
+               hidden>
+
+            <button
+              class="btn btn-success photo-option"
+              id="takePicture"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="cameraDialog">
+
+              <svg width="20"
+                   height="20"
+                   viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.8"
+                   aria-hidden="true">
+
+                <path d="m8 4-2 3H3v13h18V7h-3l-2-3Z"/>
+                <circle cx="12" cy="13" r="4"/>
+
+              </svg>
+
+              {{ _('Take picture') }}
+
+            </button>
+
+            <button
+              class="btn btn-outline-success photo-option"
+              id="choosePhoto"
+              type="button">
+
+              {{ icon('image',20) }}
+              {{ _('Choose photo') }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <p class="small mt-2 mb-0"
+           id="photoStatus"
+           role="status"
+           aria-live="polite">
+        </p>
+
+        <p class="alert alert-danger mt-3 mb-0"
+           id="photoError"
+           role="alert"
+           hidden>
+        </p>
+
+        <div class="image-preview-wrap mt-3"
+             id="imagePreviewWrap"
+             hidden>
+
+          <img
+            class="image-preview"
+            id="cropImagePreview"
+            alt="{{ _('Preview of the selected crop photo') }}">
+
+          <button
+            class="btn btn-sm btn-outline-secondary mt-2"
+            id="removePhoto"
+            type="button">
+            {{ _('Remove photo') }}
+          </button>
+
+          <p class="small text-secondary mt-2 mb-0">
+            {{ _('Preview only; the image does not affect rule matching.') }}
+          </p>
+
+        </div>
+
+        <div class="mt-4">
+          {{ notice(_('Take or choose a photo. Review the preview before submitting.')) }}
+        </div>
+
+        {% set consent_question = consent_text() %}
+        {% if consent_question %}
+        <div class="form-check mt-3">
+          <input class="form-check-input" type="checkbox" id="researchConsent" name="research_consent" value="yes" autocomplete="off">
+          <label class="form-check-label" for="researchConsent">{{ consent_question }} ({{ _('optional') }})</label>
+        </div>
+        {% endif %}
+
+        {% if request.method == 'POST' %}
+
+        <p class="form-text mt-3">
+          {{ _('If you attached a photo before, please select it again before resubmitting.') }}
+        </p>
+
+        {% endif %}
+
+      </section>
+
+
+      <!-- Wizard actions -->
+      <div class="wizard-actions">
+
+        <button
+          class="btn btn-success"
+          type="button"
+          data-review-next
+          hidden>
+
+          {{ _('Continue to review') }}
+          {{ icon('arrow',18) }}
+
+        </button>
+
+        <button
+          class="btn btn-success"
+          type="submit"
+          data-assessment-submit
+          data-analyzing-label="{{ 'Waa la falanqaynayaa...' if current_language == 'so' else 'Analyzing...' }}">
+
+          <span data-submit-label>
+            {{ _('Get symptom-based results') }}
+          </span>
+
+          <span data-submit-arrow aria-hidden="true">
+            {{ icon('arrow',18) }}
+          </span>
+
+          <span
+            class="spinner-border spinner-border-sm ms-2"
+            data-submit-spinner
+            role="status"
+            aria-hidden="true"
+            hidden>
+          </span>
+
+        </button>
+
+        <button
+          class="btn btn-outline-secondary"
+          type="button"
+          data-review-back
+          hidden>
+
+          {{ _('Back to symptoms') }}
+
+        </button>
+
+        <a class="btn btn-outline-secondary"
+           href="{{ url_for('farmer.crops') }}">
+
+          {{ _('Change crop') }}
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- Observation summary -->
+    <aside class="observation-summary" data-review-summary>
+
+      <img
+        class="crop-logo"
+        src="{{ url_for('static', filename='images/logos/' ~ crop['logo_filename']) }}"
+        width="76"
+        height="76"
+        alt="{{ _('%(crop)s crop logo', crop=_(crop['name'])) }}">
+
+      <h2>{{ _('Your observations') }}</h2>
+
+      <p>{{ _(crop['name']) }}</p>
+
+      <ul data-selected-symptoms>
+
+        {% for symptom in symptoms if symptom['slug'] in selected_symptoms %}
+
+        <li>{{ translate_database_text(symptom['label']) }}</li>
+
+        {% else %}
+
+        <li>{{ _('No symptoms selected yet.') }}</li>
+
+        {% endfor %}
+
+      </ul>
+
+      <button
+        class="btn btn-sm btn-outline-success"
+        type="button"
+        data-edit-observations
+        hidden>
+
+        {{ _('Edit observations') }}
+
+      </button>
+
+      <div class="summary-divider"></div>
+
+      <p>
+        {{ _('Clear observations help the rules distinguish possible causes.') }}
+      </p>
+
+    </aside>
+
+  </div>
+
 </form>
-<dialog class="camera-dialog" id="cameraDialog" aria-labelledby="cameraTitle" aria-describedby="cameraStatus">
+
+
+<!-- Camera dialog -->
+<dialog class="camera-dialog"
+        id="cameraDialog"
+        aria-labelledby="cameraTitle"
+        aria-describedby="cameraStatus">
+
   <div class="camera-dialog-header">
-    <h2 class="h4 mb-0" id="cameraTitle">Take a crop picture</h2>
-    <button class="btn btn-outline-secondary" id="closeCamera" type="button" aria-label="Close camera">Close</button>
+
+    <h2 class="h4 mb-0" id="cameraTitle">
+      {{ _('Take a crop picture') }}
+    </h2>
+
+    <button
+      class="btn btn-outline-secondary"
+      id="closeCamera"
+      type="button"
+      aria-label="{{ _('Close camera') }}">
+
+      {{ _('Close') }}
+
+    </button>
+
   </div>
-  <p class="small text-secondary" id="cameraStatus" role="status" aria-live="polite">Position the plant clearly in the frame.</p>
-  <p class="alert alert-danger" id="cameraError" role="alert" hidden></p>
+
+  <p class="small text-secondary"
+     id="cameraStatus"
+     role="status"
+     aria-live="polite">
+
+    {{ _('Position the plant clearly in the frame.') }}
+
+  </p>
+
+  <p class="alert alert-danger"
+     id="cameraError"
+     role="alert"
+     hidden>
+  </p>
+
   <div class="camera-viewport">
-    <video id="cameraVideo" autoplay playsinline muted aria-label="Live camera preview"></video>
-    <img id="cameraSnapshot" alt="Review the picture you just took" hidden>
+
+    <video
+      id="cameraVideo"
+      autoplay
+      playsinline
+      muted
+      aria-label="{{ _('Live camera preview') }}">
+    </video>
+
+    <img
+      id="cameraSnapshot"
+      alt="{{ _('Review the picture you just took') }}"
+      hidden>
+
   </div>
+
   <div class="camera-dialog-actions">
-    <button class="btn btn-success" id="capturePhoto" type="button" disabled>Capture</button>
-    <button class="btn btn-outline-success" id="retakePhoto" type="button" hidden>Retake</button>
-    <button class="btn btn-success" id="usePhoto" type="button" hidden>Use photo</button>
-    <button class="btn btn-outline-secondary" id="cancelCamera" type="button">Cancel</button>
+
+    <button
+      class="btn btn-success"
+      id="capturePhoto"
+      type="button"
+      disabled>
+
+      {{ _('Capture') }}
+
+    </button>
+
+    <button
+      class="btn btn-outline-success"
+      id="retakePhoto"
+      type="button"
+      hidden>
+
+      {{ _('Retake') }}
+
+    </button>
+
+    <button
+      class="btn btn-success"
+      id="usePhoto"
+      type="button"
+      hidden>
+
+      {{ _('Use photo') }}
+
+    </button>
+
+    <button
+      class="btn btn-outline-secondary"
+      id="cancelCamera"
+      type="button">
+
+      {{ _('Cancel') }}
+
+    </button>
+
   </div>
+
 </dialog>
-<script src="{{ url_for('static', filename='js/upload-preview.js', v='camera-1') }}" defer></script>
+
+
+<script src="{{ url_for('static', filename='js/upload-preview.js', v='dragdrop-i18n-2') }}" defer></script>
+
 {% endblock %}

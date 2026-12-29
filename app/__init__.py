@@ -13,8 +13,11 @@ from werkzeug.security import generate_password_hash
 from app.blueprints.admin import admin_bp
 from app.blueprints.auth import auth_bp
 from app.blueprints.farmer import farmer_bp
+from app.commands import register_commands
 from app.database import get_db, init_app as init_database_app
 from app.database.seed import initialize_database
+from app.i18n import init_babel
+from app.services import image_classifier
 
 
 csrf = CSRFProtect()
@@ -45,10 +48,28 @@ def create_app(test_config: dict | None = None) -> Flask:
     initialize_database(database_path)
     init_database_app(app)
     csrf.init_app(app)
+    init_babel(app)
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(farmer_bp)
     app.register_blueprint(admin_bp)
+
+    register_commands(app)
+
+    @app.after_request
+    def add_security_headers(response):
+        """Stop other sites framing pages and browsers guessing file types."""
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("Referrer-Policy", "same-origin")
+        return response
+
+    @app.context_processor
+    def inject_image_analysis():
+        """Let pages describe photo analysis only when it can really run."""
+        return {
+            "image_analysis_available": image_classifier.image_analysis_available
+        }
 
     @app.get("/")
     def home():

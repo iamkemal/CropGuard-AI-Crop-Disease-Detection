@@ -22,6 +22,7 @@
   'exit': '<path d="M9 4H3v16h6m4-13 5 5-5 5M7 12h13"/>',
   'alert': '<path d="m12 2 11 20H1Z"/><path d="M12 8v6m0 3v1"/>',
   'external': '<path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/>',
+  'globe': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"/>',
   'upload': '<path d="M12 16V3m-5 5 5-5 5 5M3 16v5h18v-5"/>'
 } %}
 <svg class="ui-icon" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ paths.get(name, paths['leaf'])|safe }}</svg>
@@ -31,19 +32,42 @@
 <span class="brand-lockup"><img src="{{ url_for('static', filename='images/brand/cropguard-mark.svg') }}" width="38" height="38" alt=""><span>Crop<strong>Guard</strong><i aria-hidden="true"></i></span></span>
 {%- endmacro %}
 
+{% macro language_field(field_id) -%}
+<span class="language-field">
+  <img class="language-mark" src="{{ url_for('static', filename='images/brand/cropguard-mark.svg') }}" width="22" height="22" alt="">
+  {{ icon('globe', 18) }}
+  <label class="visually-hidden" for="{{ field_id }}">{{ _('Select language') }}</label>
+  <select class="form-select form-select-sm language-select" id="{{ field_id }}" name="language" aria-label="{{ _('Select language') }}" onchange="this.form.submit()">
+    <option value="en" {% if current_language == 'en' %}selected{% endif %}>{{ _('English') }}</option>
+    <option value="so" {% if current_language == 'so' %}selected{% endif %}>{{ _('Somali') }}</option>
+  </select>
+</span>
+{%- endmacro %}
+
 {% macro outcome_label(outcome) -%}
-{%- if outcome == 'matched' -%}Possible match
-{%- elif outcome == 'no_match' -%}No match
-{%- else -%}More evidence
+{%- if outcome == 'matched' -%}
+{{ _('Possible match') }}
+{%- elif outcome == 'no_match' -%}
+{{ _('No match') }}
+{%- else -%}
+{{ _('More evidence') }}
 {%- endif -%}
 {%- endmacro %}
 
 {% macro outcome_badge(outcome) -%}
-<span class="status-badge {{ 'status-neutral' if outcome == 'no_match' else 'status-warning' if outcome != 'matched' else 'status-success' }}">{{ outcome_label(outcome) }}</span>
+<span class="status-badge {{ 'status-neutral' if outcome == 'no_match' else 'status-warning' if outcome != 'matched' else 'status-success' }}">
+  {{ outcome_label(outcome) }}
+</span>
 {%- endmacro %}
 
 {% macro active_badge(active) -%}
-<span class="status-badge {{ 'status-success' if active else 'status-neutral' }}">{{ 'Active' if active else 'Inactive' }}</span>
+<span class="status-badge {{ 'status-success' if active else 'status-neutral' }}">
+  {{ _('Active') if active else _('Inactive') }}
+</span>
+{%- endmacro %}
+
+{% macro outcome_badge(outcome) -%}
+<span class="status-badge {{ 'status-neutral' if outcome == 'no_match' else 'status-warning' if outcome != 'matched' else 'status-success' }}">{{ outcome_label(outcome) }}</span>
 {%- endmacro %}
 
 {% macro workspace_link(label, endpoint, glyph, endpoints=[]) -%}

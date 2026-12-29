@@ -1,5 +1,201 @@
 {% extends "base.html" %}
-{% block title %}Create account | CropGuard{% endblock %}
+{% block title %}{{ _('Create account') }} | CropGuard{% endblock %}
+
 {% block content %}
-<div class="auth-layout"><aside class="auth-story"><p class="eyebrow">Your crop workspace</p><h1>A clearer view<br>of crop health.</h1><p>Record observations. Review possible causes. Keep your crop history together.</p><img src="{{ url_for('static', filename='images/brand/plant-illustration.svg') }}" width="380" height="325" alt=""></aside><section class="auth-form"><h2>Create your account</h2><p class="auth-description">Start recording observations from your crops.</p><form method="post" action="{{ url_for('auth.register') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="mb-3"><label class="form-label" for="username">Full name</label><input class="form-control" id="username" name="username" type="text" minlength="2" maxlength="80" autocomplete="name" required value="{{ request.form.get('username', '') }}" placeholder="Your full name"></div><div class="mb-3"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" maxlength="254" autocomplete="email" required value="{{ request.form.get('email', '') }}" placeholder="you@example.com"></div><div class="mb-3"><label class="form-label" for="password">Password</label><div class="password-field"><input class="form-control" id="password" name="password" type="password" minlength="8" autocomplete="new-password" aria-describedby="passwordHelp" required placeholder="Create a password"><button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false" hidden>{{ icon('eye', 20) }}</button></div><div class="form-text" id="passwordHelp">Use at least 8 characters.</div></div><div class="mb-4"><label class="form-label" for="confirm_password">Confirm password</label><div class="password-field"><input class="form-control" id="confirm_password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" required placeholder="Repeat your password"><button class="password-toggle" type="button" data-password-toggle="confirm_password" aria-label="Show password" aria-pressed="false" hidden>{{ icon('eye', 20) }}</button></div></div><button class="btn btn-success w-100" type="submit">Create account {{ icon('arrow', 18) }}</button></form><p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p></section></div>
+
+<div class="auth-layout">
+
+  <!-- Registration Introduction -->
+
+  <aside class="auth-story">
+
+    <p class="eyebrow">
+      {{ _('Your crop workspace') }}
+    </p>
+
+    <h1>
+      {{ _('A clearer view') }}<br>
+      {{ _('of crop health.') }}
+    </h1>
+
+    <p>
+      {{ _('Record observations. Review possible causes. Keep your crop history together.') }}
+    </p>
+
+    <img
+      src="{{ url_for('static', filename='images/brand/plant-illustration.svg') }}"
+      width="380"
+      height="325"
+      alt=""
+    >
+
+  </aside>
+
+
+  <!-- Registration Form -->
+
+  <section class="auth-form">
+
+    <h2>{{ _('Create your account') }}</h2>
+
+    <p class="auth-description">
+      {{ _('Start recording observations from your crops.') }}
+    </p>
+
+    <form method="post" action="{{ url_for('auth.register') }}">
+
+      <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+      >
+
+      <!-- Full Name -->
+
+      <div class="mb-3">
+
+        <label class="form-label" for="username">
+          {{ _('Full name') }}
+        </label>
+
+        <input
+          class="form-control"
+          id="username"
+          name="username"
+          type="text"
+          minlength="2"
+          maxlength="80"
+          autocomplete="name"
+          required
+          value="{{ request.form.get('username', '') }}"
+          placeholder="{{ _('Your full name') }}"
+        >
+
+      </div>
+
+      <!-- Email -->
+
+      <div class="mb-3">
+
+        <label class="form-label" for="email">
+          {{ _('Email address') }}
+        </label>
+
+        <input
+          class="form-control"
+          id="email"
+          name="email"
+          type="email"
+          maxlength="254"
+          autocomplete="email"
+          required
+          value="{{ request.form.get('email', '') }}"
+          placeholder="you@example.com"
+        >
+
+      </div>
+
+      <!-- Password -->
+
+      <div class="mb-3">
+
+        <label class="form-label" for="password">
+          {{ _('Password') }}
+        </label>
+
+        <div class="password-field">
+
+          <input
+            class="form-control"
+            id="password"
+            name="password"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            aria-describedby="passwordHelp"
+            required
+            placeholder="{{ _('Create a password') }}"
+          >
+
+          <button
+            class="password-toggle"
+            type="button"
+            data-password-toggle="password"
+            aria-label="{{ _('Show password') }}"
+            aria-pressed="false"
+            hidden
+          >
+            {{ icon('eye', 20) }}
+          </button>
+
+        </div>
+
+        <div class="form-text" id="passwordHelp">
+          {{ _('Use at least 8 characters.') }}
+        </div>
+
+      </div>
+
+      <!-- Confirm Password -->
+
+      <div class="mb-4">
+
+        <label class="form-label" for="confirm_password">
+          {{ _('Confirm password') }}
+        </label>
+
+        <div class="password-field">
+
+          <input
+            class="form-control"
+            id="confirm_password"
+            name="confirm_password"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+            placeholder="{{ _('Repeat your password') }}"
+          >
+
+          <button
+            class="password-toggle"
+            type="button"
+            data-password-toggle="confirm_password"
+            aria-label="{{ _('Show password') }}"
+            aria-pressed="false"
+            hidden
+          >
+            {{ icon('eye', 20) }}
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Submit -->
+
+      <button
+        class="btn btn-success w-100"
+        type="submit"
+      >
+        {{ _('Create account') }}
+        {{ icon('arrow', 18) }}
+      </button>
+
+    </form>
+
+    <!-- Login Link -->
+
+    <p class="auth-switch">
+      {{ _('Already have an account?') }}
+
+      <a href="{{ url_for('auth.login') }}">
+        {{ _('Log in') }}
+      </a>
+    </p>
+
+  </section>
+
+</div>
+
 {% endblock %}

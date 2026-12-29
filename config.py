@@ -22,6 +22,13 @@ class Config:  # pylint: disable=too-few-public-methods
         "UPLOAD_FOLDER",
         str(INSTANCE_DIR / "uploads"),
     )
+    # Set to 0 to return to separate photo and symptom results, without deleting data.
+    HYBRID_DECISION_ENABLED = os.environ.get("HYBRID_DECISION_ENABLED", "1") != "0"
+    # Used only when the file exists, matches the model and passed every gate.
+    CALIBRATION_PATH = os.environ.get(
+        "CALIBRATION_PATH",
+        str(PROJECT_ROOT / "models" / "calibration.json"),
+    )
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"

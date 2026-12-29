@@ -186,8 +186,9 @@ class ImageModelTests(unittest.TestCase):
     def test_scaling_inside_the_model_still_runs(self) -> None:
         """Verify scores equal a manual run that scales pixels to -1 to 1."""
         scaled = self.pixels[np.newaxis] / 127.5 - 1.0
+        # This nested model was saved with a one-item list as its input structure.
         features = self.original.get_layer("mobilenetv2_1.00_224")(
-            scaled, training=False
+            [scaled], training=False
         )
         features = features[0] if isinstance(features, list) else features
         pooled = features.numpy().mean(axis=(1, 2))
@@ -198,6 +199,7 @@ class ImageModelTests(unittest.TestCase):
 
         actual = self.model(self.pixels[np.newaxis], training=False).numpy()
         np.testing.assert_allclose(actual, expected, atol=1e-4)
+
 
     def test_lost_scaling_step_is_refused(self) -> None:
         """Verify the application refuses a model whose required steps are missing."""
